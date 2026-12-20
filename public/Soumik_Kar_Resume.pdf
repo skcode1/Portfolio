@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1365 >>
+stream
+BT
+/F1 18 Tf 54 740 Td (Soumik Kar) Tj
+/F1 10 Tf 0 -18 Td (AI & Full-Stack Engineer  |  Chennai, India  |  ksoumik029@gmail.com) Tj
+0 -14 Td (GitHub: https://github.com/skcode1  |  LinkedIn: https://linkedin.com/in/karsoumik) Tj
+/F1 12 Tf 0 -28 Td (EDUCATION) Tj
+/F1 10 Tf 0 -16 Td (B.Tech CSE, SRMIST Ramapuram  |  2024-2028  |  CGPA 9.94) Tj
+0 -14 Td (Senior Secondary \(Science\), NBSE  |  2021-2023  |  82.06%) Tj
+/F1 12 Tf 0 -26 Td (HIGHLIGHTS) Tj
+/F1 10 Tf 0 -16 Td (- Top 100 of 4,400+ teams at Guidewire DevTrails Hackathon \(EquiScale\)) Tj
+0 -14 Td (- Finalist, 30+ teams at DeFy'26, VIT Chennai) Tj
+0 -14 Td (- Two PyPI packages: clarify-ai and clarify-ai-mcp \(<50 MB, PyTorch-free ONNX Runtime\)) Tj
+/F1 12 Tf 0 -26 Td (FLAGSHIP SYSTEMS) Tj
+/F1 10 Tf 0 -16 Td (01. Clarify-AI: Local-first ONNX super-resolution + FastMCP stdio server) Tj
+0 -14 Td (02. Maritime Oil Spill Detection: ResNet-34 U-Net + Lagrangian RK2 + AIS attribution) Tj
+0 -14 Td (03. EquiScale: 4-state Markov parametric gig insurance + PMF VaR + fraud gate) Tj
+0 -14 Td (04. NLDB Engine: FastAPI + SHA-256 lock-free HITL + AST/regex guardrails + RedisStack) Tj
+0 -14 Td (05. Enterprise Logistics: Spring Boot, React, Leaflet, OSRM, Monte Carlo ETA, MySQL) Tj
+/F1 9 Tf 0 -30 Td (Placeholder resume PDF generated during build. Replace public/Soumik_Kar_Resume.pdf with final PDF.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001658 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1728
+%%EOF

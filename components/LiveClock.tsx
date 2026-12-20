@@ -1,0 +1,37 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { PROFILE } from "@/data/profile";
+
+function formatISTTime(date: Date): string {
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: PROFILE.timezone,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(date);
+}
+
+export function LiveClock() {
+  const [timeString, setTimeString] = useState<string>("--:--:--");
+
+  useEffect(() => {
+    setTimeString(formatISTTime(new Date()));
+    const interval = setInterval(() => {
+      setTimeString(formatISTTime(new Date()));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <time
+      dateTime={timeString !== "--:--:--" ? timeString : undefined}
+      className="font-mono text-2xl font-medium tracking-tight text-fg tabular-nums sm:text-[1.75rem]"
+      aria-label={`Current time in Chennai, India: ${timeString} IST`}
+    >
+      {timeString}
+    </time>
+  );
+}
+
