@@ -306,6 +306,22 @@
   animation-play-state: paused;
 }
 
+/* Sculpted curved rectangular navbar pill */
+.nav-sculpted-pill {
+  border-radius: 12px;
+  background-color: #ECEBE6;
+  box-shadow: inset 0 -4px 3px 0 #5A3A22;
+}
+
+[data-theme="dark"] .nav-sculpted-pill {
+  background-color: #18181B;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 4px 0 rgba(192, 139, 99, 0.72),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
 /* Smooth View Transitions API theme crossfade */
 ::view-transition-old(root),
 ::view-transition-new(root) {

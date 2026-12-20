@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,90 +11,138 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 interface NavItem {
   id: string;
   label: string;
-  anchor: string;
+  href: string;
+  sectionId: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "top", label: "HOME", anchor: "#top" },
-  { id: "about", label: "ABOUT", anchor: "#about" },
-  { id: "work", label: "PROJECTS", anchor: "#work" },
-  { id: "stack", label: "STACK", anchor: "#stack" },
-  { id: "experience", label: "EXPERIENCE", anchor: "#experience" },
-  { id: "contact", label: "CONTACT", anchor: "#contact" },
+  { id: "home", label: "HOME", href: "/#top", sectionId: "top" },
+  { id: "about", label: "ABOUT", href: "/#about", sectionId: "about" },
+  { id: "projects", label: "PROJECTS", href: "/#work", sectionId: "work" },
+  { id: "stack", label: "STACK", href: "/#stack", sectionId: "stack" },
+  {
+    id: "experience",
+    label: "EXPERIENCE",
+    href: "/#experience",
+    sectionId: "experience",
+  },
+  { id: "contact", label: "CONTACT", href: "/#contact", sectionId: "contact" },
 ];
 
-const SECTION_ORDER = ["top", "work", "stack", "experience", "about", "contact"];
+const HASH_TO_NAV_ID: Record<string, string> = {
+  "#top": "home",
+  "#about": "about",
+  "#work": "projects",
+  "#stack": "stack",
+  "#experience": "experience",
+  "#contact": "contact",
+};
+
+const SECTION_TO_NAV_ID: Record<string, string> = {
+  work: "projects",
+  stack: "stack",
+  experience: "experience",
+  about: "about",
+  contact: "contact",
+};
 
 export function Navbar() {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
 
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("top");
+  const [activeId, setActiveId] = useState<string>("home");
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Route-aware initialization & URL hash sync
   useEffect(() => {
     if (pathname.startsWith("/work")) {
-      setActiveId("work");
-    } else if (pathname !== "/") {
-      setActiveId("top");
+      setActiveId("projects");
+      return;
+    }
+    if (pathname !== "/") {
+      setActiveId("home");
+      return;
+    }
+    const mapped = HASH_TO_NAV_ID[window.location.hash];
+    if (mapped) {
+      setActiveId(mapped);
+    } else {
+      setActiveId("home");
     }
   }, [pathname]);
 
+  // Frosted scroll backdrop + IntersectionObserver section tracking on /
   useEffect(() => {
     let rafId = 0;
 
-    const updateOnScroll = () => {
+    const handleScrollCheck = () => {
       rafId = 0;
       const y = window.scrollY;
       setIsScrolled(y > 10);
 
       if (pathname !== "/") return;
 
-      if (y < 120) {
-        setActiveId("top");
+      if (y < 140) {
+        setActiveId("home");
         return;
       }
 
       const nearBottom =
-        window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+        window.innerHeight + y >= document.documentElement.scrollHeight - 60;
       if (nearBottom) {
         setActiveId("contact");
-        return;
       }
-
-      const candidates = SECTION_ORDER.filter((id) => id !== "top")
-        .map((id) => {
-          const el = document.getElementById(id);
-          if (!el) return null;
-          return { id, top: el.getBoundingClientRect().top };
-        })
-        .filter((entry): entry is { id: string; top: number } => entry !== null)
-        .sort((a, b) => a.top - b.top);
-
-      let current = "top";
-      for (const item of candidates) {
-        if (item.top <= 180) {
-          current = item.id;
-        }
-      }
-      setActiveId(current);
     };
 
-    const handleScroll = () => {
+    const onScroll = () => {
       if (rafId === 0) {
-        rafId = window.requestAnimationFrame(updateOnScroll);
+        rafId = window.requestAnimationFrame(handleScrollCheck);
       }
     };
 
-    updateOnScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
+    handleScrollCheck();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    let observer: IntersectionObserver | null = null;
+    if (pathname === "/") {
+      const heroEl = document.querySelector<HTMLElement>(
+        'section[aria-labelledby="hero-heading"]'
+      );
+      const sectionEls = Object.keys(SECTION_TO_NAV_ID)
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (window.scrollY < 140) {
+            setActiveId("home");
+            return;
+          }
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const targetId = entry.target.id;
+            if (!targetId && entry.target === heroEl) {
+              setActiveId("home");
+            } else if (targetId && SECTION_TO_NAV_ID[targetId]) {
+              setActiveId(SECTION_TO_NAV_ID[targetId]);
+            }
+          }
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+
+      if (heroEl) observer.observe(heroEl);
+      for (const el of sectionEls) {
+        observer.observe(el);
+      }
+    }
 
     return () => {
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("scroll", onScroll);
+      observer?.disconnect();
     };
   }, [pathname]);
 
@@ -113,8 +161,35 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", handleEsc);
   }, [mobileOpen]);
 
-  const resolveHref = (anchor: string) =>
-    pathname === "/" ? anchor : `/${anchor}`;
+  const handleNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    item: NavItem
+  ) => {
+    setActiveId(item.id);
+    setMobileOpen(false);
+
+    if (pathname !== "/") return;
+
+    event.preventDefault();
+    if (item.sectionId === "top") {
+      window.scrollTo({
+        top: 0,
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      });
+    } else {
+      const target = document.getElementById(item.sectionId);
+      if (target) {
+        target.scrollIntoView({
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    }
+    window.history.replaceState(null, "", `#${item.sectionId}`);
+  };
+
+  const resolveHref = (item: NavItem) =>
+    pathname === "/" ? `#${item.sectionId}` : item.href;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -128,7 +203,8 @@ export function Navbar() {
         <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-4 px-8 py-4 lg:px-14">
           {/* Left Zone — Light Mode Exact PNG Lockup + Dark Mode Obsidian Lockup */}
           <Link
-            href={resolveHref("#top")}
+            href={pathname === "/" ? "#top" : "/#top"}
+            onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
             aria-label="Soumik Kar — AI & Full-Stack Engineer"
             className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
           >
@@ -163,19 +239,22 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Center Zone — Horizontal Nav Links + Sliding Active Pill */}
+          {/* Center Zone — Horizontal Nav Links + Sculpted Curved Rectangular Spring Pill */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-[var(--muted)] md:flex lg:gap-4"
+            onMouseLeave={() => setHoveredId(null)}
+            className="hidden items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em] md:flex lg:gap-3"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <Link
                   key={item.id}
-                  href={resolveHref(item.anchor)}
+                  href={resolveHref(item)}
+                  onClick={(e) => handleNavClick(e, item)}
+                  onMouseEnter={() => setHoveredId(item.id)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-[100px] px-4 py-1 transition-colors duration-200 ${
+                  className={`relative whitespace-nowrap rounded-[12px] px-4 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 ${
                     isActive
                       ? "font-medium text-[var(--fg)]"
                       : "text-[var(--muted)] hover:text-[var(--fg)]"
@@ -183,13 +262,31 @@ export function Navbar() {
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="activeNavPill"
+                      layoutId="activeNavRectPill"
+                      aria-hidden="true"
                       transition={
                         shouldReduceMotion
                           ? { duration: 0 }
-                          : { type: "spring", stiffness: 380, damping: 32 }
+                          : {
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 30,
+                              mass: 0.8,
+                            }
                       }
-                      className="absolute inset-0 -z-10 rounded-[100px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] shadow-[var(--nav-pill-shadow)]"
+                      className="nav-sculpted-pill absolute inset-0 z-0"
+                    />
+                  )}
+                  {hoveredId === item.id && !isActive && (
+                    <motion.span
+                      layoutId="hoverNavRectGhost"
+                      aria-hidden="true"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 460, damping: 34 }
+                      }
+                      className="absolute inset-0 z-0 rounded-[12px] bg-[var(--surface-2)]/70"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -207,7 +304,7 @@ export function Navbar() {
               }
               aria-label="Open command palette"
               title="Command palette (⌘K)"
-              className="hidden h-[36px] items-center justify-center rounded-[100px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] px-3 font-mono text-[11px] font-medium text-[var(--muted)] shadow-[var(--nav-pill-shadow)] transition-transform duration-150 hover:scale-[1.02] hover:text-[var(--fg)] active:scale-[0.98] sm:inline-flex"
+              className="hidden h-[36px] items-center justify-center rounded-[12px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] px-3 font-mono text-[11px] font-medium text-[var(--muted)] shadow-[var(--nav-pill-shadow)] transition-transform duration-150 hover:scale-[1.02] hover:text-[var(--fg)] active:scale-[0.98] sm:inline-flex"
             >
               <kbd className="font-mono">⌘K</kbd>
             </button>
@@ -215,7 +312,8 @@ export function Navbar() {
             <ThemeToggle />
 
             <Link
-              href={resolveHref("#contact")}
+              href={resolveHref(NAV_ITEMS[5])}
+              onClick={(e) => handleNavClick(e, NAV_ITEMS[5])}
               className="sculpted-cta-pill !hidden !h-[40px] min-w-[124px] !px-5 font-mono !text-[11px] uppercase tracking-[0.08em] md:!inline-flex"
             >
               GET IN TOUCH
@@ -230,7 +328,7 @@ export function Navbar() {
               aria-label={
                 mobileOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="flex h-[40px] w-[40px] items-center justify-center rounded-[100px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] text-[var(--fg)] shadow-[var(--nav-pill-shadow)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] md:hidden"
+              className="flex h-[40px] w-[40px] items-center justify-center rounded-[12px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] text-[var(--fg)] shadow-[var(--nav-pill-shadow)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -254,11 +352,11 @@ export function Navbar() {
                 return (
                   <li key={item.id}>
                     <Link
-                      href={resolveHref(item.anchor)}
-                      onClick={() => setMobileOpen(false)}
-                      className={`block rounded-[100px] px-4 py-2 transition-colors ${
+                      href={resolveHref(item)}
+                      onClick={(e) => handleNavClick(e, item)}
+                      className={`block rounded-[12px] px-4 py-2 transition-colors ${
                         isActive
-                          ? "border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] font-medium text-[var(--fg)] shadow-[var(--nav-pill-shadow)]"
+                          ? "nav-sculpted-pill font-medium text-[var(--fg)]"
                           : "text-[var(--muted)] hover:text-[var(--fg)]"
                       }`}
                     >
@@ -274,13 +372,13 @@ export function Navbar() {
                     setMobileOpen(false);
                     window.dispatchEvent(new Event("open-command-palette"));
                   }}
-                  className="inline-flex h-[40px] items-center justify-center rounded-[100px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] px-4 font-mono text-xs text-[var(--fg)] shadow-[var(--nav-pill-shadow)]"
+                  className="inline-flex h-[40px] items-center justify-center rounded-[12px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] px-4 font-mono text-xs text-[var(--fg)] shadow-[var(--nav-pill-shadow)]"
                 >
                   ⌘K
                 </button>
                 <Link
-                  href={resolveHref("#contact")}
-                  onClick={() => setMobileOpen(false)}
+                  href={resolveHref(NAV_ITEMS[5])}
+                  onClick={(e) => handleNavClick(e, NAV_ITEMS[5])}
                   className="sculpted-cta-pill !h-[40px] flex-1 !px-5 font-mono !text-[11px] uppercase tracking-[0.08em]"
                 >
                   GET IN TOUCH
