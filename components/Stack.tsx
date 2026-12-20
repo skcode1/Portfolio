@@ -9,7 +9,7 @@ export function Stack() {
     >
       <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="type-mono-label text-accent">Technical Inventory</p>
+          <p className="type-mono-label text-muted">Technical Inventory</p>
           <h2 id="stack-heading" className="type-h2 mt-2 text-fg">
             Stack
           </h2>
@@ -30,7 +30,7 @@ export function Stack() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]"
+                  className="rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--fg)]/85"
                 >
                   {item}
                 </li>

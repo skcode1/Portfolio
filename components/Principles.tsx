@@ -8,7 +8,7 @@ export function Principles() {
       className="mx-auto max-w-container scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
     >
       <div className="mb-10">
-        <p className="type-mono-label text-accent">Engineering Telemetry</p>
+        <p className="type-mono-label text-muted">Engineering Telemetry</p>
         <h2 id="principles-heading" className="type-h2 mt-2 text-fg">
           Focus &amp; Principles
         </h2>
@@ -42,7 +42,7 @@ export function Principles() {
                 key={principle.number}
                 className="grid grid-cols-[2rem_1fr] gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-4"
               >
-                <div className="font-mono text-xs font-medium text-accent">
+                <div className="font-mono text-xs font-medium text-muted">
                   {principle.number}
                 </div>
                 <div>

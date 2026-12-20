@@ -83,7 +83,7 @@ export function Hero() {
             <span className="type-mono-label text-muted">
               {PROFILE.location}
             </span>
-            <span className="font-mono text-xs text-accent">
+            <span className="font-mono text-xs text-muted">
               {PROFILE.timezoneLabel}
             </span>
           </div>

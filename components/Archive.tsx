@@ -10,7 +10,7 @@ export function Archive() {
     >
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="type-mono-label text-accent">Index</p>
+          <p className="type-mono-label text-muted">Index</p>
           <h2 id="archive-heading" className="type-h2 mt-2 text-fg">
             Archive &amp; Utilities
           </h2>

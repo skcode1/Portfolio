@@ -58,7 +58,7 @@ export function CaseStudyCard({
       >
         {/* Solid 44px circular index badge, inset from the card corner */}
         <span
-          className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] font-mono text-xs font-medium text-[var(--muted)]"
+          className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] font-mono text-xs font-medium text-[var(--fg)]"
           aria-label={`Case study ${project.number}`}
         >
           {project.number}
@@ -149,7 +149,7 @@ export function CaseStudyCard({
                 <div
                   className={
                     project.hasMeasuredOutcome
-                      ? "rounded-tag border border-accent/45 bg-accent-soft px-3.5 py-2.5"
+                      ? "rounded-tag border border-accent bg-accent-soft px-3.5 py-2.5"
                       : "rounded-tag border border-line bg-surface-2 px-3.5 py-2.5"
                   }
                 >
@@ -196,7 +196,7 @@ export function CaseStudyCard({
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]"
+              className="rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--fg)]/85"
             >
               {tag}
             </li>

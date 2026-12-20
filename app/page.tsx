@@ -32,7 +32,7 @@ export default function HomePage() {
         >
           <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="type-mono-label text-accent">Selected Work</p>
+              <p className="type-mono-label text-muted">Selected Work</p>
               <h2 id="work-heading" className="type-h2 mt-2 text-fg">
                 Flagship Case Studies
               </h2>

@@ -62,12 +62,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0F1B2D" },
-    { media: "(prefers-color-scheme: light)", color: "#F3F6FA" },
+    { media: "(prefers-color-scheme: light)", color: "#ECEBE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#181A1F" },
   ],
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='light'?'#F3F6FA':'#0F1B2D');}}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');var r;if(t==='dark'){r='dark';}else if(t==='light'){r='light';}else if(t==='system'){r=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}else{r='light';}document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='light'?'#ECEBE6':'#181A1F');}}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export default function RootLayout({
   children,
@@ -77,12 +77,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#0F1B2D" />
+        <meta name="theme-color" content="#ECEBE6" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">

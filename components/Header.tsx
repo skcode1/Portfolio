@@ -15,7 +15,7 @@ const NAV_LINKS = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[var(--header-bg)] backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-[var(--bg)]/85 backdrop-blur-md">
       <div className="relative mx-auto flex h-16 max-w-container items-center justify-between gap-3 px-5 sm:px-8">
         <Link
           href="/#top"

@@ -9,7 +9,7 @@ export function About() {
       className="mx-auto max-w-container scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
     >
       <div className="mb-10">
-        <p className="type-mono-label text-accent">Background</p>
+        <p className="type-mono-label text-muted">Background</p>
         <h2 id="about-heading" className="type-h2 mt-2 text-fg">
           About &amp; Credentials
         </h2>

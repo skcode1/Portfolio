@@ -14,7 +14,7 @@ function resolveTheme(pref: ThemePreference): "dark" | "light" {
       ? "light"
       : "dark";
   }
-  return "dark";
+  return "light";
 }
 
 export function applyThemePreference(pref: ThemePreference): void {
@@ -29,7 +29,7 @@ export function applyThemePreference(pref: ThemePreference): void {
   if (themeMeta) {
     themeMeta.setAttribute(
       "content",
-      resolved === "light" ? "#F3F6FA" : "#0F1B2D",
+      resolved === "light" ? "#ECEBE6" : "#181A1F",
     );
   }
   window.dispatchEvent(
@@ -48,7 +48,7 @@ const OPTIONS: {
 ];
 
 export function ThemeToggle() {
-  const [preference, setPreference] = useState<ThemePreference>("dark");
+  const [preference, setPreference] = useState<ThemePreference>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -58,17 +58,17 @@ export function ThemeToggle() {
       if (stored === "dark" || stored === "light" || stored === "system") {
         setPreference(stored);
       } else {
-        setPreference("system");
+        setPreference("light");
       }
     } catch {
-      setPreference("dark");
+      setPreference("light");
     }
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
     const handleMediaChange = () => {
       try {
         const stored = localStorage.getItem("theme");
-        if (!stored || stored === "system") {
+        if (stored === "system") {
           document.documentElement.dataset.theme = mediaQuery.matches
             ? "light"
             : "dark";
@@ -105,7 +105,7 @@ export function ThemeToggle() {
       className="inline-flex items-center rounded-pill border border-line bg-surface p-0.5"
     >
       {OPTIONS.map(({ value, label, Icon }) => {
-        const active = mounted ? preference === value : value === "dark";
+        const active = mounted ? preference === value : value === "light";
         return (
           <button
             key={value}

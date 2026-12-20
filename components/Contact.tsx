@@ -108,7 +108,7 @@ export function Contact() {
         className="mx-auto max-w-container scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
       >
         <div className="mb-10">
-          <p className="type-mono-label text-accent">Get in Touch</p>
+          <p className="type-mono-label text-muted">Get in Touch</p>
           <h2 id="contact-heading" className="type-h2 mt-2 text-fg">
             Contact
           </h2>

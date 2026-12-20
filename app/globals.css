@@ -3,52 +3,48 @@
 @tailwind utilities;
 
 :root,
+[data-theme="light"] {
+  /* 60% Dominant Warm Stone Ground & Surface Elevation */
+  --bg: #ECEBE6;
+  --surface: #F7F6F2;
+  --surface-2: #E2E0D8;
+  --surface-hover: #D8D5CC;
+  --backdrop: rgba(42, 45, 52, 0.45);
+
+  /* 30% Deep Charcoal Slate Typography & Structural Hierarchy */
+  --fg: #2A2D34;
+  --muted: #525763;
+  --line: rgba(42, 45, 52, 0.14);
+  --line-strong: rgba(42, 45, 52, 0.28);
+
+  /* 10% Electric Royal Cobalt Accent */
+  --accent: #2F5BFF;
+  --accent-soft: rgba(47, 91, 255, 0.10);
+  --accent-ink: #FFFFFF;
+  --danger: #B91C1C;
+  --card-shadow: 0 1px 3px rgba(42, 45, 52, 0.05);
+  color-scheme: light;
+}
+
 [data-theme="dark"] {
-  /* 60% Dominant Navy Ground & Surface Elevation */
-  --bg: #0F1B2D;
-  --surface: #15243B;
-  --surface-2: #1C2F4C;
-  --surface-hover: #223859;
-  --header-bg: rgba(15, 27, 45, 0.85);
-  --backdrop: rgba(15, 27, 45, 0.78);
+  /* Cohesive Inverted Slate/Stone Dark Mode */
+  --bg: #181A1F;
+  --surface: #202329;
+  --surface-2: #2A2D34;
+  --surface-hover: #333740;
+  --backdrop: rgba(10, 11, 13, 0.72);
 
-  /* 30% Cool Slate Structural Hierarchy & Typography */
-  --fg: #F1F5FA;
-  --muted: #B8C4D6;
-  --line: rgba(184, 196, 214, 0.18);
-  --line-strong: rgba(184, 196, 214, 0.34);
+  --fg: #ECEBE6;
+  --muted: #A6ABB5;
+  --line: rgba(236, 235, 230, 0.14);
+  --line-strong: rgba(236, 235, 230, 0.28);
 
-  /* 10% Electric Teal Accent */
-  --accent: #37E0D0;
-  --accent-soft: rgba(55, 224, 208, 0.12);
-  --accent-ink: #0F1B2D;
+  --accent: #5C7EFF;
+  --accent-soft: rgba(92, 126, 255, 0.14);
+  --accent-ink: #FFFFFF;
   --danger: #FCA5A5;
   --card-shadow: none;
   color-scheme: dark;
-}
-
-[data-theme="light"] {
-  /* 60% Cool Slate-Tinted Paper Ground & Surfaces */
-  --bg: #F3F6FA;
-  --surface: #FFFFFF;
-  --surface-2: #E6ECF4;
-  --surface-hover: #DCE4F0;
-  --header-bg: rgba(243, 246, 250, 0.88);
-  --backdrop: rgba(15, 27, 45, 0.45);
-
-  /* 30% Deep Navy Ink & Structural Hierarchy */
-  --fg: #0F1B2D;
-  --muted: #475569;
-  --line: rgba(15, 27, 45, 0.12);
-  --line-strong: rgba(15, 27, 45, 0.25);
-
-  /* 10% WCAG AA Daylight Teal Accent */
-  --accent: #0E9F92;
-  --accent-soft: rgba(14, 159, 146, 0.10);
-  --accent-ink: #FFFFFF;
-  --danger: #B91C1C;
-  --card-shadow: 0 1px 2px rgba(15, 27, 45, 0.06);
-  color-scheme: light;
 }
 
 @layer base {

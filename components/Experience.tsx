@@ -9,7 +9,7 @@ export function Experience() {
     >
       <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="type-mono-label text-accent">Timeline</p>
+          <p className="type-mono-label text-muted">Timeline</p>
           <h2 id="experience-heading" className="type-h2 mt-2 text-fg">
             Experience
           </h2>
