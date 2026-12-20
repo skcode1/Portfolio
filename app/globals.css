@@ -438,28 +438,6 @@ dialog.cmd-dialog::backdrop {
   display: block !important;
 }
 
-/* Hero portrait warm dark-mode backdrop glow (borderless) */
-.hero-portrait-glow {
-  display: none;
-}
-
-[data-theme="dark"] .hero-portrait-glow {
-  display: block;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(242, 224, 199, 0.28) 0%,
-    rgba(242, 224, 199, 0.14) 42%,
-    rgba(242, 224, 199, 0.05) 60%,
-    transparent 74%
-  );
-}
-
-[data-theme="dark"] .hero-portrait-img {
-  mix-blend-mode: normal;
-  filter: contrast(1.06) brightness(0.98)
-    drop-shadow(0 18px 42px rgba(242, 224, 199, 0.3));
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

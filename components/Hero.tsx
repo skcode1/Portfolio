@@ -36,7 +36,7 @@ export function Hero() {
     <MotionConfig reducedMotion="user">
       <section
         aria-labelledby="hero-heading"
-        className="flex min-h-[calc(100vh-88px)] min-h-[calc(100dvh-88px)] w-full items-center dark:bg-[radial-gradient(ellipse_60%_50%_at_70%_40%,rgba(192,139,99,0.08),transparent_70%)]"
+        className="flex min-h-[calc(100vh-88px)] min-h-[calc(100dvh-88px)] w-full items-center"
       >
         <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-[5%] pb-10 pt-2 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-[72px] lg:pb-12 xl:px-[96px]">
           {/* Left Column */}
@@ -119,14 +119,8 @@ export function Hero() {
                       },
                     }
               }
-              className="relative flex w-full max-w-[430px] select-none items-center justify-center lg:mt-2 xl:max-w-[470px]"
+              className="relative flex w-full max-w-[430px] select-none items-center justify-center bg-transparent shadow-none lg:mt-2 xl:max-w-[470px]"
             >
-              {/* Dark-mode warm maroon / light brown ambient backdrop glow (no box edges) */}
-              <div
-                aria-hidden="true"
-                className="hero-portrait-glow pointer-events-none absolute inset-[-12%] rounded-full opacity-90 blur-3xl"
-              />
-
               {/* Light Mode Portrait (unchanged) */}
               <Image
                 src="/images/hero-portrait.png"
@@ -137,14 +131,14 @@ export function Hero() {
                 className="relative z-10 h-auto max-h-[76dvh] w-full object-contain mix-blend-multiply dark:hidden"
               />
 
-              {/* Dark Mode Portrait (White-Pencil Sketch) */}
+              {/* Dark Mode Portrait (clean, no glow halo) */}
               <Image
                 src="/images/White-Pencil Portrait of a Confident Gentleman.png"
                 alt="White-pencil sketch portrait of Soumik Kar"
                 width={960}
                 height={1120}
                 priority
-                className="hero-portrait-img relative z-10 hidden h-auto max-h-[76dvh] w-full object-contain dark:block"
+                className="relative z-10 hidden h-auto max-h-[76dvh] w-full bg-transparent object-contain shadow-none drop-shadow-none mix-blend-lighten dark:block"
               />
             </motion.div>
           </div>
