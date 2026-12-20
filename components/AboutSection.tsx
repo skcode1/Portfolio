@@ -126,21 +126,20 @@ export function AboutSection({
         </h2>
       )}
 
-      {/* Top 2-Column Bento: Bio Card + Large Left-Side Showcase (8 cols) | Music Player (4 cols) */}
-      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-        {/* Left Column: Existing Group 20.png Bio Card + Large Left-Side Pop-Out */}
+      {/* Top 2-Column Bento: Bio Asset (8 cols) | Music Player (4 cols) */}
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+        {/* Left Column: Bio Asset directly on background (no extra outer box/frame) */}
         <div className="relative lg:col-span-8">
-          <div className="relative aspect-[850/512] w-full overflow-hidden rounded-[20px] border border-black/5 bg-[#F4F1EC] shadow-[0_10px_28px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#141418]">
-            <Image
-              src="/images/Group 20.png"
-              alt="Soumik Kar sketch portrait and bio — Chennai, Tamil Nadu, India"
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              className="object-cover"
-            />
-          </div>
+          <Image
+            src="/images/Group 20.png"
+            alt="Soumik Kar sketch portrait and bio — Chennai, Tamil Nadu, India"
+            width={850}
+            height={512}
+            priority
+            unoptimized
+            sizes="(max-width: 1024px) 100vw, 66vw"
+            className="block h-auto w-full rounded-[14px] object-contain"
+          />
 
           {/* Clean Large Left-Side Pop-Out Over Bio Card (Right Music Player Stays 100% Untouched) */}
           <AnimatePresence>
