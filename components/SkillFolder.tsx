@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import type { SkillFolderDefinition, SkillCategoryId } from "@/data/stack";
 
@@ -313,7 +314,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           )}
         </div>
 
-        {/* Layer 3 (z-20): 3D Perspective Front Folder Flap */}
+        {/* Layer 3 (z-20): 3D Perspective Front Folder Flap using clean PNG cover */}
         <motion.div
           initial={false}
           animate={{
@@ -328,47 +329,31 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           style={{
             transformOrigin: "bottom center",
             transformPerspective: 900,
-            background: folder.flapGradient,
-            color: folder.inkColor,
           }}
-          className="relative z-20 flex h-full w-full flex-col justify-between rounded-[18px] p-6 shadow-[0_6px_18px_rgba(0,0,0,0.12)] dark:border dark:border-white/[0.12]"
+          className="relative z-20 h-full w-full select-none"
         >
-          {/* Top Row: Folder Index + Item Count */}
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-medium tracking-[0.08em] opacity-80 tabular-nums">
-              {folder.index}
-            </span>
+          <Image
+            src={folder.coverImage}
+            alt={`${folder.title} folder`}
+            width={276}
+            height={184}
+            priority
+            unoptimized
+            className="block h-full w-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]"
+          />
+
+          {/* Plain text OPEN / CLOSE toggle baseline-aligned with baked-in folder label */}
+          <span className="pointer-events-none absolute bottom-[23%] right-[6%] z-30 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-colors duration-200 group-hover:text-white">
+            <span>{isOpen ? "close" : "open"}</span>
             <span
-              style={{
-                borderColor:
-                  folder.id === "frontend"
-                    ? "rgba(31, 34, 39, 0.28)"
-                    : "rgba(255, 255, 255, 0.28)",
-              }}
-              className="rounded-full border px-2.5 py-0.5 font-mono text-[11px] opacity-90 tabular-nums"
+              aria-hidden="true"
+              className={`inline-block transition-transform duration-200 ${
+                isOpen ? "rotate-180" : "group-hover:translate-y-0.5"
+              }`}
             >
-              {folder.countLabel}
+              ↓
             </span>
-          </div>
-
-          {/* Bottom Row: Bold Folder Title + Plain Text Toggle */}
-          <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-            <h3 className="pb-0.5 font-sans text-[20px] font-bold uppercase leading-none tracking-[0.02em] text-white sm:text-[22px]">
-              {folder.title}
-            </h3>
-
-            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-white/90 transition-colors duration-200 group-hover:text-white">
-              <span>{isOpen ? "close" : "open"}</span>
-              <span
-                aria-hidden="true"
-                className={`inline-block transition-transform duration-200 ${
-                  isOpen ? "rotate-180" : "group-hover:translate-y-0.5"
-                }`}
-              >
-                ↓
-              </span>
-            </span>
-          </div>
+          </span>
         </motion.div>
       </button>
     </div>
