@@ -139,8 +139,8 @@ export function AboutCreativeTechnical() {
             />
           </button>
 
-          {/* Slot 3: Interactive 9-Poster Carousel */}
-          <div className="relative aspect-square w-full overflow-hidden rounded-[12px] border border-black/10 bg-[#DFD7CE]/40 shadow-[0_10px_24px_rgba(0,0,0,0.08)] dark:border-white/15 dark:bg-white/5">
+          {/* Slot 3: Interactive 9-Poster Carousel (Edge-to-Edge Blurred Backdrop + Crisp Uncropped Poster) */}
+          <div className="relative aspect-square w-full overflow-hidden rounded-[12px] border border-black/10 bg-[#1A1918]/10 shadow-[0_10px_24px_rgba(0,0,0,0.08)] dark:border-white/15 dark:bg-black/30">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={posterIndex}
@@ -189,6 +189,17 @@ export function AboutCreativeTechnical() {
                 aria-label={`Expand ${CREATIVE_POSTERS[posterIndex].title} poster (${posterIndex + 1} of ${CREATIVE_POSTERS.length})`}
                 className="relative h-full w-full cursor-grab touch-pan-y select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] active:cursor-grabbing"
               >
+                {/* Blurred matching backdrop so the card fills edge-to-edge with zero empty margins */}
+                <Image
+                  src={CREATIVE_POSTERS[posterIndex].src}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  draggable={false}
+                  className="pointer-events-none scale-110 select-none object-cover opacity-85 blur-2xl"
+                />
+                {/* Crisp uncropped foreground poster (keeps 9:16 story headlines & logos intact) */}
                 <Image
                   src={CREATIVE_POSTERS[posterIndex].src}
                   alt={CREATIVE_POSTERS[posterIndex].title}
@@ -196,7 +207,7 @@ export function AboutCreativeTechnical() {
                   priority
                   sizes="(max-width: 768px) 100vw, 33vw"
                   draggable={false}
-                  className="pointer-events-none select-none object-contain p-1.5"
+                  className="pointer-events-none relative z-[1] select-none object-contain object-center drop-shadow-[0_10px_24px_rgba(0,0,0,0.35)]"
                 />
               </motion.div>
             </AnimatePresence>
