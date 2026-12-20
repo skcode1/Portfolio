@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { EXPERIENCE } from "@/data/experience";
 import { PROFILE } from "@/data/profile";
-import { AboutGitHubCard } from "@/components/AboutGitHubCard";
+import { GitHubLiveActivity } from "@/components/GitHubLiveActivity";
 import { AboutMiniClock } from "@/components/AboutMiniClock";
 import { VerticalTrainRail } from "@/components/ScrollTrainTrack";
 
@@ -139,28 +139,8 @@ export function AboutExtendedSections() {
         </VerticalTrainRail>
       </section>
 
-      {/* 3. GitHub & Open Source (@skcode1) */}
-      <section
-        aria-labelledby="oss-heading"
-        className="border-t border-[var(--line)] pt-16"
-      >
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2
-            id="oss-heading"
-            className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#1A1918] dark:text-[#F6F6F4]"
-          >
-            GitHub &amp;{" "}
-            <span className="text-[#5A3A22] dark:text-[#C08B63]">
-              open source.
-            </span>
-          </h2>
-          <p className="font-mono text-xs text-[var(--muted)]">
-            Live public profile · @skcode1
-          </p>
-        </div>
-
-        <AboutGitHubCard />
-      </section>
+      {/* 3. Live GitHub Contribution & Activity Overview (@skcode1) */}
+      <GitHubLiveActivity />
 
       {/* 4. Personal Notes / Bento Strip */}
       <section
