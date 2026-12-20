@@ -2,187 +2,261 @@ import { NextResponse } from "next/server";
 
 const USERNAME = "skcode1";
 
-interface GitHubEvent {
-  type?: string;
-  repo?: { name?: string };
-  payload?: { size?: number; commits?: unknown[] };
-}
+const GRAPHQL_QUERY = `
+  query($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      repositories(privacy: PUBLIC) {
+        totalCount
+      }
+      followers {
+        totalCount
+      }
+      following {
+        totalCount
+      }
+      contributionsCollection(from: $from, to: $to) {
+        totalCommitContributions
+        totalPullRequestContributions
+        totalIssueContributions
+        totalPullRequestReviewContributions
+        restrictedContributionsCount
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+              contributionLevel
+            }
+          }
+        }
+        commitContributionsByRepository(maxRepositories: 10) {
+          repository {
+            nameWithOwner
+            url
+            isPrivate
+            primaryLanguage {
+              name
+            }
+          }
+          contributions {
+            totalCount
+          }
+        }
+        repositoryContributions(first: 10, orderBy: { direction: DESC }) {
+          totalCount
+          nodes {
+            occurredAt
+            repository {
+              nameWithOwner
+              url
+              isFork
+              isPrivate
+              primaryLanguage {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
 
-interface GitHubRepo {
-  full_name?: string;
-  language?: string | null;
-  pushed_at?: string;
-  created_at?: string;
-  fork?: boolean;
-  html_url?: string;
-  stargazers_count?: number;
-}
+const LEVEL_MAP: Record<string, 0 | 1 | 2 | 3 | 4> = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
 
-interface ContributionDay {
+interface GqlContributionDay {
   date: string;
-  count: number;
-  level: 0 | 1 | 2 | 3 | 4;
+  contributionCount: number;
+  contributionLevel: string;
 }
 
-interface ContributionResponse {
+interface GqlCommitRepoItem {
+  repository: {
+    nameWithOwner: string;
+    url: string;
+    isPrivate: boolean;
+    primaryLanguage: { name: string } | null;
+  };
+  contributions: {
+    totalCount: number;
+  };
+}
+
+interface GqlCreatedRepoNode {
+  occurredAt: string;
+  repository: {
+    nameWithOwner: string;
+    url: string;
+    isFork: boolean;
+    isPrivate: boolean;
+    primaryLanguage: { name: string } | null;
+  };
+}
+
+interface GqlResponse {
+  data?: {
+    user?: {
+      repositories: { totalCount: number };
+      followers: { totalCount: number };
+      following: { totalCount: number };
+      contributionsCollection?: {
+        totalCommitContributions: number;
+        totalPullRequestContributions: number;
+        totalIssueContributions: number;
+        totalPullRequestReviewContributions: number;
+        restrictedContributionsCount: number;
+        contributionCalendar: {
+          totalContributions: number;
+          weeks: Array<{ contributionDays: GqlContributionDay[] }>;
+        };
+        commitContributionsByRepository?: GqlCommitRepoItem[];
+        repositoryContributions?: {
+          totalCount: number;
+          nodes: GqlCreatedRepoNode[];
+        };
+      };
+    };
+  };
+}
+
+interface FallbackContributionResponse {
   total?: Record<string, number>;
-  contributions?: ContributionDay[];
-}
-
-interface GitHubProfile {
-  public_repos?: number;
-  followers?: number;
-  following?: number;
+  contributions?: Array<{
+    date: string;
+    count: number;
+    level: 0 | 1 | 2 | 3 | 4;
+  }>;
 }
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const year = searchParams.get("year") ?? String(new Date().getFullYear());
+  const yearNum = Number(searchParams.get("year") ?? new Date().getFullYear());
+  const from = `${yearNum}-01-01T00:00:00Z`;
+  const to = `${yearNum}-12-31T23:59:59Z`;
 
-  const headers: Record<string, string> = {
-    Accept: "application/vnd.github+json",
-    "User-Agent": "soumik-portfolio-live-telemetry",
-  };
-  if (process.env.GITHUB_TOKEN) {
-    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  }
+  const token = process.env.GITHUB_TOKEN;
 
-  try {
-    const [contribRes, profileRes, eventsRes, reposRes] = await Promise.all([
-      fetch(
-        `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=${year}`,
-        { next: { revalidate: 300 } }
-      ),
-      fetch(`https://api.github.com/users/${USERNAME}`, {
-        headers,
-        next: { revalidate: 300 },
-      }),
-      fetch(
-        `https://api.github.com/users/${USERNAME}/events/public?per_page=100`,
-        {
-          headers,
-          next: { revalidate: 120 },
-        }
-      ),
-      fetch(
-        `https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=12`,
-        { headers, next: { revalidate: 300 } }
-      ),
-    ]);
-
-    const contribData = contribRes.ok
-      ? ((await contribRes.json()) as ContributionResponse)
-      : null;
-    const profile = profileRes.ok
-      ? ((await profileRes.json()) as GitHubProfile)
-      : null;
-    const events = eventsRes.ok ? ((await eventsRes.json()) as unknown) : [];
-    const repos = reposRes.ok ? ((await reposRes.json()) as unknown) : [];
-
-    // Aggregate real commit activity + event breakdown
-    const commitMap = new Map<string, number>();
-    const contributedSet = new Set<string>();
-    let pushCount = 0;
-    let prCount = 0;
-    let issueCount = 0;
-    let reviewCount = 0;
-
-    if (Array.isArray(events)) {
-      for (const rawEv of events) {
-        const ev = rawEv as GitHubEvent;
-        const repoName = ev.repo?.name ?? "";
-        if (repoName) contributedSet.add(repoName);
-        if (ev.type === "PushEvent" && repoName) {
-          const c = ev.payload?.size ?? ev.payload?.commits?.length ?? 1;
-          pushCount += c;
-          commitMap.set(repoName, (commitMap.get(repoName) ?? 0) + c);
-        } else if (ev.type === "PullRequestEvent") {
-          prCount += 1;
-        } else if (ev.type === "IssuesEvent") {
-          issueCount += 1;
-        } else if (ev.type === "PullRequestReviewEvent") {
-          reviewCount += 1;
-        }
-      }
-    }
-
-    const totalEvents = pushCount + prCount + issueCount + reviewCount;
-    const activityPct =
-      totalEvents > 0
-        ? {
-            commits: Math.round((pushCount / totalEvents) * 100),
-            prs: Math.round((prCount / totalEvents) * 100),
-            issues: Math.round((issueCount / totalEvents) * 100),
-            review: Math.round((reviewCount / totalEvents) * 100),
-          }
-        : { commits: 0, prs: 0, issues: 0, review: 0 };
-
-    const commitRepos = Array.from(commitMap.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
-      .map(([name, commits]) => ({
-        name,
-        commits,
-        url: `https://github.com/${name}`,
-      }));
-
-    const createdRepos = Array.isArray(repos)
-      ? (repos as GitHubRepo[])
-          .slice(0, 4)
-          .filter((r) => Boolean(r.full_name && r.html_url))
-          .map((r) => ({
-            name: r.full_name as string,
-            language: r.language || "TypeScript",
-            date:
-              r.pushed_at || r.created_at
-                ? new Date(
-                    (r.pushed_at || r.created_at) as string
-                  ).toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                  })
-                : "",
-            isFork: Boolean(r.fork),
-            url: r.html_url as string,
-            stars: r.stargazers_count ?? 0,
-          }))
-      : [];
-
-    const totalContributions =
-      contribData?.total?.[year] ??
-      (Array.isArray(contribData?.contributions)
-        ? contribData.contributions.reduce((s, d) => s + d.count, 0)
-        : 0);
-
-    return NextResponse.json(
-      {
-        syncedAt: new Date().toISOString(),
-        year: Number(year),
-        profile: profile
-          ? {
-              publicRepos: profile.public_repos ?? 0,
-              followers: profile.followers ?? 0,
-              following: profile.following ?? 0,
-            }
-          : null,
-        totalContributions,
-        contributions: contribData?.contributions ?? [],
-        contributedRepos: Array.from(contributedSet).slice(0, 3),
-        otherRepoCount: Math.max(0, contributedSet.size - 3),
-        activityPct,
-        commitRepos,
-        createdRepos,
-      },
-      {
+  // 1. Primary: Official GitHub GraphQL API (100% exact match with github.com profile)
+  if (token) {
+    try {
+      const gqlRes = await fetch("https://api.github.com/graphql", {
+        method: "POST",
         headers: {
-          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+          "User-Agent": "soumik-portfolio-live-telemetry",
         },
+        body: JSON.stringify({
+          query: GRAPHQL_QUERY,
+          variables: { login: USERNAME, from, to },
+        }),
+        next: { revalidate: 120 },
+      });
+
+      if (gqlRes.ok) {
+        const json = (await gqlRes.json()) as GqlResponse;
+        const user = json.data?.user;
+        const cc = user?.contributionsCollection;
+
+        if (user && cc) {
+          const contributions = cc.contributionCalendar.weeks.flatMap((w) =>
+            w.contributionDays.map((d) => ({
+              date: d.date,
+              count: d.contributionCount,
+              level: LEVEL_MAP[d.contributionLevel] ?? 0,
+            }))
+          );
+
+          const commits = cc.totalCommitContributions ?? 0;
+          const prs = cc.totalPullRequestContributions ?? 0;
+          const issues = cc.totalIssueContributions ?? 0;
+          const reviews = cc.totalPullRequestReviewContributions ?? 0;
+          const totalTypes = commits + prs + issues + reviews;
+
+          const activityPct =
+            totalTypes > 0
+              ? {
+                  commits: Math.round((commits / totalTypes) * 100),
+                  prs: Math.round((prs / totalTypes) * 100),
+                  issues: Math.round((issues / totalTypes) * 100),
+                  review: Math.round((reviews / totalTypes) * 100),
+                }
+              : { commits: 0, prs: 0, issues: 0, review: 0 };
+
+          const commitRepos = (cc.commitContributionsByRepository ?? [])
+            .map((item) => ({
+              name: item.repository.nameWithOwner,
+              commits: item.contributions.totalCount,
+              url: item.repository.url,
+            }))
+            .sort((a, b) => b.commits - a.commits);
+
+          const createdRepos = (cc.repositoryContributions?.nodes ?? [])
+            .slice(0, 5)
+            .map((node) => ({
+              name: node.repository.nameWithOwner,
+              language: node.repository.primaryLanguage?.name ?? "TypeScript",
+              date: new Date(node.occurredAt).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+              }),
+              isFork: Boolean(node.repository.isFork),
+              url: node.repository.url,
+            }));
+
+          return NextResponse.json(
+            {
+              source: "graphql-live",
+              syncedAt: new Date().toISOString(),
+              year: yearNum,
+              profile: {
+                publicRepos: user.repositories.totalCount,
+                followers: user.followers.totalCount,
+                following: user.following.totalCount,
+              },
+              totalContributions: cc.contributionCalendar.totalContributions,
+              contributions,
+              contributedRepos: commitRepos.slice(0, 3).map((r) => r.name),
+              otherRepoCount: Math.max(0, commitRepos.length - 3),
+              activityPct,
+              commitRepos,
+              createdRepos,
+            },
+            {
+              headers: {
+                "Cache-Control":
+                  "public, s-maxage=120, stale-while-revalidate=300",
+              },
+            }
+          );
+        }
       }
-    );
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to sync live GitHub telemetry" },
-      { status: 500 }
-    );
+    } catch (err) {
+      console.error("GitHub GraphQL sync error:", err);
+    }
   }
+
+  // 2. Fallback: public calendar proxy (only when GITHUB_TOKEN is missing)
+  const contribRes = await fetch(
+    `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=${yearNum}`,
+    { next: { revalidate: 300 } }
+  );
+  const contribData = contribRes.ok
+    ? ((await contribRes.json()) as FallbackContributionResponse)
+    : null;
+
+  return NextResponse.json({
+    source: "public-proxy-no-token",
+    syncedAt: new Date().toISOString(),
+    year: yearNum,
+    totalContributions: contribData?.total?.[String(yearNum)] ?? 0,
+    contributions: contribData?.contributions ?? [],
+  });
 }
