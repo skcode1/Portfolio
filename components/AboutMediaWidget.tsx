@@ -184,8 +184,8 @@ export function AboutMediaWidget() {
         {/* TIER 1: Top Frosted Glass Panel */}
         <div className="bg-[#E6DED3]/55 p-2 backdrop-blur-md">
           <div className="grid grid-cols-12 items-stretch gap-2">
-            {/* LEFT COLUMN (col-span-5): Turntable + Scrollable 4-Item Social Glass Grid */}
-            <div className="col-span-5 flex flex-col gap-1.5">
+            {/* LEFT COLUMN (col-span-5): Turntable + Sticky-Note Glossy Glass Socials Board */}
+            <div className="col-span-5 flex h-full flex-col gap-2">
               {/* Turntable + Full-Size Revolving CD */}
               <div className="relative aspect-[172/156] w-full overflow-hidden rounded-[12px] border border-white/50 bg-[#F4F1EC] shadow-inner">
                 <Image
@@ -229,38 +229,47 @@ export function AboutMediaWidget() {
                 </div>
               </div>
 
-              {/* Scrollable Socials Glass Grid (LinkedIn, X.com, GitHub, Behance) */}
+              {/* Sticky-Note Glossy Glass Socials Board — stretches flush down to the brown play bar */}
               <div
                 aria-label="Social links"
-                className="flex max-h-[86px] flex-col gap-1.5 overflow-y-auto rounded-[12px] border border-white/40 bg-white/15 p-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] backdrop-blur-md [scrollbar-color:rgba(90,58,34,0.35)_transparent] [scrollbar-width:thin]"
+                className="relative flex min-h-[128px] flex-1 -rotate-[0.6deg] flex-col rounded-[12px] border border-white/55 bg-gradient-to-br from-[#FFF9EE]/60 via-white/35 to-[#F1E6D6]/30 p-1.5 pt-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_6px_16px_rgba(0,0,0,0.12)] backdrop-blur-md transition-transform duration-200 hover:rotate-0 dark:border-white/25 dark:from-[#2B2621]/75 dark:via-[#211E1B]/55 dark:to-[#181614]/50 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.45)]"
               >
-                {SOCIALS.map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-[36px] w-full shrink-0 items-center gap-2 rounded-[9px] border border-white/50 bg-gradient-to-br from-white/40 via-white/20 to-white/10 px-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_2px_8px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all hover:from-white/55 hover:to-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                  >
-                    <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold shadow-sm ${social.badgeClass}`}
+                {/* Translucent masking-tape / pin strip at top center */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-1.5 left-1/2 h-3 w-12 -translate-x-1/2 rotate-[1deg] rounded-[2px] border border-white/40 bg-[#E8D9C5]/75 shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-[#B89F84]/45"
+                />
+
+                {/* Scrollable 4-Profile List */}
+                <div className="flex flex-1 flex-col gap-1.5 overflow-y-auto pr-0.5 [scrollbar-color:rgba(90,58,34,0.4)_transparent] [scrollbar-width:thin] dark:[scrollbar-color:rgba(223,215,206,0.35)_transparent]">
+                  {SOCIALS.map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-[38px] w-full shrink-0 items-center gap-2 rounded-[9px] border border-white/60 bg-gradient-to-br from-white/50 via-white/25 to-white/[0.12] px-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_2px_8px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all hover:from-white/65 hover:to-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/20 dark:from-white/15 dark:via-white/[0.08] dark:to-white/5 dark:hover:from-white/25"
                     >
-                      {social.id === "github" ? (
-                        <Github aria-hidden="true" className="h-3.5 w-3.5" />
-                      ) : (
-                        social.badge
-                      )}
-                    </span>
-                    <div className="min-w-0 leading-none">
-                      <p className="truncate font-sans text-[11.5px] font-bold text-[#5A3A22]">
-                        {social.label}
-                      </p>
-                      <p className="mt-0.5 truncate font-sans text-[8px] font-medium uppercase tracking-wider text-[#5A3A22]/75">
-                        {social.handle}
-                      </p>
-                    </div>
-                  </a>
-                ))}
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold shadow-sm ${social.badgeClass}`}
+                      >
+                        {social.id === "github" ? (
+                          <Github aria-hidden="true" className="h-3.5 w-3.5" />
+                        ) : (
+                          social.badge
+                        )}
+                      </span>
+                      <div className="min-w-0 leading-none">
+                        <p className="truncate font-sans text-[11.5px] font-bold text-[#5A3A22] dark:text-[#F2E0C7]">
+                          {social.label}
+                        </p>
+                        <p className="mt-0.5 truncate font-sans text-[8px] font-medium uppercase tracking-wider text-[#5A3A22]/75 dark:text-[#DFD7CE]/75">
+                          {social.handle}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 

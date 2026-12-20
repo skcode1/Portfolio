@@ -5,14 +5,19 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
+interface NotebookPaper {
+  src: string;
+  label: string;
+  width: number;
+  height: number;
+}
+
 interface AboutFolderItem {
   id: string;
   title: string;
   coverImage: string;
   backColor: string;
-  paperImage: string;
-  paperWidth: number;
-  paperHeight: number;
+  papers: NotebookPaper[];
 }
 
 const ABOUT_FOLDERS: AboutFolderItem[] = [
@@ -21,27 +26,48 @@ const ABOUT_FOLDERS: AboutFolderItem[] = [
     title: "SOUMIK KAR",
     coverImage: "/images/Group 3016526.png",
     backColor: "#C29258",
-    paperImage: "/images/Soumik Kar Student Profile Notebook Page.png",
-    paperWidth: 1536,
-    paperHeight: 1024,
+    papers: [
+      {
+        src: "/images/Soumik Kar Student Profile Notebook Page.png",
+        label: "SOUMIK KAR notebook page",
+        width: 1536,
+        height: 1024,
+      },
+    ],
   },
   {
     id: "team-projects",
     title: "TEAM PROJECTS",
     coverImage: "/images/Group 3016525.png",
     backColor: "#B34B24",
-    paperImage: "/images/Handwritten Notebook Project Portfolio.png",
-    paperWidth: 1024,
-    paperHeight: 1536,
+    papers: [
+      {
+        src: "/images/Handwritten Notebook Project Portfolio.png",
+        label: "TEAM PROJECTS notebook page",
+        width: 1024,
+        height: 1536,
+      },
+    ],
   },
   {
     id: "ongoing",
     title: "PACKAGES AND ONGOING",
     coverImage: "/images/Group 3016524.png",
     backColor: "#260B05",
-    paperImage: "/images/Ongoing AI Projects Notebook Page.png",
-    paperWidth: 1024,
-    paperHeight: 1536,
+    papers: [
+      {
+        src: "/images/Ongoing AI Projects Notebook Page.png",
+        label: "PACKAGES AND ONGOING notebook page 1",
+        width: 1024,
+        height: 1536,
+      },
+      {
+        src: "/images/Notebook Summary_ Ongoing Image Enhancement Packages.png",
+        label: "PACKAGES AND ONGOING notebook page 2",
+        width: 1024,
+        height: 1536,
+      },
+    ],
   },
 ];
 
@@ -49,7 +75,7 @@ export function AboutFolders() {
   const shouldReduceMotion = useReducedMotion();
   const [openId, setOpenId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [lightboxItem, setLightboxItem] = useState<AboutFolderItem | null>(
+  const [lightboxPaper, setLightboxPaper] = useState<NotebookPaper | null>(
     null
   );
   const rowRef = useRef<HTMLDivElement | null>(null);
@@ -57,8 +83,8 @@ export function AboutFolders() {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (lightboxItem) {
-          setLightboxItem(null);
+        if (lightboxPaper) {
+          setLightboxPaper(null);
         } else if (openId) {
           setOpenId(null);
         }
@@ -66,7 +92,7 @@ export function AboutFolders() {
     };
 
     const handlePointerDown = (event: MouseEvent | TouchEvent) => {
-      if (lightboxItem) return;
+      if (lightboxPaper) return;
       const target = event.target as Node | null;
       if (openId && rowRef.current && target && !rowRef.current.contains(target)) {
         setOpenId(null);
@@ -82,7 +108,7 @@ export function AboutFolders() {
       document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("touchstart", handlePointerDown);
     };
-  }, [openId, lightboxItem]);
+  }, [openId, lightboxPaper]);
 
   return (
     <>
@@ -125,45 +151,77 @@ export function AboutFolders() {
                 className="pointer-events-none absolute inset-x-0 bottom-[7%] top-0 z-0 rounded-[18px] shadow-[0_12px_26px_rgba(0,0,0,0.12)] dark:border dark:border-white/[0.1] dark:shadow-[0_16px_32px_rgba(0,0,0,0.48)]"
               />
 
-              {/* Popping-Out Handwritten Notebook Paper — Uniform size across all 3 folders */}
+              {/* Popping-Out Handwritten Notebook Paper(s) — sibling buttons so clicking opens Lightbox validly */}
               <AnimatePresence>
-                {isOpen && (
-                  <motion.button
-                    type="button"
-                    aria-label={`Open full preview of ${folder.title} notebook page`}
-                    initial={
-                      shouldReduceMotion
-                        ? { opacity: 0, y: -96 }
-                        : { opacity: 0, y: 40, scale: 0.85, rotate: -2 }
-                    }
-                    animate={{
-                      opacity: 1,
-                      y: -96,
-                      scale: 1,
-                      rotate: shouldReduceMotion ? 0 : -1,
-                    }}
-                    exit={
-                      shouldReduceMotion
-                        ? { opacity: 0, y: -96 }
-                        : { opacity: 0, y: 30, scale: 0.88, rotate: 0 }
-                    }
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0.14 }
-                        : { type: "spring", stiffness: 280, damping: 22 }
-                    }
-                    onClick={() => setLightboxItem(folder)}
-                    className="absolute inset-x-[7%] top-0 z-20 aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[10px] border border-black/15 bg-white shadow-[0_18px_36px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                  >
-                    <Image
-                      src={folder.paperImage}
-                      alt={`${folder.title} notebook page`}
-                      fill
-                      unoptimized
-                      className="object-cover object-top"
-                    />
-                  </motion.button>
-                )}
+                {isOpen &&
+                  folder.papers.map((paper, index) => {
+                    const isMulti = folder.papers.length > 1;
+                    // 2-sheet fan offsets: back sheet tilts slightly left/higher, front sheet slightly right/lower
+                    const targetX = isMulti ? (index === 0 ? -18 : 18) : 0;
+                    const targetY = isMulti ? (index === 0 ? -112 : -86) : -96;
+                    const targetRotate = shouldReduceMotion
+                      ? 0
+                      : isMulti
+                        ? index === 0
+                          ? -6
+                          : 5
+                        : -1;
+                    const zClass = index === 0 ? "z-20" : "z-[25]";
+
+                    return (
+                      <motion.button
+                        key={paper.src}
+                        type="button"
+                        aria-label={`Open full preview of ${paper.label}`}
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 0, x: targetX, y: targetY }
+                            : { opacity: 0, x: 0, y: 40, scale: 0.85, rotate: 0 }
+                        }
+                        animate={{
+                          opacity: 1,
+                          x: targetX,
+                          y: targetY,
+                          scale: isMulti && index === 0 ? 0.94 : 1,
+                          rotate: targetRotate,
+                        }}
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 0, x: targetX, y: targetY }
+                            : { opacity: 0, x: 0, y: 30, scale: 0.88, rotate: 0 }
+                        }
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0.14 }
+                            : {
+                                type: "spring",
+                                stiffness: 280,
+                                damping: 22,
+                                delay: index * 0.06,
+                              }
+                        }
+                        whileHover={
+                          shouldReduceMotion
+                            ? undefined
+                            : {
+                                y: targetY - 12,
+                                scale: 1.03,
+                                zIndex: 40,
+                              }
+                        }
+                        onClick={() => setLightboxPaper(paper)}
+                        className={`absolute inset-x-[7%] top-0 ${zClass} aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[10px] border border-black/15 bg-white shadow-[0_18px_36px_rgba(0,0,0,0.22)] transition-shadow hover:shadow-[0_24px_44px_rgba(0,0,0,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
+                      >
+                        <Image
+                          src={paper.src}
+                          alt={paper.label}
+                          fill
+                          unoptimized
+                          className="object-cover object-top"
+                        />
+                      </motion.button>
+                    );
+                  })}
               </AnimatePresence>
 
               {/* Hinged Front Flap Toggle Button (Opens straight forward toward user) */}
@@ -209,37 +267,41 @@ export function AboutFolders() {
 
       {/* Full-Screen Readable Notebook Lightbox */}
       <AnimatePresence>
-        {lightboxItem && (
+        {lightboxPaper && (
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={`${lightboxItem.title} notebook page`}
+            aria-label={lightboxPaper.label}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightboxItem(null)}
+            onClick={() => setLightboxPaper(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 0 } : { scale: 0.92, opacity: 0 }}
+              initial={
+                shouldReduceMotion ? { opacity: 0 } : { scale: 0.92, opacity: 0 }
+              }
               animate={{ scale: 1, opacity: 1 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.92, opacity: 0 }}
+              exit={
+                shouldReduceMotion ? { opacity: 0 } : { scale: 0.92, opacity: 0 }
+              }
               onClick={(e) => e.stopPropagation()}
               className="relative max-h-[90vh] w-full max-w-[780px] overflow-auto rounded-[16px] bg-white p-2 shadow-2xl"
             >
               <button
                 type="button"
                 aria-label="Close preview"
-                onClick={() => setLightboxItem(null)}
+                onClick={() => setLightboxPaper(null)}
                 className="sticky right-2 top-2 z-10 float-right flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <X className="h-4 w-4" />
               </button>
               <Image
-                src={lightboxItem.paperImage}
-                alt={`${lightboxItem.title} notebook page preview`}
-                width={lightboxItem.paperWidth}
-                height={lightboxItem.paperHeight}
+                src={lightboxPaper.src}
+                alt={`${lightboxPaper.label} preview`}
+                width={lightboxPaper.width}
+                height={lightboxPaper.height}
                 unoptimized
                 className="h-auto w-full rounded-[10px]"
               />
