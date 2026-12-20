@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { SkillFolderDefinition, SkillCategoryId } from "@/data/stack";
 
 export function SkillDomainGlyph({
@@ -162,8 +162,6 @@ export function SkillDomainGlyph({
   }
 }
 
-const FAN_ROTATIONS = [-6, 0, 6, -4, 3, -3] as const;
-
 interface SkillFolderProps {
   folder: SkillFolderDefinition;
   isOpen: boolean;
@@ -175,19 +173,41 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const popOutItems = folder.items.slice(0, 6);
-  const remainingCount = Math.max(0, folder.items.length - popOutItems.length);
 
+  const backColor =
+    folder.id === "frontend"
+      ? "#C29258"
+      : folder.id === "backend"
+        ? "#B34B24"
+        : "#5E3224";
+
+  // Back wall stays 100% stationary; only the front metallic flap hinges forward
   const flapRotateX = shouldReduceMotion
     ? 0
     : isOpen
-      ? -32
+      ? -28
       : isHovered
-        ? -14
+        ? -12
         : 0;
-  const flapTranslateY = shouldReduceMotion ? 0 : isOpen ? 8 : 0;
+
+  const flapSkewX = shouldReduceMotion
+    ? 0
+    : isOpen
+      ? -10
+      : isHovered
+        ? -4
+        : 0;
+
+  const flapTranslateY = shouldReduceMotion
+    ? 0
+    : isOpen
+      ? 6
+      : isHovered
+        ? 2
+        : 0;
 
   return (
-    <div className="relative pt-16">
+    <div className="relative pt-14">
       <button
         type="button"
         aria-expanded={isOpen}
@@ -195,141 +215,108 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         onClick={onToggle}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="group relative block aspect-[3/2] w-full cursor-pointer rounded-[18px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
+        style={{ perspective: 950 }}
+        className="group relative block aspect-[276/163] w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] rounded-[14px]"
       >
-        {/* Layer 2 (z-10): Pop-Out Skill Badges Container */}
+        {/* Layer 1 (z-0): Stationary Folder Backing (Exact match to PNG tab silhouette: x=0..96, y=0..17; body y=18..162 in 276×163) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 bottom-[calc(100%-34px)] z-10 flex flex-wrap items-end justify-center gap-1.5 pb-1"
+          className="pointer-events-none absolute inset-0 z-0"
         >
-          {/* Subtle peeking paper tabs inside closed folder lip */}
+          {/* Top-left raised tab */}
           <div
-            className={`absolute inset-x-5 -bottom-4 flex items-end justify-center gap-2 transition-all duration-200 ${
-              isOpen
-                ? "opacity-0"
-                : isHovered
-                  ? "-translate-y-2 opacity-100"
-                  : "-translate-y-0.5 opacity-90"
-            }`}
-          >
-            <span className="h-5 w-16 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)]/90 shadow-sm" />
-            <span className="h-6 w-20 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)] shadow-sm" />
-            <span className="h-5 w-14 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)]/90 shadow-sm" />
-          </div>
-
-          {popOutItems.map((skill, index) => {
-            const fanRotate = shouldReduceMotion
-              ? 0
-              : FAN_ROTATIONS[index % FAN_ROTATIONS.length];
-            const closedY = shouldReduceMotion ? 0 : 28;
-            const openY = shouldReduceMotion ? 0 : -4 - (index % 3) * 4;
-
-            return (
-              <motion.span
-                key={skill.name}
-                initial={false}
-                animate={
-                  isOpen
-                    ? {
-                        opacity: 1,
-                        y: openY,
-                        scale: 1,
-                        rotate: fanRotate,
-                      }
-                    : {
-                        opacity: 0,
-                        y: closedY,
-                        scale: 0.78,
-                        rotate: 0,
-                      }
-                }
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0.12 }
-                    : {
-                        type: "spring",
-                        stiffness: 340,
-                        damping: 22,
-                        delay: isOpen ? index * 0.035 : 0,
-                      }
-                }
-                className="flex items-center gap-1.5 whitespace-nowrap rounded-[12px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-medium text-[var(--fg)] shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
-              >
-                <SkillDomainGlyph
-                  category={skill.category}
-                  size={13}
-                  className="shrink-0 text-[var(--accent)]"
-                />
-                <span>{skill.name}</span>
-              </motion.span>
-            );
-          })}
-
-          {remainingCount > 0 && (
-            <motion.span
-              initial={false}
-              animate={
-                isOpen
-                  ? {
-                      opacity: 1,
-                      y: shouldReduceMotion ? 0 : -6,
-                      scale: 1,
-                      rotate: shouldReduceMotion ? 0 : 2,
-                    }
-                  : {
-                      opacity: 0,
-                      y: shouldReduceMotion ? 0 : 28,
-                      scale: 0.78,
-                      rotate: 0,
-                    }
-              }
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0.12 }
-                  : {
-                      type: "spring",
-                      stiffness: 340,
-                      damping: 22,
-                      delay: isOpen ? popOutItems.length * 0.035 : 0,
-                    }
-              }
-              className="whitespace-nowrap rounded-[12px] border border-[var(--line-strong)] bg-[var(--grid-surface)] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[var(--fg)] shadow-[0_10px_24px_rgba(0,0,0,0.14)]"
-            >
-              +{remainingCount} more
-            </motion.span>
-          )}
+            style={{ backgroundColor: backColor }}
+            className="absolute left-0 top-0 h-[16%] w-[35.1%] rounded-t-[11px] dark:border-x dark:border-t dark:border-white/[0.1]"
+          />
+          {/* Main flat stationary back pocket */}
+          <div
+            style={{ backgroundColor: backColor }}
+            className="absolute inset-x-0 bottom-0 top-[11%] rounded-[14px] shadow-[0_12px_26px_rgba(0,0,0,0.12)] dark:border dark:border-white/[0.1] dark:shadow-[0_16px_32px_rgba(0,0,0,0.48)]"
+          />
         </div>
 
-        {/* Layer 3 (z-20): 3D Perspective Front Folder Flap using clean PNG cover */}
+        {/* Layer 2 (z-10): Pop-Out Skill Badges tucked inside the stationary pocket */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[4%] bottom-[calc(100%-34px)] z-10 flex flex-wrap items-end justify-center gap-1.5 pb-1"
+        >
+          <AnimatePresence>
+            {isOpen &&
+              popOutItems.map((skill, index) => (
+                <motion.span
+                  key={skill.name}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 34, scale: 0.8 }
+                  }
+                  animate={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : {
+                          opacity: 1,
+                          y: -18 - (index % 2) * 14,
+                          rotate: ((index % 3) - 1) * 4,
+                          scale: 1,
+                        }
+                  }
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 26, scale: 0.82 }
+                  }
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0.12 }
+                      : {
+                          type: "spring",
+                          stiffness: 340,
+                          damping: 24,
+                          delay: index * 0.03,
+                        }
+                  }
+                  className="inline-flex items-center whitespace-nowrap rounded-[10px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg)] shadow-[0_8px_18px_rgba(0,0,0,0.14)]"
+                >
+                  {skill.name}
+                </motion.span>
+              ))}
+          </AnimatePresence>
+        </div>
+
+        {/* Layer 3 (z-20): Hinged Front Metallic Flap (Only y=18..162 body hinges; baked tab is clipped out) */}
         <motion.div
           initial={false}
           animate={{
             rotateX: flapRotateX,
+            skewX: flapSkewX,
             y: flapTranslateY,
           }}
           transition={
             shouldReduceMotion
               ? { duration: 0.12 }
-              : { type: "spring", stiffness: 320, damping: 26 }
+              : { type: "spring", stiffness: 280, damping: 24 }
           }
           style={{
             transformOrigin: "bottom center",
-            transformPerspective: 900,
+            transformStyle: "preserve-3d",
           }}
-          className="relative z-20 h-full w-full select-none"
+          className="absolute inset-x-0 bottom-0 top-[11%] z-20 select-none"
         >
-          <Image
-            src={folder.coverImage}
-            alt={`${folder.title} folder`}
-            fill
-            priority
-            unoptimized
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_18px_36px_rgba(0,0,0,0.52)]"
-          />
+          {/* Clip out the PNG's baked top-left tab (y=0..17) & bottom padding (y=163..183) */}
+          <div className="relative h-full w-full overflow-hidden rounded-[14px] shadow-[0_14px_26px_rgba(0,0,0,0.18)]">
+            <Image
+              src={folder.coverImage}
+              alt={`${folder.title} folder`}
+              width={276}
+              height={184}
+              priority
+              unoptimized
+              className="pointer-events-none absolute left-0 top-[-12.41%] h-[126.9%] w-full max-w-none select-none"
+            />
+          </div>
 
           {/* Plain text OPEN / CLOSE toggle baseline-aligned with baked-in folder label */}
-          <span className="pointer-events-none absolute bottom-[23%] right-[6%] z-30 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-colors duration-200 group-hover:text-white">
+          <span className="pointer-events-none absolute bottom-[14.5%] right-[6%] z-30 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-colors duration-200 group-hover:text-white">
             <span>{isOpen ? "close" : "open"}</span>
             <span
               aria-hidden="true"
