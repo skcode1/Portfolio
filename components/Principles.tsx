@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, useReducedMotion } from "framer-motion";
 import { FLAGSHIP_PROJECTS } from "@/data/projects";
@@ -12,35 +12,42 @@ const MARQUEE_TRACKS = [
   "GEMINI RAG & AGENTIC WORKSHOPS",
 ] as const;
 
-const PRINCIPLE_RULES = [
+const OPERATING_PRINCIPLES = [
   {
-    number: "01",
+    num: "01",
     title: "Keep the runtime small.",
-    detail: "clarify-ai ships under 50 MB without PyTorch.",
-    proof: "< 50 MB PyPI footprint · PyTorch-free",
+    desc: "clarify-ai ships under 50 MB without PyTorch.",
+    metric: "< 50 MB PyPI footprint · PyTorch-free",
+    bg: "/images/Rectangle 132.png",
+    isLightBg: true,
   },
   {
-    number: "02",
+    num: "02",
     title: "Bound the resources.",
-    detail: "Tiled inference caps peak RAM under 2 GB on 4K images.",
-    proof: "256×256 overlap tiles · < 2 GB peak RAM on 4K",
+    desc: "Tiled inference caps peak RAM under 2 GB on 4K images.",
+    metric: "256×256 overlap tiles · < 2 GB peak RAM on 4K",
+    bg: "/images/Rectangle 133.png",
+    isLightBg: false,
   },
   {
-    number: "03",
+    num: "03",
     title: "Verify before trusting.",
-    detail: "SHA-256 on models and on query state.",
-    proof: "Atomic model cache & lock-free HITL hashing",
+    desc: "SHA-256 on models and on query state.",
+    metric: "Atomic model cache & lock-free HITL hashing",
+    bg: "/images/Rectangle 134.png",
+    isLightBg: false,
   },
   {
-    number: "04",
+    num: "04",
     title: "Block unsafe actions at the edge.",
-    detail: "AST and regex guardrails in NLDB Engine.",
-    proof: "Pre-execution SQL AST validation + RedisStack cache",
+    desc: "AST and regex guardrails in NLDB Engine.",
+    metric: "Pre-execution SQL AST validation + RedisStack cache",
+    bg: "/images/Rectangle 135.png",
+    isLightBg: false,
   },
 ] as const;
 
 export function Principles() {
-  const [activeRule, setActiveRule] = useState<string>("01");
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -96,68 +103,75 @@ export function Principles() {
             </h2>
           </div>
           <p className="font-mono text-xs text-[var(--muted)]">
-            Hover or focus any rule to inspect its proof metric
+            Four constraints enforced across shipped systems
           </p>
         </div>
 
-        {/* Interactive Principles Grid (01-04) */}
-        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PRINCIPLE_RULES.map((rule) => {
-            const isHighlighted = activeRule === rule.number;
-            return (
-              <li
-                key={rule.number}
-                tabIndex={0}
-                onMouseEnter={() => setActiveRule(rule.number)}
-                onFocus={() => setActiveRule(rule.number)}
-                className={`group flex cursor-default flex-col justify-between rounded-[14px] border bg-[var(--surface)] p-5 transition-all duration-200 focus:outline-none dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ${
-                  isHighlighted
-                    ? "-translate-y-1 border-[var(--accent)]/60"
-                    : "border-[var(--line)] hover:border-[var(--accent)]/40"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono text-xs font-semibold tabular-nums transition-colors ${
-                        isHighlighted
-                          ? "text-[var(--accent)]"
-                          : "text-[var(--muted)]"
-                      }`}
-                    >
-                      {rule.number}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`h-2 w-2 rounded-full transition-colors ${
-                        isHighlighted
-                          ? "bg-[var(--accent)]"
-                          : "bg-[var(--line-strong)]"
-                      }`}
-                    />
-                  </div>
+        {/* Operating Principles Cards with Rectangle 132–135 Metallic Gradient Backgrounds */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {OPERATING_PRINCIPLES.map((item) => (
+            <div
+              key={item.num}
+              className="group relative flex min-h-[248px] flex-col justify-between overflow-hidden rounded-[14px] border border-black/10 p-6 shadow-[0_6px_20px_rgba(0,0,0,0.08)] dark:border-white/15"
+            >
+              {/* Background metallic gradient asset (same in Light & Dark Mode) */}
+              <Image
+                src={item.bg}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                className="pointer-events-none select-none object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
 
-                  <h3 className="mt-3 text-[15px] font-semibold text-[var(--fg)]">
-                    {rule.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-                    {rule.detail}
-                  </p>
-                </div>
-
+              {/* Subtle readability scrim on darker cards */}
+              {!item.isLightBg && (
                 <div
-                  className={`mt-4 rounded-lg border px-3 py-2 font-mono text-[11px] transition-colors ${
-                    isHighlighted
-                      ? "border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--fg)]"
-                      : "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)]"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-black/30 to-black/50"
+                />
+              )}
+
+              {/* Card Content */}
+              <div className="relative z-10 flex flex-col gap-3">
+                <span
+                  className={`font-mono text-[11px] font-bold tracking-[0.08em] ${
+                    item.isLightBg ? "text-[#3D2B1F]" : "text-white/90"
                   }`}
                 >
-                  {rule.proof}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                  {item.num}
+                </span>
+
+                <h3
+                  className={`font-sans text-[17px] font-semibold leading-snug tracking-[-0.01em] ${
+                    item.isLightBg ? "text-[#14110F]" : "text-white"
+                  }`}
+                >
+                  {item.title}
+                </h3>
+
+                <p
+                  className={`font-sans text-[13.5px] leading-relaxed ${
+                    item.isLightBg ? "text-[#2D221A]" : "text-white/90"
+                  }`}
+                >
+                  {item.desc}
+                </p>
+              </div>
+
+              {/* Bottom Metric Pill */}
+              <div
+                className={`relative z-10 mt-6 rounded-[8px] px-3 py-2 font-mono text-[11px] leading-snug backdrop-blur-sm ${
+                  item.isLightBg
+                    ? "border border-black/10 bg-black/[0.06] text-[#1A1410]"
+                    : "border border-white/20 bg-black/35 text-white"
+                }`}
+              >
+                {item.metric}
+              </div>
+            </div>
+          ))}
+        </div>
 
         {/* Architecture Deep-Dive Links */}
         <div className="mt-6 rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-5 sm:px-7">
@@ -178,7 +192,7 @@ export function Principles() {
                   <span>{project.title}</span>
                   <span
                     aria-hidden="true"
-                    className="inline-block transition-transform duration-150 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
+                    className="inline-block transition-transform duration-150 group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
                   >
                     ↗
                   </span>

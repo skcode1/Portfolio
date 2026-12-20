@@ -2,24 +2,23 @@ import type { Metadata, Viewport } from "next";
 import {
   Amatic_SC,
   Caveat,
+  Inter,
   JetBrains_Mono,
   Oswald,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { CommandPalette } from "@/components/CommandPalette";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
 });
@@ -107,7 +106,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${oswald.variable} ${caveat.variable} ${amaticSc.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${oswald.variable} ${caveat.variable} ${amaticSc.variable}`}
     >
       <head>
         <meta name="theme-color" content="#ECEBE6" />

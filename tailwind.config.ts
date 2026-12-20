@@ -32,9 +32,9 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          "var(--font-jakarta)",
+          "var(--font-inter)",
+          "ui-sans-serif",
           "system-ui",
-          "-apple-system",
           "sans-serif",
         ],
         mono: [

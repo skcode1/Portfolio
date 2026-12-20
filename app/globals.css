@@ -46,6 +46,7 @@
   --nav-pill-active: var(--surface-recessed);
   --espresso: var(--earth-rim);
   --pill-bg: var(--bg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --folder-glass-bg: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.86) 0%,
@@ -141,9 +142,9 @@
     background-color: var(--bg);
     color: var(--fg);
     font-family:
-      var(--font-jakarta),
+      var(--font-inter),
+      ui-sans-serif,
       system-ui,
-      -apple-system,
       sans-serif;
     font-size: 1rem;
     font-weight: 400;
