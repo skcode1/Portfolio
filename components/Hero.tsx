@@ -35,10 +35,10 @@ export function Hero() {
     <MotionConfig reducedMotion="user">
       <section
         aria-labelledby="hero-heading"
-        className="flex min-h-[calc(100vh-72px)] min-h-[calc(100dvh-72px)] w-full items-center py-4 dark:bg-[radial-gradient(ellipse_60%_50%_at_70%_40%,rgba(192,139,99,0.08),transparent_70%)]"
+        className="flex min-h-[calc(100vh-88px)] min-h-[calc(100dvh-88px)] w-full items-center dark:bg-[radial-gradient(ellipse_60%_50%_at_70%_40%,rgba(192,139,99,0.08),transparent_70%)]"
       >
-        <div className="mx-auto grid w-full max-w-[1340px] grid-cols-1 items-center gap-8 px-8 lg:grid-cols-12 lg:gap-6 lg:px-14">
-          {/* Left Column — Staggered Editorial Entrance */}
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-[5%] pb-10 pt-2 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-[72px] lg:pb-12 xl:px-[96px]">
+          {/* Left Column */}
           <motion.div
             variants={containerVariants}
             initial={shouldReduceMotion ? "visible" : "hidden"}
@@ -48,7 +48,7 @@ export function Hero() {
             <motion.h1
               id="hero-heading"
               variants={itemVariants}
-              className="font-sans text-[clamp(3.25rem,6.2vw,5.25rem)] font-normal leading-[1.12] tracking-[-0.03em] text-[var(--fg)]"
+              className="font-sans text-[clamp(3.25rem,5.8vw,5.25rem)] font-normal leading-[1.14] tracking-[-0.03em] text-[var(--fg)]"
             >
               {HEADLINE_WORDS.map((word) => (
                 <span key={word} className="block">
@@ -65,14 +65,14 @@ export function Hero() {
 
             <motion.p
               variants={itemVariants}
-              className="mt-6 max-w-[490px] font-sans text-[15px] leading-[1.58] text-[var(--fg-body)] sm:text-[16px]"
+              className="mt-5 max-w-[490px] font-sans text-[15px] leading-[1.58] text-[var(--fg-body)] sm:text-[15.5px]"
             >
               I build software that ships—end to end. Full-stack systems,
               guarded LLM orchestration, computer vision pipelines, and the
               backend infrastructure that keeps them resilient.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-7">
+            <motion.div variants={itemVariants} className="mt-6">
               <LocationClockPills />
             </motion.div>
 
@@ -103,7 +103,7 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column — Natural Portrait with Obsidian Architectural Frame in Dark Mode */}
+          {/* Right Column */}
           <div className="flex items-center justify-center lg:col-span-6 lg:justify-end xl:col-span-6">
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
@@ -127,7 +127,7 @@ export function Hero() {
                       },
                     }
               }
-              className="relative flex w-full max-w-[430px] select-none items-center justify-center dark:rounded-[20px] dark:border dark:border-white/10 dark:bg-[#111113] dark:p-3 dark:shadow-[0_20px_50px_rgba(0,0,0,0.65)] xl:max-w-[470px]"
+              className="relative flex w-full max-w-[460px] select-none items-center justify-center dark:rounded-[20px] dark:border dark:border-white/10 dark:bg-[#111113] dark:p-3 dark:shadow-[0_20px_50px_rgba(0,0,0,0.65)] lg:mt-2 xl:max-w-[500px]"
             >
               <Image
                 src="/images/hero-portrait.png"
@@ -135,7 +135,7 @@ export function Hero() {
                 width={960}
                 height={1120}
                 priority
-                className="h-auto max-h-[70dvh] w-full object-contain mix-blend-multiply dark:rounded-[12px] dark:mix-blend-normal dark:contrast-[1.06]"
+                className="h-auto max-h-[72dvh] w-full object-contain mix-blend-multiply dark:rounded-[12px] dark:mix-blend-normal dark:contrast-[1.06]"
               />
             </motion.div>
           </div>

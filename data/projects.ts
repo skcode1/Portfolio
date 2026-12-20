@@ -1,3 +1,10 @@
+export type ProjectDomainFilter =
+  | "all"
+  | "ai-ml"
+  | "systems"
+  | "fullstack"
+  | "archive";
+
 export interface ArchitectureNode {
   id: string;
   label: string;
@@ -21,8 +28,12 @@ export interface ProjectLink {
 
 export interface FlagshipProject {
   slug: string;
-  number: "01" | "02" | "03" | "04" | "05";
+  number: "01" | "02" | "03" | "04" | "05" | "06";
   title: string;
+  category: string;
+  year: string;
+  domainFilter: Exclude<ProjectDomainFilter, "all">;
+  emblem: string;
   eyebrowOutcome: string;
   summary: string;
   tags: string[];
@@ -54,7 +65,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "clarify-ai",
     number: "01",
-    title: "Clarify AI",
+    title: "Clarify-AI",
+    category: "AI / Computer Vision",
+    year: "2026",
+    domainFilter: "ai-ml",
+    emblem: "CA",
     eyebrowOutcome: "< 50 MB RUNTIME · < 2 GB PEAK RAM ON 4K",
     summary: "Local-first AI image super-resolution and enhancement.",
     tags: [
@@ -70,10 +85,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     ],
     links: [
       { label: "GitHub", href: "https://github.com/skcode1/Clarify" },
-      {
-        label: "PyPI: clarify-ai",
-        href: "https://pypi.org/project/clarify-ai/",
-      },
+      { label: "PyPI: clarify-ai", href: "https://pypi.org/project/clarify-ai/" },
       {
         label: "PyPI: clarify-ai-mcp",
         href: "https://pypi.org/project/clarify-ai-mcp/",
@@ -159,7 +171,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "maritime-oil-spill",
     number: "02",
-    title: "MariScope",
+    title: "Maritime Oil Spill Detection",
+    category: "Geospatial AI",
+    year: "2026",
+    domainFilter: "ai-ml",
+    emblem: "MS",
     eyebrowOutcome: "4-STAGE SAR + LAGRANGIAN RK2 + AIS ATTRIBUTION",
     summary:
       "Automated SAR slick segmentation and Lagrangian vessel attribution pipeline.",
@@ -256,7 +272,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "equiscale",
     number: "03",
-    title: "EquiScale (DevTrails)",
+    title: "EquiScale",
+    category: "Actuarial / FinTech",
+    year: "2026",
+    domainFilter: "systems",
+    emblem: "ES",
     eyebrowOutcome: "TOP 100 OF 4,400+ TEAMS · GUIDEWIRE DEVTRAILS",
     summary: "AI-powered parametric insurance for gig workers.",
     tags: [
@@ -278,7 +298,8 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "Track income disruption with a 4-state Markov chain; price risk with exact PMF Value-at-Risk, Shannon entropy loading and severe-state coinsurance; validate claims with Modified Z-scores and Likelihood Ratios in a zero-computation fraud pipeline.",
     tradeoff:
       "Closed-form pricing is explainable and cheap to run, but is only as good as the four-state model of income.",
-    outcome: "Top 100 of 4,400+ teams at the Guidewire DevTrails Hackathon.",
+    outcome:
+      "Top 100 of 4,400+ teams at the Guidewire DevTrails Hackathon.",
     hasMeasuredOutcome: true,
     source: "Guidewire DevTrails Hackathon submission & evaluation",
     architecture: {
@@ -342,6 +363,10 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     slug: "nldb-engine",
     number: "04",
     title: "NLDB Engine",
+    category: "LLM Security",
+    year: "2026",
+    domainFilter: "systems",
+    emblem: "NL",
     eyebrowOutcome: "SHA-256 LOCK-FREE HITL · AST + REGEX GUARDRAILS",
     summary: "Cryptographic natural-language database interface.",
     tags: [
@@ -433,7 +458,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "enterprise-logistics",
     number: "05",
-    title: "VIREX LOGI",
+    title: "Enterprise Logistics Platform",
+    category: "Full-Stack / Logistics",
+    year: "2026",
+    domainFilter: "fullstack",
+    emblem: "VL",
     eyebrowOutcome: "MONTE CARLO ETA · OSRM + SPRING BOOT CORE",
     summary:
       "Unified supply-chain telemetry, geospatial dispatch, and probabilistic ETA engine.",
@@ -514,6 +543,76 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       ],
     },
   },
+  {
+    slug: "nxtgen-26",
+    number: "06",
+    title: "NXTGEN'26 / Archive Lab",
+    category: "Event Platform",
+    year: "2026",
+    domainFilter: "archive",
+    emblem: "NX",
+    eyebrowOutcome: "18 STRUCTURED SECTIONS · FULL-STACK EVENT PLATFORM",
+    summary:
+      "Multi-section hackathon event platform engineered for responsive navigation and participant workflows.",
+    tags: ["React.js", "TypeScript", "Tailwind CSS", "Vite", "Responsive UI"],
+    links: [{ label: "GitHub", href: "https://github.com/skcode1" }],
+    problem:
+      "Hackathon event portals often fragment schedules, tracks, rules, and registration details across inconsistent pages.",
+    decision:
+      "Built a unified event platform organized into 18 structured sections with consistent typography, responsive layouts, and clear participant navigation.",
+    tradeoff:
+      "Shipping 18 structured sections on a single platform requires disciplined component reuse to keep bundle weight and layout shifts controlled.",
+    outcome:
+      "Delivered a complete 18-section event platform alongside supporting engineering utilities in the archive.",
+    hasMeasuredOutcome: false,
+    source: "Verified GitHub portfolio index (skcode1)",
+    architecture: {
+      nodes: [
+        {
+          id: "shell",
+          label: "Responsive App Shell",
+          sublabel: "React · TypeScript",
+          detail:
+            "Coordinates top-level navigation and section anchors across 18 event sections.",
+          x: 20,
+          y: 76,
+        },
+        {
+          id: "tracks",
+          label: "Tracks & Schedule",
+          sublabel: "Structured modules",
+          detail:
+            "Presents hackathon tracks, timelines, and rules in modular Tailwind CSS blocks.",
+          x: 195,
+          y: 26,
+        },
+        {
+          id: "faq",
+          label: "Logistics & FAQs",
+          sublabel: "Participant flows",
+          detail:
+            "Surfaces venue guidelines, team policies, and support channels cleanly.",
+          x: 195,
+          y: 126,
+        },
+        {
+          id: "build",
+          label: "Static Bundle Output",
+          sublabel: "Vite · Tailwind CSS",
+          detail:
+            "Compiles tree-shaken assets for fast participant access across mobile and desktop.",
+          x: 380,
+          y: 76,
+        },
+      ],
+      edges: [
+        { from: "shell", to: "tracks" },
+        { from: "shell", to: "faq" },
+        { from: "tracks", to: "build" },
+        { from: "faq", to: "build" },
+      ],
+    },
+  },
 ];
 
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
@@ -554,16 +653,6 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     stackTags: ["Java", "JDK 24", "OpenJFX", "Maven"],
     detail:
       "Reproducible setup documentation for configuring JDK 24 alongside OpenJFX desktop toolchains.",
-    href: "https://github.com/skcode1",
-    source: "Verified GitHub portfolio index (skcode1)",
-  },
-  {
-    title: "NXTGEN'26 hackathon platform",
-    summary: "Event platform with 18 sections",
-    domain: "Frontend",
-    stackTags: ["React.js", "Tailwind CSS", "Responsive UI"],
-    detail:
-      "Full event platform comprising 18 structured sections built for NXTGEN'26.",
     href: "https://github.com/skcode1",
     source: "Verified GitHub portfolio index (skcode1)",
   },

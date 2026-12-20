@@ -48,7 +48,7 @@ export function Principles() {
       <section
         id="lab"
         aria-labelledby="principles-heading"
-        className="mx-auto max-w-[1340px] scroll-mt-24 border-t border-[var(--line)] px-8 py-16 sm:py-20 lg:px-14"
+        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
       >
         {/* Top Edge: Subtle Horizontal Telemetry Marquee Ribbon */}
         <div className="marquee-wrapper mb-10 overflow-hidden border-y border-[var(--line)] bg-[var(--surface-2)]/50 py-2.5">
@@ -169,7 +169,7 @@ export function Principles() {
               {FLAGSHIP_PROJECTS.map((project) => (
                 <Link
                   key={project.slug}
-                  href={`/work/${project.slug}#${project.slug}:architecture`}
+                  href={`/projects/${project.slug}#architecture`}
                   className="group inline-flex items-center gap-1 text-[13px] font-medium text-[var(--fg)] transition-colors hover:text-[var(--accent)]"
                 >
                   <span className="font-mono text-[11px] text-[var(--muted)]">

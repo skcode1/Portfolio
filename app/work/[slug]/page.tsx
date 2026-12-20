@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <div className="mx-auto max-w-[1340px] px-8 pb-24 pt-10 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-[5%] pb-24 pt-10 sm:px-10 lg:px-[72px] xl:px-[96px]">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#work"
@@ -110,7 +110,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </div>
 
       <footer className="border-t border-[var(--line)] py-8">
-        <div className="mx-auto max-w-[1340px] px-8 text-xs text-[var(--muted)] lg:px-14">
+        <div className="mx-auto max-w-[1440px] px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
           <span className="font-mono">{PROFILE.footer}</span>
         </div>
       </footer>

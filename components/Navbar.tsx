@@ -13,12 +13,19 @@ interface NavItem {
   label: string;
   href: string;
   sectionId: string;
+  routePath?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "HOME", href: "/#top", sectionId: "top" },
   { id: "about", label: "ABOUT", href: "/#about", sectionId: "about" },
-  { id: "projects", label: "PROJECTS", href: "/#work", sectionId: "work" },
+  {
+    id: "projects",
+    label: "PROJECTS",
+    href: "/projects",
+    sectionId: "work",
+    routePath: "/projects",
+  },
   { id: "stack", label: "STACK", href: "/#stack", sectionId: "stack" },
   {
     id: "experience",
@@ -55,9 +62,8 @@ export function Navbar() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Route-aware initialization & URL hash sync
   useEffect(() => {
-    if (pathname.startsWith("/work")) {
+    if (pathname.startsWith("/projects") || pathname.startsWith("/work")) {
       setActiveId("projects");
       return;
     }
@@ -66,14 +72,9 @@ export function Navbar() {
       return;
     }
     const mapped = HASH_TO_NAV_ID[window.location.hash];
-    if (mapped) {
-      setActiveId(mapped);
-    } else {
-      setActiveId("home");
-    }
+    setActiveId(mapped ?? "home");
   }, [pathname]);
 
-  // Frosted scroll backdrop + IntersectionObserver section tracking on /
   useEffect(() => {
     let rafId = 0;
 
@@ -168,6 +169,7 @@ export function Navbar() {
     setActiveId(item.id);
     setMobileOpen(false);
 
+    if (item.routePath) return;
     if (pathname !== "/") return;
 
     event.preventDefault();
@@ -188,62 +190,66 @@ export function Navbar() {
     window.history.replaceState(null, "", `#${item.sectionId}`);
   };
 
-  const resolveHref = (item: NavItem) =>
-    pathname === "/" ? `#${item.sectionId}` : item.href;
+  const resolveHref = (item: NavItem) => {
+    if (item.routePath) return item.routePath;
+    return pathname === "/" ? `#${item.sectionId}` : item.href;
+  };
 
   return (
     <MotionConfig reducedMotion="user">
       <header
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           isScrolled
-            ? "border-b border-[var(--line)] bg-[var(--header-scrolled)] backdrop-blur-xl"
+            ? "border-b border-[var(--line)] bg-[var(--header-scrolled)] backdrop-blur-md"
             : "border-b border-transparent bg-[var(--bg)]"
         }`}
       >
-        <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-4 px-8 py-4 lg:px-14">
-          {/* Left Zone — Light Mode Exact PNG Lockup + Dark Mode Obsidian Lockup */}
-          <Link
-            href={pathname === "/" ? "#top" : "/#top"}
-            onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
-            aria-label="Soumik Kar — AI & Full-Stack Engineer"
-            className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
-          >
-            <Image
-              src="/images/brand-lockup.png"
-              alt="Soumik Kar — AI & Full-Stack Engineer"
-              width={265}
-              height={44}
-              priority
-              unoptimized
-              className="h-10 w-auto select-none object-contain dark:hidden sm:h-11"
-            />
-            <span className="hidden items-center gap-3 dark:flex">
-              <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#18181B]">
-                <Image
-                  src="/images/avatar.png"
-                  alt="Soumik Kar"
-                  width={40}
-                  height={40}
-                  priority
-                  className="h-full w-full object-cover"
-                />
-              </span>
-              <span className="flex flex-col">
-                <span className="font-script text-[26px] font-bold leading-none text-[#FAFAFA]">
-                  Soumik Kar
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-[5%] pb-5 pt-6 sm:px-10 lg:px-[72px] xl:px-[96px]">
+          {/* Left Zone (flex-1 push for balanced center) */}
+          <div className="flex flex-1 items-center justify-start">
+            <Link
+              href={pathname === "/" ? "#top" : "/#top"}
+              onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
+              aria-label="Soumik Kar — AI & Full-Stack Engineer"
+              className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+            >
+              <Image
+                src="/images/brand-lockup.png"
+                alt="Soumik Kar — AI & Full-Stack Engineer"
+                width={265}
+                height={44}
+                priority
+                unoptimized
+                className="h-[44px] w-auto select-none object-contain dark:hidden"
+              />
+              <span className="hidden items-center gap-3 dark:flex">
+                <span className="h-[42px] w-[42px] shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#18181B]">
+                  <Image
+                    src="/images/avatar.png"
+                    alt="Soumik Kar"
+                    width={42}
+                    height={42}
+                    priority
+                    className="h-full w-full object-cover"
+                  />
                 </span>
-                <span className="mt-0.5 font-mono text-[11px] tracking-tight text-[#A1A1AA]">
-                  AI &amp; Full-Stack Engineer
+                <span className="flex flex-col">
+                  <span className="font-script text-[26px] font-bold leading-none text-[#FAFAFA]">
+                    Soumik Kar
+                  </span>
+                  <span className="mt-0.5 font-mono text-[11px] tracking-tight text-[#A1A1AA]">
+                    AI &amp; Full-Stack Engineer
+                  </span>
                 </span>
               </span>
-            </span>
-          </Link>
+            </Link>
+          </div>
 
-          {/* Center Zone — Horizontal Nav Links + Sculpted Curved Rectangular Spring Pill */}
+          {/* Center Zone */}
           <nav
             aria-label="Primary navigation"
             onMouseLeave={() => setHoveredId(null)}
-            className="hidden items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em] md:flex lg:gap-3"
+            className="hidden items-center gap-4 font-mono text-[11.5px] uppercase tracking-[0.06em] lg:flex lg:gap-4 xl:gap-7"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
@@ -254,7 +260,7 @@ export function Navbar() {
                   onClick={(e) => handleNavClick(e, item)}
                   onMouseEnter={() => setHoveredId(item.id)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-[12px] px-4 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 ${
+                  className={`relative whitespace-nowrap rounded-[12px] px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 xl:px-4 ${
                     isActive
                       ? "font-medium text-[var(--fg)]"
                       : "text-[var(--muted)] hover:text-[var(--fg)]"
@@ -295,31 +301,19 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Zone — ⌘K + Layered Theme Switch + Sculpted CTA */}
-          <div className="flex shrink-0 items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() =>
-                window.dispatchEvent(new Event("open-command-palette"))
-              }
-              aria-label="Open command palette"
-              title="Command palette (⌘K)"
-              className="hidden h-[36px] items-center justify-center rounded-[12px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] px-3 font-mono text-[11px] font-medium text-[var(--muted)] shadow-[var(--nav-pill-shadow)] transition-transform duration-150 hover:scale-[1.02] hover:text-[var(--fg)] active:scale-[0.98] sm:inline-flex"
-            >
-              <kbd className="font-mono">⌘K</kbd>
-            </button>
-
+          {/* Right Zone (flex-1 push for symmetric alignment) */}
+          <div className="flex flex-1 items-center justify-end gap-4">
             <ThemeToggle />
 
             <Link
               href={resolveHref(NAV_ITEMS[5])}
               onClick={(e) => handleNavClick(e, NAV_ITEMS[5])}
-              className="sculpted-cta-pill !hidden !h-[40px] min-w-[124px] !px-5 font-mono !text-[11px] uppercase tracking-[0.08em] md:!inline-flex"
+              className="sculpted-cta-pill !hidden !h-[40px] min-w-[116px] !px-5 font-mono !text-[11px] uppercase tracking-[0.08em] lg:!inline-flex"
             >
               GET IN TOUCH
             </Link>
 
-            {/* Mobile Menu Toggle (< 768px) */}
+            {/* Mobile Menu Toggle (< 1024px) */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -328,7 +322,7 @@ export function Navbar() {
               aria-label={
                 mobileOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="flex h-[40px] w-[40px] items-center justify-center rounded-[12px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] text-[var(--fg)] shadow-[var(--nav-pill-shadow)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] md:hidden"
+              className="flex h-[40px] w-[40px] items-center justify-center rounded-[12px] border border-[var(--nav-pill-border)] bg-[var(--nav-pill-bg)] text-[var(--fg)] shadow-[var(--nav-pill-shadow)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -339,12 +333,12 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Drawer (< 768px) */}
+        {/* Mobile Drawer (< 1024px) */}
         {mobileOpen && (
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            className="border-b border-[var(--line)] bg-[var(--bg)] px-8 py-4 md:hidden"
+            className="border-b border-[var(--line)] bg-[var(--bg)] px-[5%] py-4 sm:px-10 lg:hidden"
           >
             <ul className="flex flex-col gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em]">
               {NAV_ITEMS.map((item) => {

@@ -84,7 +84,7 @@ export function FeaturedWork() {
       <section
         id="work"
         aria-labelledby="work-heading"
-        className="mx-auto max-w-[1340px] scroll-mt-24 border-t border-[var(--line)] px-8 py-16 sm:py-20 lg:px-14"
+        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
       >
         {/* Section Header Row */}
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">

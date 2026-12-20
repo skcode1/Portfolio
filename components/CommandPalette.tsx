@@ -83,7 +83,7 @@ export function CommandPalette() {
   const navigateToCaseStudy = useCallback(
     (slug: string) => {
       closeDialog();
-      router.push(`/work/${slug}`);
+      router.push(`/projects/${slug}`);
     },
     [closeDialog, router],
   );
@@ -125,11 +125,14 @@ export function CommandPalette() {
       {
         id: "go-work",
         group: "Go to",
-        label: "Work",
-        hint: "Featured systems & index",
-        shortcut: "G W",
-        keywords: "work projects featured clarify mariscope",
-        action: () => navigateToSection("work"),
+        label: "Projects",
+        hint: "All notched-folder projects",
+        shortcut: "G P",
+        keywords: "work projects case studies clarify mariscope",
+        action: () => {
+          closeDialog();
+          router.push("/projects");
+        },
       },
       {
         id: "go-lab",
@@ -291,6 +294,7 @@ export function CommandPalette() {
     navigateToCaseStudy,
     navigateToSection,
     openExternal,
+    router,
   ]);
 
   const filteredItems = useMemo(() => {

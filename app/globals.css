@@ -195,25 +195,25 @@
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  height: 40px;
-  padding: 0 1rem;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 36px;
+  padding: 0 0.85rem;
   border-radius: 100px;
   background-color: #ECEBE6;
   border: none;
-  box-shadow: inset 0 -6px 4px 0 #5A3A22;
+  box-shadow: inset 0 -5px 4px 0 #5A3A22;
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
 .tactile-amatic-pill:hover {
   transform: translateY(-1px);
-  box-shadow: inset 0 -7px 4px 0 #5A3A22;
+  box-shadow: inset 0 -6px 4px 0 #5A3A22;
 }
 
 .tactile-amatic-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 9999px;
   background-color: #5A3A22;
   flex-shrink: 0;
@@ -320,6 +320,94 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 -3px 4px 0 rgba(192, 139, 99, 0.72),
     0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Dynamic Notched-Folder Cover Palettes (Light: Warm Ember, Dark: Monochrome Obsidian) */
+:root [data-folder="01"],
+[data-theme="light"] [data-folder="01"] {
+  --folder-from: #3D1308;
+  --folder-mid: #9A2E10;
+  --folder-to: #E2541F;
+}
+
+:root [data-folder="02"],
+[data-theme="light"] [data-folder="02"] {
+  --folder-from: #9A2E10;
+  --folder-mid: #E2541F;
+  --folder-to: #F78B3D;
+}
+
+:root [data-folder="03"],
+[data-theme="light"] [data-folder="03"] {
+  --folder-from: #E2541F;
+  --folder-mid: #F78B3D;
+  --folder-to: #FFC27A;
+}
+
+:root [data-folder="04"],
+[data-theme="light"] [data-folder="04"] {
+  --folder-from: #F78B3D;
+  --folder-mid: #FFC27A;
+  --folder-to: #FFF1DC;
+}
+
+:root [data-folder="05"],
+[data-theme="light"] [data-folder="05"] {
+  --folder-from: #9A2E10;
+  --folder-mid: #F78B3D;
+  --folder-to: #FFF1DC;
+}
+
+:root [data-folder="06"],
+[data-theme="light"] [data-folder="06"] {
+  --folder-from: #3D1308;
+  --folder-mid: #E2541F;
+  --folder-to: #FFC27A;
+}
+
+[data-theme="dark"] [data-folder="01"] {
+  --folder-from: #111114;
+  --folder-mid: #2E2E33;
+  --folder-to: #5A5A63;
+}
+
+[data-theme="dark"] [data-folder="02"] {
+  --folder-from: #2E2E33;
+  --folder-mid: #5A5A63;
+  --folder-to: #9A9AA3;
+}
+
+[data-theme="dark"] [data-folder="03"] {
+  --folder-from: #5A5A63;
+  --folder-mid: #9A9AA3;
+  --folder-to: #D4D4D9;
+}
+
+[data-theme="dark"] [data-folder="04"] {
+  --folder-from: #9A9AA3;
+  --folder-mid: #D4D4D9;
+  --folder-to: #F6F6F4;
+}
+
+[data-theme="dark"] [data-folder="05"] {
+  --folder-from: #2E2E33;
+  --folder-mid: #9A9AA3;
+  --folder-to: #F6F6F4;
+}
+
+[data-theme="dark"] [data-folder="06"] {
+  --folder-from: #111114;
+  --folder-mid: #5A5A63;
+  --folder-to: #D4D4D9;
+}
+
+.folder-gradient-cover {
+  background: radial-gradient(
+    circle at 76% 24%,
+    var(--folder-to) 0%,
+    var(--folder-mid) 52%,
+    var(--folder-from) 100%
+  );
 }
 
 /* Smooth View Transitions API theme crossfade */

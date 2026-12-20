@@ -105,7 +105,7 @@ export function Contact() {
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="mx-auto max-w-[1340px] scroll-mt-24 border-t border-[var(--line)] px-8 py-16 sm:py-20 lg:px-14"
+        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
       >
         <div className="mb-10">
           <p className="type-mono-label text-[var(--muted)]">Get in Touch</p>
@@ -320,7 +320,7 @@ export function Contact() {
       </section>
 
       <footer className="border-t border-[var(--line)] py-8">
-        <div className="mx-auto flex max-w-[1340px] flex-wrap items-center justify-between gap-4 px-8 text-xs text-[var(--muted)] lg:px-14">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
           <span className="font-mono">{PROFILE.footer}</span>
           <span className="font-mono">Press ⌘K or / to navigate</span>
         </div>
