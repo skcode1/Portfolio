@@ -59,7 +59,7 @@ export function Stack() {
       <section
         id="stack"
         aria-labelledby="stack-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 lg:px-[72px] xl:px-[96px]"
+        className="mx-auto max-w-[1440px] scroll-mt-24 overflow-x-clip border-t border-[var(--line)] px-[5%] py-16 sm:px-10 lg:px-[72px] xl:px-[96px]"
       >
         {/* Section Header */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
@@ -78,16 +78,18 @@ export function Stack() {
 
         {/* Outside-Click Scope for Folder Row & Detail Tray */}
         <div ref={containerRef}>
-          {/* 3-Column Interactive Tactile Folders */}
-          <div className="grid grid-cols-1 items-end gap-8 pb-6 pt-20 md:grid-cols-3 lg:gap-10">
-            {SKILL_FOLDERS.map((folder) => (
-              <SkillFolder
-                key={folder.id}
-                folder={folder}
-                isOpen={openFolderId === folder.id}
-                onToggle={() => handleToggle(folder.id)}
-              />
-            ))}
+          {/* Expand ONLY the 3-folder row wider than the default content column */}
+          <div className="relative left-1/2 w-[min(96vw,1480px)] -translate-x-1/2 px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-end gap-12 pb-6 pt-24 md:grid-cols-3 md:gap-10 lg:gap-14 xl:gap-16">
+              {SKILL_FOLDERS.map((folder) => (
+                <SkillFolder
+                  key={folder.id}
+                  folder={folder}
+                  isOpen={openFolderId === folder.id}
+                  onToggle={() => handleToggle(folder.id)}
+                />
+              ))}
+            </div>
           </div>
 
           {/* Expanding Folder Content Grid — Unfolds directly below the 3 folders on click */}

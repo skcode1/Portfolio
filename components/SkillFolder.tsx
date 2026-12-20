@@ -185,9 +185,9 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
   const flapRotateX = shouldReduceMotion
     ? 0
     : isOpen
-      ? -30
+      ? -24
       : isHovered
-        ? -14
+        ? -11
         : 0;
 
   const flapTranslateY = shouldReduceMotion
@@ -207,7 +207,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         onClick={onToggle}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        style={{ perspective: 950 }}
+        style={{ perspective: 1100 }}
         className="group relative block aspect-[276/163] w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] rounded-[14px]"
       >
         {/* Layer 1 (z-0): Stationary Folder Backing (Exact match to PNG tab silhouette: x=0..96, y=0..17; body y=18..162 in 276×163) */}
@@ -227,51 +227,93 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           />
         </div>
 
-        {/* Layer 2 (z-10): Pop-Out Skill Badges tucked inside the stationary pocket */}
+        {/* Layer 2 (z-10): Clean, Structured Stacked Pop-Out Skill Badges */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[4%] bottom-[calc(100%-34px)] z-10 flex flex-wrap items-end justify-center gap-1.5 pb-1"
+          className="pointer-events-none absolute inset-x-[6%] bottom-[calc(100%-26px)] z-10 flex flex-col items-center gap-2 pb-2"
         >
           <AnimatePresence>
-            {isOpen &&
-              popOutItems.map((skill, index) => (
-                <motion.span
-                  key={skill.name}
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: 34, scale: 0.8 }
-                  }
-                  animate={
-                    shouldReduceMotion
-                      ? { opacity: 1 }
-                      : {
-                          opacity: 1,
-                          y: -18 - (index % 2) * 14,
-                          rotate: ((index % 3) - 1) * 4,
-                          scale: 1,
-                        }
-                  }
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: 26, scale: 0.82 }
-                  }
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.12 }
-                      : {
-                          type: "spring",
-                          stiffness: 340,
-                          damping: 24,
-                          delay: index * 0.03,
-                        }
-                  }
-                  className="inline-flex items-center whitespace-nowrap rounded-[10px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--fg)] shadow-[0_8px_18px_rgba(0,0,0,0.14)]"
-                >
-                  {skill.name}
-                </motion.span>
-              ))}
+            {isOpen && (
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 28, scale: 0.92 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 20, scale: 0.94 }
+                }
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0.12 }
+                    : {
+                        type: "spring",
+                        stiffness: 320,
+                        damping: 26,
+                      }
+                }
+                className="flex w-full flex-col items-center gap-1.5"
+              >
+                {/* Top Row (First 3 Skills — slightly tucked behind bottom row like stacked cards) */}
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  {popOutItems.slice(0, 3).map((skill, index) => (
+                    <motion.span
+                      key={skill.name}
+                      initial={
+                        shouldReduceMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, y: 20 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0.12 }
+                          : {
+                              type: "spring",
+                              stiffness: 340,
+                              damping: 24,
+                              delay: 0.04 + index * 0.03,
+                            }
+                      }
+                      className="inline-flex items-center whitespace-nowrap rounded-[9px] border border-[var(--line-strong)] bg-[var(--surface)]/95 px-2.5 py-1 text-[11px] font-medium text-[var(--fg)] shadow-[0_6px_14px_rgba(0,0,0,0.10)] backdrop-blur-sm"
+                    >
+                      {skill.name}
+                    </motion.span>
+                  ))}
+                </div>
+
+                {/* Bottom Row (Next 3 Skills — slightly wider & elevated in front for a layered stack) */}
+                <div className="z-10 -mt-0.5 flex flex-wrap items-center justify-center gap-1.5">
+                  {popOutItems.slice(3, 6).map((skill, index) => (
+                    <motion.span
+                      key={skill.name}
+                      initial={
+                        shouldReduceMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, y: 24 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0.12 }
+                          : {
+                              type: "spring",
+                              stiffness: 360,
+                              damping: 24,
+                              delay: index * 0.03,
+                            }
+                      }
+                      className="inline-flex items-center whitespace-nowrap rounded-[9px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--fg)] shadow-[0_10px_22px_rgba(0,0,0,0.14)]"
+                    >
+                      {skill.name}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
 
@@ -289,7 +331,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           }
           style={{
             transformOrigin: "bottom center",
-            transformPerspective: 900,
+            transformPerspective: 1100,
             transformStyle: "preserve-3d",
           }}
           className="absolute inset-x-0 bottom-0 top-[11%] z-20 select-none"
