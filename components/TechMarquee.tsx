@@ -79,14 +79,6 @@ const CORE_TECH_STACK: TechItem[] = [
   { label: "Google Colab", icon: si.siGooglecolab },
 ];
 
-const EXTRA_DATA_TAGS = [
-  "XGBoost",
-  "GeoPandas",
-  "Shapely",
-  "xarray",
-  "OpenDrift",
-] as const;
-
 function FallbackGlyph({ kind }: { kind: FallbackIcon }) {
   const cls = "h-4 w-4 shrink-0 text-[#5A3A22] dark:text-[#C89B74]";
   switch (kind) {
@@ -131,7 +123,7 @@ function TechBadge({ item }: { item: TechItem }) {
 
 export function TechMarquee() {
   return (
-    <div className="relative mb-10 flex select-none flex-col gap-3 overflow-hidden">
+    <div className="relative select-none overflow-hidden">
       {/* Infinite horizontal marquee strip */}
       <div className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         <div className="flex w-max animate-[marquee_42s_linear_infinite] items-center gap-3 pr-3 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
@@ -139,18 +131,6 @@ export function TechMarquee() {
             <TechBadge item={item} key={`${item.label}-${idx}`} />
           ))}
         </div>
-      </div>
-
-      {/* Subtle secondary text tags for specialized data/geo libraries */}
-      <div className="flex flex-wrap items-center justify-center gap-2 px-2">
-        {EXTRA_DATA_TAGS.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full border border-[#5A3A22]/15 bg-transparent px-2.5 py-0.5 font-mono text-[10px] tracking-[0.06em] text-[#5A3A22]/80 dark:border-[#C89B74]/20 dark:text-[#C89B74]/80"
-          >
-            {tag}
-          </span>
-        ))}
       </div>
     </div>
   );
