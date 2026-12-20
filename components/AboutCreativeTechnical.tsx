@@ -48,13 +48,58 @@ const CREATIVE_POSTERS = [
 const INFILTRIX_GRID_SRC = "/images/Group 3016501.png";
 const VASTOS_BOARD_SRC = "/images/Group 3016500.png";
 
+const INFILTRIX_SLIDES = [
+  {
+    src: "/images/Instagram post - 164.jpg",
+    title: "Your Security Should Remember",
+  },
+  {
+    src: "/images/Instagram post - 165.png",
+    title: "Threats Don't Stop",
+  },
+  {
+    src: "/images/Instagram post - 166.png",
+    title: "Detection Isn't Enough",
+  },
+  {
+    src: "/images/Instagram post - 167.png",
+    title: "Meet Infiltrix",
+  },
+  {
+    src: "/images/Instagram post - 168.png",
+    title: "Detect. Understand. Respond. Remember.",
+  },
+  {
+    src: "/images/Instagram post - 169.png",
+    title: "The Security That Detects & Explains",
+  },
+] as const;
+
 export function AboutCreativeTechnical() {
   const shouldReduceMotion = useReducedMotion();
   const [posterIndex, setPosterIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [infiltrixSlide, setInfiltrixSlide] = useState(0);
+  const [infiltrixDir, setInfiltrixDir] = useState<1 | -1>(1);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(
     null
   );
+
+  const openInfiltrixLightbox = () => {
+    setInfiltrixSlide(0);
+    setInfiltrixDir(1);
+    setLightbox({
+      src: INFILTRIX_GRID_SRC,
+      alt: "Infiltrix design grid — 6 launch posters",
+    });
+  };
+
+  const goInfiltrixSlide = (nextIdx: number, dir: 1 | -1) => {
+    setInfiltrixDir(dir);
+    setInfiltrixSlide(
+      (nextIdx + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length
+    );
+  };
 
   const prevPoster = () => {
     setDirection(-1);
@@ -75,7 +120,19 @@ export function AboutCreativeTechnical() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "Escape") {
+        setLightbox(null);
+      } else if (lightbox.src === INFILTRIX_GRID_SRC) {
+        if (e.key === "ArrowRight") {
+          setInfiltrixDir(1);
+          setInfiltrixSlide((i) => (i + 1) % INFILTRIX_SLIDES.length);
+        } else if (e.key === "ArrowLeft") {
+          setInfiltrixDir(-1);
+          setInfiltrixSlide(
+            (i) => (i - 1 + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length
+          );
+        }
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -100,12 +157,7 @@ export function AboutCreativeTechnical() {
           {/* Slot 1: Infiltrix Grid */}
           <button
             type="button"
-            onClick={() =>
-              setLightbox({
-                src: INFILTRIX_GRID_SRC,
-                alt: "Infiltrix design grid — 6 launch posters",
-              })
-            }
+            onClick={openInfiltrixLightbox}
             aria-label="Expand Infiltrix design grid"
             className="group relative aspect-square w-full overflow-hidden rounded-[12px] border border-black/10 bg-[#929598] shadow-[0_10px_24px_rgba(0,0,0,0.08)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] dark:border-white/15"
           >
@@ -140,7 +192,10 @@ export function AboutCreativeTechnical() {
           </button>
 
           {/* Slot 3: Interactive 9-Poster Carousel (Edge-to-Edge Blurred Backdrop + Crisp Uncropped Poster) */}
-          <div className="relative aspect-square w-full overflow-hidden rounded-[12px] border border-black/10 bg-[#1A1918]/10 shadow-[0_10px_24px_rgba(0,0,0,0.08)] dark:border-white/15 dark:bg-black/30">
+          <div
+            id="creative-posters-carousel"
+            className="relative aspect-square w-full scroll-mt-24 overflow-hidden rounded-[12px] border border-black/10 bg-[#1A1918]/10 shadow-[0_10px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 dark:border-white/15 dark:bg-black/30"
+          >
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={posterIndex}
@@ -315,13 +370,107 @@ export function AboutCreativeTechnical() {
               >
                 <X className="h-4 w-4" />
               </button>
-              <Image
-                src={lightbox.src}
-                alt={lightbox.alt}
-                width={1536}
-                height={1536}
-                className="h-auto w-full rounded-[10px] object-contain"
-              />
+              {lightbox.src === INFILTRIX_GRID_SRC ? (
+                <div className="relative aspect-[3802/3495] w-full overflow-hidden rounded-[10px] bg-[#929598]">
+                  <Image
+                    src={INFILTRIX_GRID_SRC}
+                    alt="Infiltrix Overview Grid"
+                    fill
+                    priority
+                    quality={100}
+                    unoptimized
+                    sizes="(max-width: 1040px) 95vw, 1024px"
+                    className="object-contain"
+                  />
+
+                  {/* Interactive Carousel Overlay — ONLY on the First Poster (Top-Left: x=152, y=487, 1080×1350) */}
+                  <div className="absolute left-[4%] top-[13.93%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[4px] bg-white shadow-md">
+                    <AnimatePresence mode="wait" custom={infiltrixDir}>
+                      <motion.div
+                        key={infiltrixSlide}
+                        custom={infiltrixDir}
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, x: infiltrixDir * 18 }
+                        }
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, x: infiltrixDir * -18 }
+                        }
+                        transition={{
+                          duration: shouldReduceMotion ? 0.1 : 0.2,
+                        }}
+                        drag="x"
+                        dragConstraints={{ left: 0, right: 0 }}
+                        dragElastic={0.25}
+                        onDragEnd={(_, info) => {
+                          if (info.offset.x < -30 || info.velocity.x < -300) {
+                            goInfiltrixSlide(infiltrixSlide + 1, 1);
+                          } else if (
+                            info.offset.x > 30 ||
+                            info.velocity.x > 300
+                          ) {
+                            goInfiltrixSlide(infiltrixSlide - 1, -1);
+                          }
+                        }}
+                        className="relative h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+                      >
+                        <Image
+                          src={INFILTRIX_SLIDES[infiltrixSlide].src}
+                          alt={`Infiltrix slide ${infiltrixSlide + 1} of ${INFILTRIX_SLIDES.length} — ${INFILTRIX_SLIDES[infiltrixSlide].title}`}
+                          fill
+                          priority
+                          quality={100}
+                          unoptimized
+                          sizes="(max-width: 1040px) 30vw, 290px"
+                          draggable={false}
+                          className="pointer-events-none select-none object-cover"
+                        />
+                      </motion.div>
+                    </AnimatePresence>
+
+                    {/* Prev / Next Buttons on Slot 1 Only */}
+                    <button
+                      type="button"
+                      aria-label="Previous Infiltrix slide"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goInfiltrixSlide(infiltrixSlide - 1, -1);
+                      }}
+                      className="absolute left-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white shadow transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next Infiltrix slide"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goInfiltrixSlide(infiltrixSlide + 1, 1);
+                      }}
+                      className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white shadow transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+
+                    {/* Slide Counter Pill */}
+                    <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/75 px-2 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-white tabular-nums">
+                      {infiltrixSlide + 1} / {INFILTRIX_SLIDES.length}
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <Image
+                  src={lightbox.src}
+                  alt={lightbox.alt}
+                  width={1536}
+                  height={1536}
+                  className="h-auto w-full rounded-[10px] object-contain"
+                />
+              )}
             </motion.div>
           </motion.div>
         )}

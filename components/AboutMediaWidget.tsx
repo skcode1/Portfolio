@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -159,6 +160,7 @@ export function AboutMediaWidget({
   activeShowcase = null,
   onSelectShowcase,
 }: AboutMediaWidgetProps) {
+  const router = useRouter();
   const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -198,6 +200,30 @@ export function AboutMediaWidget({
     return () => clearInterval(id);
   }, [isPlaying, active.durationSec]);
 
+  const goToCreativePosters = () => {
+    onSelectShowcase?.(null);
+    const target = document.getElementById("creative-posters-carousel");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add(
+        "ring-2",
+        "ring-[var(--accent)]",
+        "ring-offset-2",
+        "ring-offset-[var(--bg)]"
+      );
+      window.setTimeout(() => {
+        target.classList.remove(
+          "ring-2",
+          "ring-[var(--accent)]",
+          "ring-offset-2",
+          "ring-offset-[var(--bg)]"
+        );
+      }, 1400);
+    } else {
+      router.push("/about#creative-posters-carousel");
+    }
+  };
+
   const selectTrack = (index: number, openPreview = true) => {
     setActiveIndex(index);
     setElapsed(0);
@@ -209,6 +235,8 @@ export function AboutMediaWidget({
       onSelectShowcase?.("vastos");
     } else if (chosen.id === "infiltrix") {
       onSelectShowcase?.("infiltrix");
+    } else if (chosen.id === "figma") {
+      goToCreativePosters();
     } else {
       onSelectShowcase?.(null);
     }
@@ -371,11 +399,17 @@ export function AboutMediaWidget({
                             className="h-4 w-4 shrink-0 fill-red-600 text-white"
                           />
                         </a>
-                      ) : track.id === "vastos" || track.id === "infiltrix" ? (
+                      ) : track.id === "vastos" ||
+                        track.id === "infiltrix" ||
+                        track.id === "figma" ? (
                         <button
                           type="button"
                           onClick={() => selectTrack(idx)}
-                          aria-label={`Open ${track.title} preview showcase`}
+                          aria-label={
+                            track.id === "figma"
+                              ? "Jump to Creative posters carousel"
+                              : `Open ${track.title} preview showcase`
+                          }
                           className="inline-flex shrink-0 items-center justify-center rounded-sm transition-transform hover:translate-x-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
                           <ArrowRight
@@ -443,6 +477,14 @@ export function AboutMediaWidget({
                   >
                     {active.title}
                   </button>
+                ) : active.id === "figma" ? (
+                  <button
+                    type="button"
+                    onClick={goToCreativePosters}
+                    className="block truncate text-left font-sans text-[19px] font-extrabold text-[#4A2E1B] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D2818] rounded-sm"
+                  >
+                    {active.title}
+                  </button>
                 ) : (
                   <p className="truncate font-sans text-[19px] font-extrabold text-[#4A2E1B]">
                     {active.title}
@@ -481,6 +523,18 @@ export function AboutMediaWidget({
                   )
                 }
                 aria-label={`Open ${active.title} showcase`}
+                className="inline-flex items-center gap-1 rounded-sm pr-1 transition-transform hover:translate-x-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D2818]"
+              >
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 text-[#1A1918]"
+                />
+              </button>
+            ) : active.id === "figma" ? (
+              <button
+                type="button"
+                onClick={goToCreativePosters}
+                aria-label="Jump to Creative posters carousel"
                 className="inline-flex items-center gap-1 rounded-sm pr-1 transition-transform hover:translate-x-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D2818]"
               >
                 <ArrowRight
