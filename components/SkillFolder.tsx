@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { SkillFolderDefinition, SkillCategoryId } from "@/data/stack";
 
 export function SkillDomainGlyph({
@@ -323,6 +323,61 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
             unoptimized
             className="block h-auto w-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.55)]"
           />
+
+          {/* Animated OPEN + / CLOSE × Morph Pill covering baked-in PNG pill (x=194..270, y=117..152 in 298×184) */}
+          <motion.span
+            aria-hidden="true"
+            initial={false}
+            animate={{
+              backgroundColor: isOpen
+                ? folder.id === "frontend"
+                  ? "rgba(61, 19, 8, 0.92)"
+                  : "rgba(17, 17, 20, 0.90)"
+                : folder.id === "frontend"
+                  ? "rgba(182, 134, 82, 0.96)"
+                  : folder.id === "backend"
+                    ? "rgba(164, 72, 34, 0.95)"
+                    : "rgba(86, 48, 34, 0.96)",
+              scale: shouldReduceMotion ? 1 : isOpen ? 1.04 : 1,
+            }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.1 }
+                : { type: "spring", stiffness: 420, damping: 28 }
+            }
+            className="pointer-events-none absolute bottom-[16.5%] right-[8.7%] z-30 inline-flex h-[20.8%] w-[27%] items-center justify-center gap-1.5 rounded-full border border-white/40 px-2 font-sans text-[clamp(10px,0.95vw,13px)] font-bold uppercase tracking-[0.04em] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_16px_rgba(0,0,0,0.22)] backdrop-blur-md"
+          >
+            <AnimatePresence initial={false} mode="wait">
+              <motion.span
+                key={isOpen ? "close" : "open"}
+                initial={
+                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }
+                }
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }
+                }
+                transition={{ duration: 0.16, ease: "easeOut" }}
+              >
+                {isOpen ? "CLOSE" : "OPEN"}
+              </motion.span>
+            </AnimatePresence>
+
+            {/* + smoothly rotates 45deg into × */}
+            <motion.span
+              initial={false}
+              animate={{ rotate: isOpen ? 45 : 0 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0.1 }
+                  : { type: "spring", stiffness: 460, damping: 24 }
+              }
+              className="inline-block text-[1.15em] font-semibold leading-none"
+            >
+              +
+            </motion.span>
+          </motion.span>
         </motion.div>
       </button>
 
