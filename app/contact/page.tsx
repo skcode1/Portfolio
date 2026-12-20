@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <header className="mx-auto max-w-[1440px] px-[5%] pb-10 pt-10 sm:px-10 sm:pt-14 lg:px-[72px] xl:px-[96px]">
+      <header className="mx-auto max-w-[1440px] px-[5%] pb-6 pt-10 sm:px-10 sm:pt-14 lg:px-[72px] xl:px-[96px]">
         <p className="type-mono-label text-[var(--accent)]">
           {PROFILE.status}
         </p>
@@ -25,7 +25,7 @@ export default function ContactPage() {
         </p>
       </header>
 
-      <Contact />
+      <Contact hideHeading />
     </div>
   );
 }

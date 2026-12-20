@@ -11,7 +11,7 @@ import { X } from "lucide-react";
 import { SKILL_FOLDERS, type SkillFolderId } from "@/data/stack";
 import { SkillFolder, getSkillIcon } from "@/components/SkillFolder";
 
-export function Stack() {
+export function Stack({ hideHeading = false }: { hideHeading?: boolean }) {
   const [openFolderId, setOpenFolderId] = useState<SkillFolderId | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -58,28 +58,39 @@ export function Stack() {
     <MotionConfig reducedMotion="user">
       <section
         id="stack"
-        aria-labelledby="stack-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 lg:px-[72px] xl:px-[96px]"
+        aria-labelledby={hideHeading ? undefined : "stack-heading"}
+        aria-label={hideHeading ? "Technical stack interactive folders" : undefined}
+        className={`mx-auto max-w-[1440px] scroll-mt-24 px-[5%] sm:px-10 lg:px-[72px] xl:px-[96px] ${
+          hideHeading
+            ? "pb-16 pt-2"
+            : "border-t border-[var(--line)] py-16"
+        }`}
       >
         {/* Section Header */}
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2
-            id="stack-heading"
-            className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
-          >
-            <span className="text-[var(--fg)]">Technical stack.</span>{" "}
-            <span className="text-[var(--accent)]">Interactive folders.</span>
-          </h2>
+        {!hideHeading && (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2
+              id="stack-heading"
+              className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
+            >
+              <span className="text-[var(--fg)]">Technical stack.</span>{" "}
+              <span className="text-[var(--accent)]">Interactive folders.</span>
+            </h2>
 
-          {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
-            Click any folder to inspect skills
-          </p> */}
-        </div>
+            {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
+              Click any folder to inspect skills
+            </p> */}
+          </div>
+        )}
 
         {/* Outside-Click Scope for Folder Row & Detail Tray */}
         <div ref={containerRef}>
           {/* Balanced 3-Column Folder Row aligned flush with heading & Experience */}
-          <div className="grid grid-cols-1 items-end gap-8 pb-6 pt-24 md:grid-cols-3 md:gap-7 lg:gap-9">
+          <div
+            className={`grid grid-cols-1 items-end gap-8 pb-6 md:grid-cols-3 md:gap-7 lg:gap-9 ${
+              hideHeading ? "pt-14 sm:pt-16" : "pt-24"
+            }`}
+          >
             {SKILL_FOLDERS.map((folder) => (
               <SkillFolder
                 key={folder.id}

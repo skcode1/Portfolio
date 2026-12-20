@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function StackPage() {
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <header className="mx-auto max-w-[1440px] px-[5%] pb-10 pt-10 sm:px-10 sm:pt-14 lg:px-[72px] xl:px-[96px]">
+      <header className="mx-auto max-w-[1440px] px-[5%] pb-6 pt-10 sm:px-10 sm:pt-14 lg:px-[72px] xl:px-[96px]">
         <p className="type-mono-label text-[var(--accent)]">
           Verified Engineering Inventory
         </p>
@@ -25,7 +25,7 @@ export default function StackPage() {
         </p>
       </header>
 
-      <Stack />
+      <Stack hideHeading />
 
       <footer className="border-t border-[var(--line)] py-8">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">

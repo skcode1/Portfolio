@@ -11,7 +11,7 @@ interface FormErrors {
   message?: string;
 }
 
-export function Contact() {
+export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -104,15 +104,22 @@ export function Contact() {
     <>
       <section
         id="contact"
-        aria-labelledby="contact-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
+        aria-labelledby={hideHeading ? undefined : "contact-heading"}
+        aria-label={hideHeading ? "Contact form and direct channels" : undefined}
+        className={`mx-auto max-w-[1440px] scroll-mt-24 px-[5%] sm:px-10 lg:px-[72px] xl:px-[96px] ${
+          hideHeading
+            ? "pb-16 pt-4 sm:pb-20"
+            : "border-t border-[var(--line)] py-16 sm:py-20"
+        }`}
       >
-        <div className="mb-10">
-          <p className="type-mono-label text-[var(--muted)]">Get in Touch</p>
-          <h2 id="contact-heading" className="type-h2 mt-2 text-[var(--fg)]">
-            Contact
-          </h2>
-        </div>
+        {!hideHeading && (
+          <div className="mb-10">
+            <p className="type-mono-label text-[var(--muted)]">Get in Touch</p>
+            <h2 id="contact-heading" className="type-h2 mt-2 text-[var(--fg)]">
+              Contact
+            </h2>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Direct Channels */}

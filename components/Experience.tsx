@@ -4,30 +4,41 @@ import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { EXPERIENCE } from "@/data/experience";
 import { VerticalTrainRail } from "@/components/ScrollTrainTrack";
 
-export function Experience() {
+export function Experience({
+  hideHeading = false,
+}: {
+  hideHeading?: boolean;
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <MotionConfig reducedMotion="user">
       <section
         id="experience"
-        aria-labelledby="experience-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
+        aria-labelledby={hideHeading ? undefined : "experience-heading"}
+        aria-label={hideHeading ? "Experience timeline" : undefined}
+        className={`mx-auto max-w-[1440px] scroll-mt-24 px-[5%] sm:px-10 lg:px-[72px] xl:px-[96px] ${
+          hideHeading
+            ? "pb-16 pt-4 sm:pb-20"
+            : "border-t border-[var(--line)] py-16 sm:py-20"
+        }`}
       >
-        <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="type-mono-label text-[var(--muted)]">Timeline</p>
-            <h2
-              id="experience-heading"
-              className="type-h2 mt-2 text-[var(--fg)]"
-            >
-              Experience
-            </h2>
+        {!hideHeading && (
+          <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="type-mono-label text-[var(--muted)]">Timeline</p>
+              <h2
+                id="experience-heading"
+                className="type-h2 mt-2 text-[var(--fg)]"
+              >
+                Experience
+              </h2>
+            </div>
+            <p className="font-mono text-xs text-[var(--muted)]">
+              Chronological · Newest first
+            </p>
           </div>
-          <p className="font-mono text-xs text-[var(--muted)]">
-            Chronological · Newest first
-          </p>
-        </div>
+        )}
 
         {/* Scroll-Linked Vertical Railway Track + Experience Cards */}
         <VerticalTrainRail>
