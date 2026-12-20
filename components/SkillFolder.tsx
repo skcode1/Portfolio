@@ -195,22 +195,8 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         onClick={onToggle}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="group relative block h-[215px] w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] rounded-[18px]"
+        className="group relative block aspect-[3/2] w-full cursor-pointer rounded-[18px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
       >
-        {/* Layer 1 (z-0): Back Folder Wall + Raised Left Tab */}
-        <div aria-hidden="true" className="absolute inset-0 z-0">
-          {/* Top-left folder tab */}
-          <div
-            style={{ backgroundColor: folder.backPocketColor }}
-            className="absolute -top-4 left-0 h-7 w-[112px] rounded-t-[12px] dark:border-x dark:border-t dark:border-white/[0.12]"
-          />
-          {/* Back pocket body */}
-          <div
-            style={{ backgroundColor: folder.backPocketColor }}
-            className="absolute inset-0 rounded-[18px] shadow-[0_14px_30px_rgba(0,0,0,0.08)] dark:border dark:border-white/[0.12] dark:shadow-[0_18px_36px_rgba(0,0,0,0.45)]"
-          />
-        </div>
-
         {/* Layer 2 (z-10): Pop-Out Skill Badges Container */}
         <div
           aria-hidden="true"
@@ -335,11 +321,11 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           <Image
             src={folder.coverImage}
             alt={`${folder.title} folder`}
-            width={276}
-            height={184}
+            fill
             priority
             unoptimized
-            className="block h-full w-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]"
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_18px_36px_rgba(0,0,0,0.52)]"
           />
 
           {/* Plain text OPEN / CLOSE toggle baseline-aligned with baked-in folder label */}

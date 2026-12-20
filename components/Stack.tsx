@@ -79,7 +79,7 @@ export function Stack() {
         {/* Outside-Click Scope for Folder Row & Detail Tray */}
         <div ref={containerRef}>
           {/* 3-Column Interactive Tactile Folders */}
-          <div className="grid grid-cols-1 items-end gap-10 pb-6 pt-24 md:grid-cols-3 lg:gap-12">
+          <div className="grid grid-cols-1 items-end gap-8 pb-6 pt-20 md:grid-cols-3 lg:gap-10">
             {SKILL_FOLDERS.map((folder) => (
               <SkillFolder
                 key={folder.id}
