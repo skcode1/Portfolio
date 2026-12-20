@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import type { SkillFolderDefinition, SkillCategoryId } from "@/data/stack";
 
-function getSkillIcon(name: string, category?: string) {
+export function getSkillIcon(name: string, category?: string) {
   const key = name.toLowerCase();
   if (key.includes("react") || key.includes("next")) return Layers;
   if (
@@ -346,12 +346,11 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
                           }
                     }
                     style={{ zIndex: preset.z }}
-                    className="absolute inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1.5 font-sans text-[11px] font-medium text-[var(--fg)] shadow-[0_8px_18px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_22px_rgba(0,0,0,0.45)]"
+                    className="absolute inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#5A3A22]/25 bg-white/95 px-2.5 py-1.5 font-sans text-[11px] font-medium text-[#1A1918] shadow-[0_8px_18px_rgba(0,0,0,0.12)] dark:border-[#DFD7CE]/25 dark:bg-[#1E1E24] dark:text-[#F6F6F4] dark:shadow-[0_10px_24px_rgba(0,0,0,0.55)]"
                   >
-                    <Icon
-                      className="h-3 w-3 shrink-0 text-[var(--muted)]"
-                      strokeWidth={2}
-                    />
+                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] bg-[#DFD7CE]/60 text-[#5A3A22] dark:bg-[#F2E0C7]/90 dark:text-[#5A3A22]">
+                      <Icon className="h-3 w-3" strokeWidth={2.2} />
+                    </span>
                     <span>{skill.name}</span>
                   </motion.span>
                 );
@@ -382,7 +381,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
                         delay: 0.2,
                       }
                 }
-                className="absolute z-[15] inline-flex items-center whitespace-nowrap rounded-[9px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--muted)] shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
+                className="absolute z-[15] inline-flex items-center whitespace-nowrap rounded-[9px] border border-[#5A3A22]/25 bg-white/95 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#5A3A22] shadow-[0_6px_14px_rgba(0,0,0,0.12)] dark:border-[#DFD7CE]/25 dark:bg-[#1E1E24] dark:text-[#F2E0C7]"
               >
                 +{remainingCount} more
               </motion.span>
@@ -423,7 +422,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           </div>
 
           {/* Plain text OPEN / CLOSE toggle baseline-aligned with baked-in folder label */}
-          <span className="pointer-events-none absolute bottom-[14.5%] right-[6%] z-30 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-colors duration-200 group-hover:text-white">
+          <span className="pointer-events-none absolute bottom-[14.5%] right-[6%] z-30 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.1em] text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-colors duration-200 group-hover:text-white">
             <span>{isOpen ? "close" : "open"}</span>
             <span
               aria-hidden="true"

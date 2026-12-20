@@ -9,7 +9,7 @@ import {
 } from "framer-motion";
 import { X } from "lucide-react";
 import { SKILL_FOLDERS, type SkillFolderId } from "@/data/stack";
-import { SkillDomainGlyph, SkillFolder } from "@/components/SkillFolder";
+import { SkillFolder, getSkillIcon } from "@/components/SkillFolder";
 
 export function Stack() {
   const [openFolderId, setOpenFolderId] = useState<SkillFolderId | null>(null);
@@ -59,28 +59,30 @@ export function Stack() {
       <section
         id="stack"
         aria-labelledby="stack-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 overflow-x-clip border-t border-[var(--line)] px-[5%] py-16 sm:px-10 lg:px-[72px] xl:px-[96px]"
+        className="w-full scroll-mt-24 overflow-x-clip pb-16"
       >
-        {/* Section Header */}
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2
-            id="stack-heading"
-            className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
-          >
-            <span className="text-[var(--fg)]">Technical stack.</span>{" "}
-            <span className="text-[var(--accent)]">Interactive folders.</span>
-          </h2>
+        {/* Section Header (Standard 1440px column alignment) */}
+        <div className="mx-auto max-w-[1440px] border-t border-[var(--line)] px-[5%] pt-16 sm:px-10 lg:px-[72px] xl:px-[96px]">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2
+              id="stack-heading"
+              className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
+            >
+              <span className="text-[var(--fg)]">Technical stack.</span>{" "}
+              <span className="text-[var(--accent)]">Interactive folders.</span>
+            </h2>
 
-          {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
-            Click any folder to inspect skills
-          </p> */}
+            {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
+              Click any folder to inspect skills
+            </p> */}
+          </div>
         </div>
 
         {/* Outside-Click Scope for Folder Row & Detail Tray */}
         <div ref={containerRef}>
-          {/* Expand ONLY the 3-folder row wider than the default content column */}
-          <div className="relative left-1/2 w-[min(96vw,1480px)] -translate-x-1/2 px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-end gap-12 pb-6 pt-24 md:grid-cols-3 md:gap-10 lg:gap-14 xl:gap-16">
+          {/* Full-width edge-trimmed breakout for ONLY the 3-folder row (not clipped by 1440px) */}
+          <div className="mx-auto w-full max-w-[1680px] px-3 sm:px-4 lg:px-6">
+            <div className="grid grid-cols-1 items-end gap-8 pb-6 pt-28 md:grid-cols-3 md:gap-6 lg:gap-10 xl:gap-12">
               {SKILL_FOLDERS.map((folder) => (
                 <SkillFolder
                   key={folder.id}
@@ -92,8 +94,9 @@ export function Stack() {
             </div>
           </div>
 
-          {/* Expanding Folder Content Grid — Unfolds directly below the 3 folders on click */}
-          <AnimatePresence mode="wait">
+          {/* Expanding Folder Content Grid — Standard 1440px column alignment */}
+          <div className="mx-auto max-w-[1440px] px-[5%] sm:px-10 lg:px-[72px] xl:px-[96px]">
+            <AnimatePresence mode="wait">
             {activeFolder && (
               <motion.div
                 key={activeFolder.id}
@@ -151,45 +154,49 @@ export function Stack() {
 
                   {/* Staggered Skill Cards Grid */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {activeFolder.items.map((skill, index) => (
-                      <motion.article
-                        key={skill.name}
-                        initial={
-                          shouldReduceMotion
-                            ? { opacity: 1 }
-                            : { opacity: 0, y: 12, scale: 0.98 }
-                        }
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{
-                          duration: shouldReduceMotion ? 0.12 : 0.24,
-                          delay: shouldReduceMotion ? 0 : index * 0.03,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="group flex items-start gap-3.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--line-strong)]"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)]">
-                          <SkillDomainGlyph category={skill.category} />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="font-sans text-[14px] font-semibold text-[var(--fg)]">
-                              {skill.name}
-                            </h4>
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                              {skill.domain}
-                            </span>
+                    {activeFolder.items.map((skill, index) => {
+                      const Icon = getSkillIcon(skill.name, skill.category);
+                      return (
+                        <motion.article
+                          key={skill.name}
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 1 }
+                              : { opacity: 0, y: 12, scale: 0.98 }
+                          }
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{
+                            duration: shouldReduceMotion ? 0.12 : 0.24,
+                            delay: shouldReduceMotion ? 0 : index * 0.03,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="group flex items-start gap-3.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--line-strong)]"
+                        >
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#DFD7CE]/70 text-[#5A3A22] dark:bg-[#F2E0C7]/90 dark:text-[#5A3A22]">
+                            <Icon className="h-3.5 w-3.5" strokeWidth={2.1} />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <h4 className="font-sans text-[14px] font-semibold text-[var(--fg)]">
+                                {skill.name}
+                              </h4>
+                              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                                {skill.domain}
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
+                              {skill.usageNote}
+                            </p>
                           </div>
-                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
-                            {skill.usageNote}
-                          </p>
-                        </div>
-                      </motion.article>
-                    ))}
+                        </motion.article>
+                      );
+                    })}
                   </div>
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
+            </AnimatePresence>
+          </div>
         </div>
       </section>
     </MotionConfig>
