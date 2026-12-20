@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,89 +12,44 @@ interface NavItem {
   id: string;
   label: string;
   href: string;
-  sectionId: string;
-  routePath?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "home", label: "HOME", href: "/#top", sectionId: "top" },
-  { id: "about", label: "ABOUT", href: "/#about", sectionId: "about" },
-  {
-    id: "projects",
-    label: "PROJECTS",
-    href: "/projects",
-    sectionId: "work",
-    routePath: "/projects",
-  },
-  { id: "stack", label: "STACK", href: "/#stack", sectionId: "stack" },
-  {
-    id: "experience",
-    label: "EXPERIENCE",
-    href: "/#experience",
-    sectionId: "experience",
-  },
-  { id: "contact", label: "CONTACT", href: "/#contact", sectionId: "contact" },
+  { id: "home", label: "HOME", href: "/" },
+  { id: "about", label: "ABOUT", href: "/about" },
+  { id: "projects", label: "PROJECTS", href: "/projects" },
+  { id: "stack", label: "STACK", href: "/stack" },
+  { id: "experience", label: "EXPERIENCE", href: "/experience" },
+  { id: "contact", label: "CONTACT", href: "/contact" },
 ];
 
-const HASH_TO_NAV_ID: Record<string, string> = {
-  "#top": "home",
-  "#about": "about",
-  "#work": "projects",
-  "#stack": "stack",
-  "#experience": "experience",
-  "#contact": "contact",
-};
-
-const SECTION_TO_NAV_ID: Record<string, string> = {
-  work: "projects",
-  stack: "stack",
-  experience: "experience",
-  about: "about",
-  contact: "contact",
-};
+function getActiveId(path: string): string {
+  if (path === "/") return "home";
+  if (path.startsWith("/about")) return "about";
+  if (path.startsWith("/projects") || path.startsWith("/work")) {
+    return "projects";
+  }
+  if (path.startsWith("/stack")) return "stack";
+  if (path.startsWith("/experience")) return "experience";
+  if (path.startsWith("/contact")) return "contact";
+  return "home";
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
+  const activeId = getActiveId(pathname);
 
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("home");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    if (pathname.startsWith("/projects") || pathname.startsWith("/work")) {
-      setActiveId("projects");
-      return;
-    }
-    if (pathname !== "/") {
-      setActiveId("home");
-      return;
-    }
-    const mapped = HASH_TO_NAV_ID[window.location.hash];
-    setActiveId(mapped ?? "home");
-  }, [pathname]);
 
   useEffect(() => {
     let rafId = 0;
 
     const handleScrollCheck = () => {
       rafId = 0;
-      const y = window.scrollY;
-      setIsScrolled(y > 10);
-
-      if (pathname !== "/") return;
-
-      if (y < 140) {
-        setActiveId("home");
-        return;
-      }
-
-      const nearBottom =
-        window.innerHeight + y >= document.documentElement.scrollHeight - 60;
-      if (nearBottom) {
-        setActiveId("contact");
-      }
+      setIsScrolled(window.scrollY > 10);
     };
 
     const onScroll = () => {
@@ -106,46 +61,11 @@ export function Navbar() {
     handleScrollCheck();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    let observer: IntersectionObserver | null = null;
-    if (pathname === "/") {
-      const heroEl = document.querySelector<HTMLElement>(
-        'section[aria-labelledby="hero-heading"]'
-      );
-      const sectionEls = Object.keys(SECTION_TO_NAV_ID)
-        .map((id) => document.getElementById(id))
-        .filter((el): el is HTMLElement => el !== null);
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (window.scrollY < 140) {
-            setActiveId("home");
-            return;
-          }
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const targetId = entry.target.id;
-            if (!targetId && entry.target === heroEl) {
-              setActiveId("home");
-            } else if (targetId && SECTION_TO_NAV_ID[targetId]) {
-              setActiveId(SECTION_TO_NAV_ID[targetId]);
-            }
-          }
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-
-      if (heroEl) observer.observe(heroEl);
-      for (const el of sectionEls) {
-        observer.observe(el);
-      }
-    }
-
     return () => {
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
-      observer?.disconnect();
     };
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -162,43 +82,10 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", handleEsc);
   }, [mobileOpen]);
 
-  const handleNavClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    item: NavItem
-  ) => {
-    setActiveId(item.id);
-    setMobileOpen(false);
-
-    if (item.routePath) return;
-    if (pathname !== "/") return;
-
-    event.preventDefault();
-    if (item.sectionId === "top") {
-      window.scrollTo({
-        top: 0,
-        behavior: shouldReduceMotion ? "auto" : "smooth",
-      });
-    } else {
-      const target = document.getElementById(item.sectionId);
-      if (target) {
-        target.scrollIntoView({
-          behavior: shouldReduceMotion ? "auto" : "smooth",
-          block: "start",
-        });
-      }
-    }
-    window.history.replaceState(null, "", `#${item.sectionId}`);
-  };
-
-  const resolveHref = (item: NavItem) => {
-    if (item.routePath) return item.routePath;
-    return pathname === "/" ? `#${item.sectionId}` : item.href;
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
           isScrolled
             ? "border-b border-[var(--line)] bg-[var(--header-scrolled)] backdrop-blur-md"
             : "border-b border-transparent bg-[var(--bg)]"
@@ -208,8 +95,7 @@ export function Navbar() {
           {/* Left Zone (flex-1 push for balanced center) */}
           <div className="flex flex-1 items-center justify-start">
             <Link
-              href={pathname === "/" ? "#top" : "/#top"}
-              onClick={(e) => handleNavClick(e, NAV_ITEMS[0])}
+              href="/"
               aria-label="Soumik Kar — AI & Full-Stack Engineer"
               className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
             >
@@ -256,8 +142,7 @@ export function Navbar() {
               return (
                 <Link
                   key={item.id}
-                  href={resolveHref(item)}
-                  onClick={(e) => handleNavClick(e, item)}
+                  href={item.href}
                   onMouseEnter={() => setHoveredId(item.id)}
                   aria-current={isActive ? "page" : undefined}
                   className={`relative whitespace-nowrap rounded-[12px] px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 xl:px-4 ${
@@ -276,7 +161,7 @@ export function Navbar() {
                           : {
                               type: "spring",
                               stiffness: 420,
-                              damping: 30,
+                              damping: 32,
                               mass: 0.8,
                             }
                       }
@@ -306,8 +191,7 @@ export function Navbar() {
             <ThemeToggle />
 
             <Link
-              href={resolveHref(NAV_ITEMS[5])}
-              onClick={(e) => handleNavClick(e, NAV_ITEMS[5])}
+              href="/contact"
               className="sculpted-cta-pill !hidden !h-[40px] min-w-[116px] !px-5 font-mono !text-[11px] uppercase tracking-[0.08em] lg:!inline-flex"
             >
               GET IN TOUCH
@@ -346,8 +230,9 @@ export function Navbar() {
                 return (
                   <li key={item.id}>
                     <Link
-                      href={resolveHref(item)}
-                      onClick={(e) => handleNavClick(e, item)}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
                       className={`block rounded-[12px] px-4 py-2 transition-colors ${
                         isActive
                           ? "nav-sculpted-pill font-medium text-[var(--fg)]"
@@ -371,8 +256,8 @@ export function Navbar() {
                   ⌘K
                 </button>
                 <Link
-                  href={resolveHref(NAV_ITEMS[5])}
-                  onClick={(e) => handleNavClick(e, NAV_ITEMS[5])}
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
                   className="sculpted-cta-pill !h-[40px] flex-1 !px-5 font-mono !text-[11px] uppercase tracking-[0.08em]"
                 >
                   GET IN TOUCH

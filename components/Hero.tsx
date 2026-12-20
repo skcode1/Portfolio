@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { LocationClockPills } from "@/components/LocationClockPills";
 
@@ -77,19 +78,8 @@ export function Hero() {
             </motion.div>
 
             <motion.div variants={itemVariants} className="mt-5">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  const target = document.getElementById("contact");
-                  if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({
-                      behavior: shouldReduceMotion ? "auto" : "smooth",
-                      block: "start",
-                    });
-                    window.history.pushState(null, "", "#contact");
-                  }
-                }}
+              <Link
+                href="/contact"
                 className="sculpted-cta-pill group font-sans text-[15px] font-light tracking-[0.01em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
               >
                 <span>Lets Build Something</span>
@@ -99,7 +89,7 @@ export function Hero() {
                 >
                   →
                 </span>
-              </a>
+              </Link>
             </motion.div>
           </motion.div>
 

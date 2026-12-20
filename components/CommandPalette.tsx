@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { FLAGSHIP_PROJECTS } from "@/data/projects";
@@ -33,7 +33,6 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const router = useRouter();
-  const pathname = usePathname();
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -64,20 +63,12 @@ export function CommandPalette() {
     }
   }, []);
 
-  const navigateToSection = useCallback(
-    (hash: string) => {
+  const navigateToRoute = useCallback(
+    (href: string) => {
       closeDialog();
-      if (pathname === "/") {
-        const el = document.getElementById(hash);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-          window.history.replaceState(null, "", `#${hash}`);
-          return;
-        }
-      }
-      router.push(`/#${hash}`);
+      router.push(href);
     },
-    [closeDialog, pathname, router],
+    [closeDialog, router],
   );
 
   const navigateToCaseStudy = useCallback(
@@ -117,49 +108,46 @@ export function CommandPalette() {
         id: "go-home",
         group: "Go to",
         label: "Home",
-        hint: "Intro & thesis",
+        hint: "Full landing overview",
         shortcut: "G H",
         keywords: "home top intro hero",
-        action: () => navigateToSection("top"),
-      },
-      {
-        id: "go-work",
-        group: "Go to",
-        label: "Projects",
-        hint: "All notched-folder projects",
-        shortcut: "G P",
-        keywords: "work projects case studies clarify mariscope",
-        action: () => {
-          closeDialog();
-          router.push("/projects");
-        },
-      },
-      {
-        id: "go-lab",
-        group: "Go to",
-        label: "Lab",
-        hint: "Principles & technical stack",
-        shortcut: "G L",
-        keywords: "lab principles stack architecture",
-        action: () => navigateToSection("lab"),
-      },
-      {
-        id: "go-open-source",
-        group: "Go to",
-        label: "Open Source",
-        hint: "Experience & repository archive",
-        shortcut: "G O",
-        keywords: "open source experience archive community",
-        action: () => navigateToSection("open-source"),
+        action: () => navigateToRoute("/"),
       },
       {
         id: "go-about",
         group: "Go to",
         label: "About",
-        hint: "Education & certifications",
+        hint: "Education, certifications & principles",
         shortcut: "G A",
-        keywords: "about bio education certifications srmist",
-        action: () => navigateToSection("about"),
+        keywords: "about bio education certifications principles srmist",
+        action: () => navigateToRoute("/about"),
+      },
+      {
+        id: "go-projects",
+        group: "Go to",
+        label: "Projects",
+        hint: "Outcome comparison & notched folders",
+        shortcut: "G P",
+        keywords: "work projects case studies clarify mariscope",
+        action: () => navigateToRoute("/projects"),
+      },
+      {
+        id: "go-stack",
+        group: "Go to",
+        label: "Stack",
+        hint: "Domain filter & skill matrix",
+        shortcut: "G S",
+        keywords: "stack skills tools onnx fastmcp postgres",
+        action: () => navigateToRoute("/stack"),
+      },
+      {
+        id: "go-experience",
+        group: "Go to",
+        label: "Experience",
+        hint: "Chronological timeline & leadership",
+        shortcut: "G E",
+        keywords: "experience timeline leadership ieee mlsa",
+        action: () => navigateToRoute("/experience"),
       },
       {
         id: "go-contact",
@@ -168,7 +156,7 @@ export function CommandPalette() {
         hint: "Send message or copy email",
         shortcut: "G C",
         keywords: "contact email message form",
-        action: () => navigateToSection("contact"),
+        action: () => navigateToRoute("/contact"),
       },
     ];
 
@@ -292,9 +280,8 @@ export function CommandPalette() {
     closeDialog,
     copyText,
     navigateToCaseStudy,
-    navigateToSection,
+    navigateToRoute,
     openExternal,
-    router,
   ]);
 
   const filteredItems = useMemo(() => {
