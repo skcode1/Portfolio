@@ -79,11 +79,18 @@ const INFILTRIX_SLIDES = [
   },
 ] as const;
 
+const INFILTRIX_SLOT2_SLIDES = [
+  "/images/Instagram post - 171.png",
+  "/images/Instagram post - 173.png",
+  "/images/Instagram post - 174.png",
+] as const;
+
 export function AboutCreativeTechnical() {
   const shouldReduceMotion = useReducedMotion();
   const [posterIndex, setPosterIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [infiltrixSlide, setInfiltrixSlide] = useState(0);
+  const [infiltrixSlot2Slide, setInfiltrixSlot2Slide] = useState(0);
   const [isInfiltrixPaused, setIsInfiltrixPaused] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(
     null
@@ -91,6 +98,7 @@ export function AboutCreativeTechnical() {
 
   const openInfiltrixLightbox = () => {
     setInfiltrixSlide(0);
+    setInfiltrixSlot2Slide(0);
     setIsInfiltrixPaused(false);
     setLightbox({
       src: INFILTRIX_GRID_SRC,
@@ -102,7 +110,10 @@ export function AboutCreativeTechnical() {
     if (lightbox?.src !== INFILTRIX_GRID_SRC || isInfiltrixPaused) return;
     const timer = setInterval(() => {
       setInfiltrixSlide((prev) => (prev + 1) % INFILTRIX_SLIDES.length);
-    }, 3200);
+      setInfiltrixSlot2Slide(
+        (prev) => (prev + 1) % INFILTRIX_SLOT2_SLIDES.length
+      );
+    }, 1800);
     return () => clearInterval(timer);
   }, [lightbox, isInfiltrixPaused]);
 
@@ -281,7 +292,7 @@ export function AboutCreativeTechnical() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Prev / Next Arrows */}
+            {/* Minimal Previous Button (no heavy circle) */}
             <button
               type="button"
               aria-label="Previous poster"
@@ -289,10 +300,11 @@ export function AboutCreativeTechnical() {
                 e.stopPropagation();
                 prevPoster();
               }}
-              className="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/85 text-[#1A1918] shadow-md backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 p-1 text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] transition-all hover:scale-110 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-5 w-5" strokeWidth={2} />
             </button>
+            {/* Minimal Next Button (no heavy circle) */}
             <button
               type="button"
               aria-label="Next poster"
@@ -300,9 +312,9 @@ export function AboutCreativeTechnical() {
                 e.stopPropagation();
                 nextPoster();
               }}
-              className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/85 text-[#1A1918] shadow-md backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 p-1 text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] transition-all hover:scale-110 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-5 w-5" strokeWidth={2} />
             </button>
 
             {/* Counter Pill */}
@@ -386,7 +398,7 @@ export function AboutCreativeTechnical() {
                     className="object-contain"
                   />
 
-                  {/* Auto-Cycling Crossfade Overlay — ONLY on the First Poster (Top-Left: x=152, y=487, 1080×1350) */}
+                  {/* Auto-Cycling Crossfade Overlay — Top-Left Slot 1 (x=152, y=487, 1080×1350) */}
                   <div
                     onMouseEnter={() => setIsInfiltrixPaused(true)}
                     onMouseLeave={() => setIsInfiltrixPaused(false)}
@@ -398,16 +410,16 @@ export function AboutCreativeTechnical() {
                         initial={
                           shouldReduceMotion
                             ? { opacity: 0 }
-                            : { opacity: 0, scale: 1.035 }
+                            : { opacity: 0, scale: 1.03 }
                         }
                         animate={{ opacity: 1, scale: 1 }}
                         exit={
                           shouldReduceMotion
                             ? { opacity: 0 }
-                            : { opacity: 0, scale: 0.985 }
+                            : { opacity: 0, scale: 0.99 }
                         }
                         transition={{
-                          duration: shouldReduceMotion ? 0.15 : 0.7,
+                          duration: shouldReduceMotion ? 0.15 : 0.45,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         className="absolute inset-0"
@@ -425,11 +437,47 @@ export function AboutCreativeTechnical() {
                         />
                       </motion.div>
                     </AnimatePresence>
+                  </div>
 
-                    {/* Minimal Slide Counter Pill */}
-                    <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-white backdrop-blur-sm tabular-nums">
-                      {infiltrixSlide + 1} / {INFILTRIX_SLIDES.length}
-                    </span>
+                  {/* Auto-Cycling Crossfade Overlay — Top-Middle Slot 2 (x=1369, y=494, 1080×1350) */}
+                  <div
+                    onMouseEnter={() => setIsInfiltrixPaused(true)}
+                    onMouseLeave={() => setIsInfiltrixPaused(false)}
+                    className="absolute left-[36.01%] top-[14.13%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[4px] bg-black shadow-md"
+                  >
+                    <AnimatePresence mode="sync">
+                      <motion.div
+                        key={infiltrixSlot2Slide}
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, scale: 1.03 }
+                        }
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={
+                          shouldReduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, scale: 0.99 }
+                        }
+                        transition={{
+                          duration: shouldReduceMotion ? 0.15 : 0.45,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="absolute inset-0"
+                      >
+                        <Image
+                          src={INFILTRIX_SLOT2_SLIDES[infiltrixSlot2Slide]}
+                          alt={`Infiltrix launch slide ${infiltrixSlot2Slide + 1}`}
+                          fill
+                          priority
+                          quality={100}
+                          unoptimized
+                          sizes="(max-width: 1040px) 30vw, 290px"
+                          draggable={false}
+                          className="pointer-events-none select-none object-cover"
+                        />
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
                 </div>
               ) : (

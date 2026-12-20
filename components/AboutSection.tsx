@@ -37,6 +37,12 @@ const INFILTRIX_SLIDES = [
   },
 ] as const;
 
+const INFILTRIX_SLOT2_SLIDES = [
+  "/images/Instagram post - 171.png",
+  "/images/Instagram post - 173.png",
+  "/images/Instagram post - 174.png",
+] as const;
+
 const VASTOS_SHOWCASE_SRC = "/images/Group 3016500.png";
 const INFILTRIX_OVERVIEW_SRC = "/images/Group 3016501.png";
 
@@ -48,6 +54,7 @@ export function AboutSection({
   const shouldReduceMotion = useReducedMotion();
   const [activeShowcase, setActiveShowcase] = useState<ShowcaseId>(null);
   const [slideIndex, setSlideIndex] = useState(0);
+  const [infiltrixSlot2Slide, setInfiltrixSlot2Slide] = useState(0);
   const [isInfiltrixPaused, setIsInfiltrixPaused] = useState(false);
   const [figmaSlide, setFigmaSlide] = useState(0);
   const [figmaDir, setFigmaDir] = useState<1 | -1>(1);
@@ -62,6 +69,7 @@ export function AboutSection({
   const handleSelectShowcase = (id: ShowcaseId) => {
     if (id === "infiltrix") {
       setSlideIndex(0);
+      setInfiltrixSlot2Slide(0);
       setIsInfiltrixPaused(false);
     } else if (id === "figma") {
       setFigmaSlide(0);
@@ -74,7 +82,10 @@ export function AboutSection({
     if (activeShowcase !== "infiltrix" || isInfiltrixPaused) return;
     const timer = setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % INFILTRIX_SLIDES.length);
-    }, 3200);
+      setInfiltrixSlot2Slide(
+        (prev) => (prev + 1) % INFILTRIX_SLOT2_SLIDES.length
+      );
+    }, 1800);
     return () => clearInterval(timer);
   }, [activeShowcase, isInfiltrixPaused]);
 
@@ -207,7 +218,7 @@ export function AboutSection({
                         className="object-contain"
                       />
 
-                      {/* Auto-Cycling Crossfade Overlay — ONLY on the First Poster (Top-Left: x=152, y=487, 1080×1350) */}
+                      {/* Auto-Cycling Crossfade Overlay — Top-Left Slot 1 (x=152, y=487, 1080×1350) */}
                       <div
                         onMouseEnter={() => setIsInfiltrixPaused(true)}
                         onMouseLeave={() => setIsInfiltrixPaused(false)}
@@ -219,16 +230,16 @@ export function AboutSection({
                             initial={
                               shouldReduceMotion
                                 ? { opacity: 0 }
-                                : { opacity: 0, scale: 1.035 }
+                                : { opacity: 0, scale: 1.03 }
                             }
                             animate={{ opacity: 1, scale: 1 }}
                             exit={
                               shouldReduceMotion
                                 ? { opacity: 0 }
-                                : { opacity: 0, scale: 0.985 }
+                                : { opacity: 0, scale: 0.99 }
                             }
                             transition={{
-                              duration: shouldReduceMotion ? 0.15 : 0.7,
+                              duration: shouldReduceMotion ? 0.15 : 0.45,
                               ease: [0.22, 1, 0.36, 1],
                             }}
                             className="absolute inset-0"
@@ -246,11 +257,47 @@ export function AboutSection({
                             />
                           </motion.div>
                         </AnimatePresence>
+                      </div>
 
-                        {/* Minimal Slide Counter */}
-                        <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-white backdrop-blur-sm tabular-nums">
-                          {slideIndex + 1} / {INFILTRIX_SLIDES.length}
-                        </span>
+                      {/* Auto-Cycling Crossfade Overlay — Top-Middle Slot 2 (x=1369, y=494, 1080×1350) */}
+                      <div
+                        onMouseEnter={() => setIsInfiltrixPaused(true)}
+                        onMouseLeave={() => setIsInfiltrixPaused(false)}
+                        className="absolute left-[36.01%] top-[14.13%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[4px] bg-black shadow-md"
+                      >
+                        <AnimatePresence mode="sync">
+                          <motion.div
+                            key={infiltrixSlot2Slide}
+                            initial={
+                              shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, scale: 1.03 }
+                            }
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={
+                              shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, scale: 0.99 }
+                            }
+                            transition={{
+                              duration: shouldReduceMotion ? 0.15 : 0.45,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="absolute inset-0"
+                          >
+                            <Image
+                              src={INFILTRIX_SLOT2_SLIDES[infiltrixSlot2Slide]}
+                              alt={`Infiltrix launch slide ${infiltrixSlot2Slide + 1}`}
+                              fill
+                              priority
+                              quality={100}
+                              unoptimized
+                              sizes="(max-width: 1024px) 30vw, 18vw"
+                              draggable={false}
+                              className="pointer-events-none select-none object-cover"
+                            />
+                          </motion.div>
+                        </AnimatePresence>
                       </div>
                     </div>
                   </div>
