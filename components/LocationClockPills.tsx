@@ -1,60 +1,58 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 
-function formatISTClock(date: Date): string {
-  return new Intl.DateTimeFormat("en-GB", {
+function formatISTSpaced(): string {
+  const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
     hour12: false,
-  }).format(date);
-}
+  }).formatToParts(new Date());
 
-function TactilePill({ children }: { children: ReactNode }) {
-  return (
-    <div className="inline-flex items-center justify-between gap-4 rounded-full border border-[#4A3525]/25 bg-[#ECEBE6] px-5 py-2.5 shadow-[0_4px_0_#4A3525] dark:border-[var(--line-strong)] dark:bg-[var(--surface)] dark:shadow-[0_4px_0_var(--earth-rim)]">
-      <span
-        aria-hidden="true"
-        className="h-2 w-2 shrink-0 rounded-full bg-[#4A3525] dark:bg-[var(--earth-rim)]"
-      />
-      <span className="font-condensed text-lg font-semibold uppercase leading-none tracking-[0.06em] text-[#111111] dark:text-[var(--fg)] sm:text-xl">
-        {children}
-      </span>
-      <span
-        aria-hidden="true"
-        className="h-2 w-2 shrink-0 rounded-full bg-[#4A3525] dark:bg-[var(--earth-rim)]"
-      />
-    </div>
-  );
+  const h = parts.find((p) => p.type === "hour")?.value ?? "00";
+  const m = parts.find((p) => p.type === "minute")?.value ?? "00";
+  const s = parts.find((p) => p.type === "second")?.value ?? "00";
+  return `${h} : ${m} : ${s}`;
 }
 
 export function LocationClockPills() {
-  const [istTime, setIstTime] = useState<string>("--:--:--");
+  const [time, setTime] = useState<string>("-- : -- : --");
 
   useEffect(() => {
-    setIstTime(formatISTClock(new Date()));
-    const intervalId = setInterval(() => {
-      setIstTime(formatISTClock(new Date()));
+    setTime(formatISTSpaced());
+    const id = setInterval(() => {
+      setTime(formatISTSpaced());
     }, 1000);
-    return () => clearInterval(intervalId);
+    return () => clearInterval(id);
   }, []);
 
   return (
-    <div className="mt-9 flex flex-wrap items-center gap-4">
-      <TactilePill>CHENNAI, TAMIL NADU, INDIA</TactilePill>
+    <div className="flex flex-wrap items-center gap-4">
+      {/* Location Pill */}
+      <div className="tactile-amatic-pill select-none">
+        <span aria-hidden="true" className="tactile-amatic-dot" />
+        <span className="font-amatic text-[24px] font-bold uppercase leading-none tracking-[0.05em] text-[#1A1918] sm:text-[26px]">
+          CHENNAI, TAMIL NADU, INDIA
+        </span>
+        <span aria-hidden="true" className="tactile-amatic-dot" />
+      </div>
 
-      <TactilePill>
+      {/* Live IST Clock Pill */}
+      <div
+        className="tactile-amatic-pill select-none"
+        aria-label="Current time in Chennai, India (IST)"
+      >
+        <span aria-hidden="true" className="tactile-amatic-dot" />
         <time
-          dateTime={istTime !== "--:--:--" ? istTime : undefined}
           suppressHydrationWarning
-          aria-label={`Current time in Chennai, India: ${istTime} IST`}
-          className="tabular-nums"
+          className="min-w-[92px] text-center font-amatic text-[24px] font-bold leading-none tracking-[0.06em] text-[#1A1918] tabular-nums sm:text-[26px]"
         >
-          {istTime} IST
+          {time}
         </time>
-      </TactilePill>
+        <span aria-hidden="true" className="tactile-amatic-dot" />
+      </div>
     </div>
   );
 }

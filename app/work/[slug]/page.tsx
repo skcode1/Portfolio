@@ -4,9 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FLAGSHIP_PROJECTS } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
-import { Navbar } from "@/components/Navbar";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
-import { CommandPalette } from "@/components/CommandPalette";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -49,12 +47,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <div id="top" className="min-h-screen bg-bg text-fg">
-      <Navbar />
-
-      <main
-        id="main-content"
-        className="mx-auto max-w-[1120px] px-6 py-12 sm:py-16"
-      >
+      <div className="mx-auto max-w-[1120px] px-6 pb-24 pt-10">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#work"
@@ -114,15 +107,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             )}
           </div>
         </nav>
-      </main>
+      </div>
 
       <footer className="border-t border-[var(--border-subtle)] py-8">
         <div className="mx-auto max-w-[1120px] px-6 text-xs text-[var(--text-secondary)]">
           <span className="font-mono">{PROFILE.footer}</span>
         </div>
       </footer>
-
-      <CommandPalette />
     </div>
   );
 }

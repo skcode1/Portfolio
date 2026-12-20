@@ -7,9 +7,9 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="flex w-full flex-1 items-center py-6 lg:py-8"
+      className="flex min-h-[calc(100vh-76px)] min-h-[calc(100dvh-76px)] w-full flex-col justify-center py-6 lg:py-8"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-6 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-6 py-4 lg:grid-cols-12 lg:gap-8">
         {/* Left Column */}
         <div className="flex flex-col items-start lg:col-span-7">
           <h1
@@ -31,7 +31,9 @@ export function Hero() {
             infrastructure that keeps them resilient.
           </p>
 
-          <LocationClockPills />
+          <div className="mt-9">
+            <LocationClockPills />
+          </div>
         </div>
 
         {/* Right Column */}

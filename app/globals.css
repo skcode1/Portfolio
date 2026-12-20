@@ -172,6 +172,32 @@
   mix-blend-mode: screen;
 }
 
+.tactile-amatic-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.125rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 100px;
+  background-color: #ECEBE6;
+  border: none;
+  box-shadow: inset 0 -6px 4px 0 #5A3A22;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.tactile-amatic-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 -7px 4px 0 #5A3A22;
+}
+
+.tactile-amatic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: #5A3A22;
+  flex-shrink: 0;
+}
+
 /* Native <dialog> backdrop for CommandPalette */
 dialog.cmd-dialog::backdrop {
   background-color: var(--backdrop);

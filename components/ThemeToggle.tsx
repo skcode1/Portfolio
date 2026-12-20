@@ -84,7 +84,7 @@ export function ThemeToggle() {
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={isDark}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-[#4A3525]/25 bg-[#ECEBE6] text-[#111111] shadow-[0_2px_0_#4A3525] transition-all duration-150 active:translate-y-[1px] active:shadow-[0_1px_0_#4A3525] dark:border-[var(--line-strong)] dark:bg-[var(--surface)] dark:text-[var(--fg)] dark:shadow-[0_2px_0_var(--earth-rim)]"
+      className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-[#4A3525]/25 bg-[#ECEBE6] text-[#111111] shadow-[0_2px_0_#4A3525] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] dark:border-[var(--line-strong)] dark:bg-[var(--surface)] dark:text-[var(--fg)] dark:shadow-[0_2px_0_var(--earth-rim)]"
     >
       {isDark ? (
         <Moon className="h-4 w-4" aria-hidden="true" />

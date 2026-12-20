@@ -45,6 +45,7 @@ const config: Config = {
         ],
         script: ["var(--font-script)", "cursive"],
         condensed: ["var(--font-condensed)", "sans-serif"],
+        amatic: ["var(--font-amatic)", "cursive"],
       },
       borderRadius: {
         editorial: "4px",

@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Amatic_SC,
   Caveat,
   JetBrains_Mono,
   Oswald,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
+import { CommandPalette } from "@/components/CommandPalette";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -32,6 +35,13 @@ const caveat = Caveat({
   subsets: ["latin"],
   weight: ["600", "700"],
   variable: "--font-script",
+  display: "swap",
+});
+
+const amaticSc = Amatic_SC({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-amatic",
   display: "swap",
 });
 
@@ -97,7 +107,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${oswald.variable} ${caveat.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${oswald.variable} ${caveat.variable} ${amaticSc.variable}`}
     >
       <head>
         <meta name="theme-color" content="#ECEBE6" />
@@ -106,11 +116,13 @@ export default function RootLayout({
       <body className="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[var(--fg)] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--bg)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[4px] focus:bg-[var(--fg)] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--bg)]"
         >
           Skip to content
         </a>
-        {children}
+        <Navbar />
+        <main id="main-content">{children}</main>
+        <CommandPalette />
       </body>
     </html>
   );
