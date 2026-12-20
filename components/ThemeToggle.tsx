@@ -84,13 +84,23 @@ export function ThemeToggle() {
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={isDark}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-[#4A3525]/25 bg-[#ECEBE6] text-[#111111] shadow-[0_2px_0_#4A3525] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] dark:border-[var(--line-strong)] dark:bg-[var(--surface)] dark:text-[var(--fg)] dark:shadow-[0_2px_0_var(--earth-rim)]"
+      className={`relative h-[42px] w-[42px] shrink-0 overflow-hidden rounded-full transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] ${
+        isDark ? "bg-[#ECEBE6]" : "bg-[#222428]"
+      }`}
     >
-      {isDark ? (
-        <Moon className="h-4 w-4" aria-hidden="true" />
-      ) : (
-        <Sun className="h-4 w-4" aria-hidden="true" />
-      )}
+      <span
+        className={`absolute inset-[2px] flex translate-x-[3px] -translate-y-[1px] items-center justify-center rounded-full transition-colors duration-200 ${
+          isDark
+            ? "bg-[#222428] text-[#ECEBE6] shadow-[inset_0_-3px_3px_rgba(255,255,255,0.16)]"
+            : "bg-[#ECEBE6] text-[#111111] shadow-[inset_0_-3px_3px_rgba(90,58,34,0.45)]"
+        }`}
+      >
+        {isDark ? (
+          <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </span>
     </button>
   );
 }

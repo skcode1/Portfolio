@@ -125,28 +125,28 @@ export function Navbar() {
             : "border-b border-transparent bg-[#ECEBE6] dark:bg-[var(--bg)]"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-          {/* Left Brand Lockup */}
+        <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-4 px-8 py-4 lg:px-14">
+          {/* Left Zone — Exact Brand Lockup */}
           <Link
             href={resolveHref("#top")}
-            aria-label="Soumik Kar — AI & Full-Stack Engineer, Home"
+            aria-label="Soumik Kar — AI & Full-Stack Engineer"
             className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
           >
             <Image
               src="/images/brand-lockup.png"
               alt="Soumik Kar — AI & Full-Stack Engineer"
-              width={260}
-              height={42}
+              width={265}
+              height={44}
               priority
               unoptimized
-              className="h-9 w-auto select-none object-contain sm:h-10"
+              className="h-10 w-auto select-none object-contain sm:h-11"
             />
           </Link>
 
-          {/* Center Navigation Links with Sliding Recessed Pill */}
+          {/* Center Zone — Horizontal Nav Links + Active #5A3A22 Inner-Shadow Pill */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] md:flex lg:gap-4"
+            className="hidden items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.06em] text-[#2A2D34] dark:text-[var(--muted)] md:flex lg:gap-4"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
@@ -155,10 +155,10 @@ export function Navbar() {
                   key={item.id}
                   href={resolveHref(item.anchor)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 transition-colors duration-200 ${
+                  className={`relative whitespace-nowrap rounded-[100px] px-4 py-1 transition-colors duration-200 ${
                     isActive
                       ? "font-medium text-[#111111] dark:text-[var(--fg)]"
-                      : "text-[#575550] hover:text-[#1A1918] dark:text-[var(--muted)] dark:hover:text-[var(--fg)]"
+                      : "text-[#2A2D34] hover:text-[#111111] dark:text-[var(--muted)] dark:hover:text-[var(--fg)]"
                   }`}
                 >
                   {isActive && (
@@ -169,7 +169,7 @@ export function Navbar() {
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
-                      className="absolute inset-0 -z-10 rounded-full border border-[#4A3525]/15 bg-[#DFD7CE] shadow-inner dark:border-[var(--line)] dark:bg-[var(--surface-recessed)]"
+                      className="absolute inset-0 -z-10 rounded-[100px] bg-[#ECEBE6] shadow-[inset_0_-4px_3px_0_#5A3A22] dark:bg-[var(--surface-recessed)] dark:shadow-[inset_0_-4px_3px_0_var(--earth-rim)]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -178,7 +178,7 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls */}
+          {/* Right Zone — Layered Theme Switch + Sculpted Dark Pill CTA */}
           <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
@@ -187,7 +187,7 @@ export function Navbar() {
               }
               aria-label="Open command palette"
               title="Command palette (⌘K)"
-              className="hidden h-[38px] items-center justify-center rounded-full border border-[#4A3525]/25 bg-[#ECEBE6] px-3 font-mono text-[11px] font-medium text-[#111111] shadow-[0_2px_0_#4A3525] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] dark:border-[var(--line-strong)] dark:bg-[var(--surface)] dark:text-[var(--fg)] dark:shadow-[0_2px_0_var(--earth-rim)] sm:inline-flex"
+              className="hidden h-[36px] items-center justify-center rounded-[100px] bg-[#ECEBE6] px-3 font-mono text-[11px] font-medium text-[#2A2D34] shadow-[inset_0_-3px_3px_0_rgba(90,58,34,0.45)] transition-transform duration-150 hover:scale-[1.02] hover:text-[#111111] active:scale-[0.98] dark:bg-[var(--surface)] dark:text-[var(--fg)] sm:inline-flex"
             >
               <kbd className="font-mono">⌘K</kbd>
             </button>
@@ -196,7 +196,7 @@ export function Navbar() {
 
             <Link
               href={resolveHref("#contact")}
-              className="hidden items-center justify-center whitespace-nowrap rounded-full bg-[#222428] px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#ECEBE6] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_6px_rgba(17,17,17,0.18)] transition-all duration-150 hover:scale-[1.02] hover:bg-[#111111] active:scale-[0.98] md:inline-flex"
+              className="hidden h-[40px] min-w-[124px] items-center justify-center whitespace-nowrap rounded-[100px] bg-[#1E2024] px-5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#ECEBE6] shadow-[inset_0_-4px_4px_rgba(255,255,255,0.14),0_2px_4px_rgba(0,0,0,0.12)] transition-all hover:scale-[1.02] hover:bg-[#111111] active:scale-[0.98] md:inline-flex"
             >
               GET IN TOUCH
             </Link>
@@ -210,7 +210,7 @@ export function Navbar() {
               aria-label={
                 mobileOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#4A3525]/25 bg-[#ECEBE6] text-[#111111] shadow-[0_2px_0_#4A3525] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] dark:border-[var(--line-strong)] dark:bg-[var(--surface)] dark:text-[var(--fg)] md:hidden"
+              className="flex h-[40px] w-[40px] items-center justify-center rounded-[100px] bg-[#ECEBE6] text-[#111111] shadow-[inset_0_-4px_3px_0_#5A3A22] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] dark:bg-[var(--surface)] dark:text-[var(--fg)] md:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -226,9 +226,9 @@ export function Navbar() {
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            className="border-b border-[#1A1918]/10 bg-[#ECEBE6] px-6 py-4 dark:border-[var(--line)] dark:bg-[var(--bg)] md:hidden"
+            className="border-b border-[#1A1918]/10 bg-[#ECEBE6] px-8 py-4 dark:border-[var(--line)] dark:bg-[var(--bg)] md:hidden"
           >
-            <ul className="flex flex-col gap-1.5 font-mono text-xs uppercase tracking-[0.08em]">
+            <ul className="flex flex-col gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.06em]">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
@@ -236,10 +236,10 @@ export function Navbar() {
                     <Link
                       href={resolveHref(item.anchor)}
                       onClick={() => setMobileOpen(false)}
-                      className={`block rounded-full px-4 py-2 transition-colors ${
+                      className={`block rounded-[100px] px-4 py-2 transition-colors ${
                         isActive
-                          ? "border border-[#4A3525]/15 bg-[#DFD7CE] font-medium text-[#111111] shadow-inner dark:border-[var(--line)] dark:bg-[var(--surface-recessed)] dark:text-[var(--fg)]"
-                          : "text-[#575550] hover:text-[#1A1918] dark:text-[var(--muted)] dark:hover:text-[var(--fg)]"
+                          ? "bg-[#ECEBE6] font-medium text-[#111111] shadow-[inset_0_-4px_3px_0_#5A3A22] dark:bg-[var(--surface-recessed)] dark:text-[var(--fg)]"
+                          : "text-[#2A2D34] hover:text-[#111111] dark:text-[var(--muted)] dark:hover:text-[var(--fg)]"
                       }`}
                     >
                       {item.label}
@@ -254,14 +254,14 @@ export function Navbar() {
                     setMobileOpen(false);
                     window.dispatchEvent(new Event("open-command-palette"));
                   }}
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-[#4A3525]/25 bg-[#ECEBE6] px-4 font-mono text-xs text-[#111111] shadow-[0_2px_0_#4A3525] dark:border-[var(--line-strong)] dark:bg-[var(--surface)] dark:text-[var(--fg)]"
+                  className="inline-flex h-[40px] items-center justify-center rounded-[100px] bg-[#ECEBE6] px-4 font-mono text-xs text-[#111111] shadow-[inset_0_-4px_3px_0_#5A3A22] dark:bg-[var(--surface)] dark:text-[var(--fg)]"
                 >
                   ⌘K
                 </button>
                 <Link
                   href={resolveHref("#contact")}
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[#222428] px-5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#ECEBE6] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                  className="inline-flex h-[40px] flex-1 items-center justify-center rounded-[100px] bg-[#1E2024] px-5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#ECEBE6] shadow-[inset_0_-4px_4px_rgba(255,255,255,0.14),0_2px_4px_rgba(0,0,0,0.12)]"
                 >
                   GET IN TOUCH
                 </Link>

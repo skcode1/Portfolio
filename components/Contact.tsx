@@ -105,7 +105,7 @@ export function Contact() {
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="mx-auto max-w-[1120px] scroll-mt-20 border-t border-[var(--border-subtle)] px-6 py-16 sm:py-20"
+        className="mx-auto max-w-[1120px] scroll-mt-24 border-t border-[var(--border-subtle)] px-6 py-16 sm:py-20"
       >
         <div className="mb-10">
           <p className="type-mono-label text-muted">Get in Touch</p>
