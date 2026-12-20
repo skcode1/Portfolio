@@ -324,41 +324,42 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
             className="block h-auto w-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.55)]"
           />
 
-          {/* Animated OPEN + / CLOSE × Morph Pill covering baked-in PNG pill (x=194..270, y=117..152 in 298×184) */}
+          {/* Compact Smoky Off-White Glossy Glass Pill (Identical look for OPEN + & CLOSE × across all 3 folders) */}
           <motion.span
             aria-hidden="true"
             initial={false}
             animate={{
+              scale: shouldReduceMotion ? 1 : isOpen ? 1.03 : 1,
               backgroundColor: isOpen
-                ? folder.id === "frontend"
-                  ? "rgba(61, 19, 8, 0.92)"
-                  : "rgba(17, 17, 20, 0.90)"
-                : folder.id === "frontend"
-                  ? "rgba(182, 134, 82, 0.96)"
-                  : folder.id === "backend"
-                    ? "rgba(164, 72, 34, 0.95)"
-                    : "rgba(86, 48, 34, 0.96)",
-              scale: shouldReduceMotion ? 1 : isOpen ? 1.04 : 1,
+                ? "rgba(235, 232, 226, 0.30)"
+                : "rgba(235, 232, 226, 0.24)",
             }}
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
             transition={
               shouldReduceMotion
                 ? { duration: 0.1 }
                 : { type: "spring", stiffness: 420, damping: 28 }
             }
-            className="pointer-events-none absolute bottom-[16.5%] right-[8.7%] z-30 inline-flex h-[20.8%] w-[27%] items-center justify-center gap-1.5 rounded-full border border-white/40 px-2 font-sans text-[clamp(10px,0.95vw,13px)] font-bold uppercase tracking-[0.04em] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_16px_rgba(0,0,0,0.22)] backdrop-blur-md"
+            style={{
+              backgroundImage:
+                "linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(226, 224, 219, 0.22) 48%, rgba(196, 193, 187, 0.16) 100%)",
+              boxShadow:
+                "inset 0 1px 1px rgba(255, 255, 255, 0.65), inset 0 -1px 1px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.18)",
+            }}
+            className="pointer-events-none absolute bottom-[12.5%] right-[6%] z-30 inline-flex h-[15.5%] min-w-[21%] items-center justify-center gap-1 rounded-full border border-white/45 px-2.5 font-sans text-[clamp(9px,0.88vw,11.5px)] font-bold uppercase leading-none tracking-[0.04em] text-white backdrop-blur-md backdrop-saturate-150"
           >
             <AnimatePresence initial={false} mode="wait">
               <motion.span
                 key={isOpen ? "close" : "open"}
                 initial={
-                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }
+                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 3 }
                 }
                 animate={{ opacity: 1, y: 0 }}
                 exit={
-                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }
+                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -3 }
                 }
-                transition={{ duration: 0.16, ease: "easeOut" }}
+                transition={{ duration: 0.15, ease: "easeOut" }}
+                className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
               >
                 {isOpen ? "CLOSE" : "OPEN"}
               </motion.span>
@@ -373,7 +374,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
                   ? { duration: 0.1 }
                   : { type: "spring", stiffness: 460, damping: 24 }
               }
-              className="inline-block text-[1.15em] font-semibold leading-none"
+              className="inline-block text-[1.15em] font-semibold leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
             >
               +
             </motion.span>
