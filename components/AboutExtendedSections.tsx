@@ -40,6 +40,7 @@ const INTERESTS = [
 ] as const;
 
 const ROLE_TAGS: Record<string, string[]> = {
+  "ML Engineer": ["ML", "Infiltrix"],
   "Google Student Ambassador": ["Gemini", "RAG", "Agentic AI"],
   "Design Co-Head": ["DSA", "Figma", "Canva"],
   "Contributor, then Campus Lead and Mentor": [
@@ -155,7 +156,10 @@ export function AboutExtendedSections() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A3A22]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3A22] dark:bg-[#C08B63]/20 dark:text-[#F2E0C7]">
-                      <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                      <GraduationCap
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
                       <span>{educationPrimary.period}</span>
                     </span>
                     <span className="rounded-full bg-white/70 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1A1918] tabular-nums dark:bg-white/10 dark:text-[#F6F6F4]">

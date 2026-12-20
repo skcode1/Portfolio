@@ -9,6 +9,14 @@ export interface ExperienceRole {
 
 export const EXPERIENCE: ExperienceRole[] = [
   {
+    period: "Aug 2026 – Present",
+    role: "ML Engineer",
+    organization: "Infiltrix",
+    description: "Machine learning engineering at Infiltrix.",
+    current: true,
+    source: "Verified experience record — Infiltrix",
+  },
+  {
     period: "May 2026 – Present",
     role: "Google Student Ambassador",
     organization: "Google SRM Ramapuram",
@@ -18,12 +26,11 @@ export const EXPERIENCE: ExperienceRole[] = [
     source: "Verified experience record — Google SRM Ramapuram",
   },
   {
-    period: "Jan 2026 – Present",
+    period: "Jan 2026 – Dec 2026",
     role: "Design Co-Head",
     organization: "GFG Campus Body, SRM Ramapuram",
     description:
       "Led peer-learning tracks on data structures, algorithms and competitive programming. Co-managed the creative division and ran Figma and Canva workshops.",
-    current: true,
     source: "Verified experience record — GFG Campus Body, SRM Ramapuram",
   },
   {
@@ -44,7 +51,7 @@ export const EXPERIENCE: ExperienceRole[] = [
     source: "Verified experience record — GeeksforGeeks SRM RMP",
   },
   {
-    period: "Dec 2025 – May 2026",
+    period: "Dec 2025 – Dec 2026",
     role: "Member, Design Team",
     organization: "SRM Digital Wing",
     description:
