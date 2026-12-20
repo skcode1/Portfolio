@@ -683,7 +683,7 @@ export function AboutMediaWidget() {
       </div>
       </div>
 
-      {/* Non-Blocking Side-by-Side Pop-Out Sheet: Vastos Brand Board & Infiltrix Inline Dual-Slot Carousel */}
+      {/* Floating Elevated Sheet Anchored Over the Right Side of the Music Player (Zero Layout Shift) */}
       <AnimatePresence>
         {activeShowcase && (
           <motion.div
@@ -697,27 +697,25 @@ export function AboutMediaWidget() {
             initial={
               shouldReduceMotion
                 ? { opacity: 0 }
-                : { opacity: 0, x: -24, scale: 0.94, rotate: -1 }
+                : { opacity: 0, x: 36, scale: 0.95 }
             }
-            animate={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={
               shouldReduceMotion
                 ? { opacity: 0 }
-                : { opacity: 0, x: -20, scale: 0.95, rotate: -1 }
+                : { opacity: 0, x: 28, scale: 0.96 }
             }
-            transition={{ type: "spring", stiffness: 340, damping: 26 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
             style={{ willChange: "transform, opacity" }}
-            className="relative z-40 mt-2 w-full rounded-[16px] border border-black/15 bg-white p-3 shadow-[0_18px_38px_rgba(0,0,0,0.20)] transform-gpu dark:border-white/15 dark:bg-[#18181C] lg:self-end lg:w-[440px] lg:max-w-[calc(100vw-3rem)] min-[2180px]:absolute min-[2180px]:left-[calc(100%+16px)] min-[2180px]:top-0 min-[2180px]:mt-0 min-[2180px]:self-auto min-[2180px]:w-[440px]"
+            className="absolute right-0 top-0 z-50 w-full max-w-[420px] rounded-[18px] border border-[#5A3A22]/20 bg-[#FAF8F5]/95 p-3 shadow-[0_20px_48px_rgba(0,0,0,0.28)] backdrop-blur-xl transform-gpu dark:border-white/20 dark:bg-[#16161A]/95 dark:shadow-[0_24px_56px_rgba(0,0,0,0.65)]"
           >
-            {/* Compact Header + Close Button */}
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#F2E0C7]/80">
-                  {activeShowcase === "vastos"
-                    ? "Vastos · Brand & Carousel"
-                    : "Infiltrix · Design Base"}
-                </p>
-              </div>
+            {/* Clean Header + Close Button */}
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#F2E0C7]">
+                {activeShowcase === "vastos"
+                  ? "Vastos · Brand & Carousel"
+                  : "Infiltrix · Design Base"}
+              </p>
               <button
                 type="button"
                 aria-label="Close sheet"
@@ -728,9 +726,9 @@ export function AboutMediaWidget() {
               </button>
             </div>
 
-            {/* VASTOS: Clean Pop-Out Brand Board Sheet */}
+            {/* VASTOS: Brand Board Sheet */}
             {activeShowcase === "vastos" && (
-              <div className="relative aspect-[3823/2946] w-full overflow-hidden rounded-[10px] border border-black/10 bg-white">
+              <div className="relative aspect-[3823/2946] w-full overflow-hidden rounded-[12px] border border-black/10 bg-white">
                 <Image
                   src={VASTOS_SHOWCASE_SRC}
                   alt="Vastos Brand Board and Posts"
@@ -745,7 +743,7 @@ export function AboutMediaWidget() {
             {/* INFILTRIX: Group 3016501.png Grid + Inline Carousel on First & Second Poster Slots */}
             {activeShowcase === "infiltrix" && (
               <div className="flex flex-col gap-2">
-                <div className="relative w-full overflow-hidden rounded-[10px] border border-black/10 bg-[#9C9C9C]">
+                <div className="relative w-full overflow-hidden rounded-[12px] border border-black/10 bg-[#9C9C9C]">
                   {/* Base Full Overview Image (Group 3016501.png: 3802x3495) */}
                   <div className="relative aspect-[3802/3495] w-full">
                     <Image
