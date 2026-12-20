@@ -3,7 +3,79 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  Code2,
+  Cpu,
+  Database,
+  FileCode2,
+  Layers,
+  Layout,
+  Sparkles,
+  Terminal,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import type { SkillFolderDefinition, SkillCategoryId } from "@/data/stack";
+
+function getSkillIcon(name: string, category?: string) {
+  const key = name.toLowerCase();
+  if (key.includes("react") || key.includes("next")) return Layers;
+  if (
+    key.includes("typescript") ||
+    key.includes("java") ||
+    key.includes("c/c++") ||
+    key.includes("python")
+  ) {
+    return Code2;
+  }
+  if (
+    key.includes("tailwind") ||
+    key.includes("css") ||
+    key.includes("streamlit")
+  ) {
+    return Layout;
+  }
+  if (key.includes("vite") || key.includes("gsap") || key.includes("framer")) {
+    return Zap;
+  }
+  if (
+    key.includes("pytorch") ||
+    key.includes("onnx") ||
+    key.includes("opencv") ||
+    key.includes("tensor")
+  ) {
+    return Cpu;
+  }
+  if (
+    key.includes("sql") ||
+    key.includes("mongo") ||
+    key.includes("redis") ||
+    key.includes("postgres")
+  ) {
+    return Database;
+  }
+  if (
+    key.includes("docker") ||
+    key.includes("git") ||
+    key.includes("linux")
+  ) {
+    return Terminal;
+  }
+  if (category?.toLowerCase().includes("ai")) return Sparkles;
+  if (category?.toLowerCase().includes("tool")) return Wrench;
+  return FileCode2;
+}
+
+const POP_OUT_PRESETS = [
+  // Top row (3 tilted chips)
+  { x: -78, y: -62, rotate: -4.5, z: 11 },
+  { x: 0, y: -68, rotate: 1.5, z: 12 },
+  { x: 78, y: -58, rotate: 4.0, z: 11 },
+  // Middle row (3 slightly closer tilted chips)
+  { x: -84, y: -22, rotate: -2.5, z: 13 },
+  { x: -2, y: -26, rotate: 2.2, z: 14 },
+  { x: 82, y: -20, rotate: -3.0, z: 13 },
+] as const;
 
 export function SkillDomainGlyph({
   category,
@@ -173,6 +245,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const popOutItems = folder.items.slice(0, 6);
+  const remainingCount = Math.max(0, folder.items.length - popOutItems.length);
 
   const backColor =
     folder.id === "frontend"
@@ -227,92 +300,92 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           />
         </div>
 
-        {/* Layer 2 (z-10): Clean, Structured Stacked Pop-Out Skill Badges */}
+        {/* Layer 2 (z-10): Funky, Clean, Icon-Paired Pop-Out Chip Fan */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[6%] bottom-[calc(100%-26px)] z-10 flex flex-col items-center gap-2 pb-2"
+          className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-34px)] z-10 flex items-end justify-center"
         >
           <AnimatePresence>
-            {isOpen && (
-              <motion.div
+            {isOpen &&
+              popOutItems.map((skill, index) => {
+                const preset = POP_OUT_PRESETS[index] ?? {
+                  x: 0,
+                  y: -40,
+                  rotate: 0,
+                  z: 10,
+                };
+                const Icon = getSkillIcon(skill.name, skill.category);
+                return (
+                  <motion.span
+                    key={skill.name}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 0, x: preset.x, y: preset.y }
+                        : { opacity: 0, x: 0, y: 28, scale: 0.72, rotate: 0 }
+                    }
+                    animate={{
+                      opacity: 1,
+                      x: preset.x,
+                      y: preset.y,
+                      scale: 1,
+                      rotate: shouldReduceMotion ? 0 : preset.rotate,
+                    }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0, x: preset.x, y: preset.y }
+                        : { opacity: 0, x: 0, y: 22, scale: 0.76, rotate: 0 }
+                    }
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0.12 }
+                        : {
+                            type: "spring",
+                            stiffness: 340,
+                            damping: 22,
+                            delay: index * 0.032,
+                          }
+                    }
+                    style={{ zIndex: preset.z }}
+                    className="absolute inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1.5 font-sans text-[11px] font-medium text-[var(--fg)] shadow-[0_8px_18px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_22px_rgba(0,0,0,0.45)]"
+                  >
+                    <Icon
+                      className="h-3 w-3 shrink-0 text-[var(--muted)]"
+                      strokeWidth={2}
+                    />
+                    <span>{skill.name}</span>
+                  </motion.span>
+                );
+              })}
+
+            {/* Centered "+N more" Badge resting right on the folder lip */}
+            {isOpen && remainingCount > 0 && (
+              <motion.span
+                key="more-badge"
                 initial={
                   shouldReduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 28, scale: 0.92 }
+                    ? { opacity: 0, y: 6 }
+                    : { opacity: 0, y: 20, scale: 0.8 }
                 }
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                animate={{ opacity: 1, y: 6, scale: 1 }}
                 exit={
                   shouldReduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 20, scale: 0.94 }
+                    ? { opacity: 0, y: 6 }
+                    : { opacity: 0, y: 16, scale: 0.8 }
                 }
                 transition={
                   shouldReduceMotion
                     ? { duration: 0.12 }
                     : {
                         type: "spring",
-                        stiffness: 320,
-                        damping: 26,
+                        stiffness: 360,
+                        damping: 24,
+                        delay: 0.2,
                       }
                 }
-                className="flex w-full flex-col items-center gap-1.5"
+                className="absolute z-[15] inline-flex items-center whitespace-nowrap rounded-[9px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--muted)] shadow-[0_6px_14px_rgba(0,0,0,0.12)]"
               >
-                {/* Top Row (First 3 Skills — slightly tucked behind bottom row like stacked cards) */}
-                <div className="flex flex-wrap items-center justify-center gap-1.5">
-                  {popOutItems.slice(0, 3).map((skill, index) => (
-                    <motion.span
-                      key={skill.name}
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: 20 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0.12 }
-                          : {
-                              type: "spring",
-                              stiffness: 340,
-                              damping: 24,
-                              delay: 0.04 + index * 0.03,
-                            }
-                      }
-                      className="inline-flex items-center whitespace-nowrap rounded-[9px] border border-[var(--line-strong)] bg-[var(--surface)]/95 px-2.5 py-1 text-[11px] font-medium text-[var(--fg)] shadow-[0_6px_14px_rgba(0,0,0,0.10)] backdrop-blur-sm"
-                    >
-                      {skill.name}
-                    </motion.span>
-                  ))}
-                </div>
-
-                {/* Bottom Row (Next 3 Skills — slightly wider & elevated in front for a layered stack) */}
-                <div className="z-10 -mt-0.5 flex flex-wrap items-center justify-center gap-1.5">
-                  {popOutItems.slice(3, 6).map((skill, index) => (
-                    <motion.span
-                      key={skill.name}
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: 24 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0.12 }
-                          : {
-                              type: "spring",
-                              stiffness: 360,
-                              damping: 24,
-                              delay: index * 0.03,
-                            }
-                      }
-                      className="inline-flex items-center whitespace-nowrap rounded-[9px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--fg)] shadow-[0_10px_22px_rgba(0,0,0,0.14)]"
-                    >
-                      {skill.name}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
+                +{remainingCount} more
+              </motion.span>
             )}
           </AnimatePresence>
         </div>
