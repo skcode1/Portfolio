@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { TechnicalFlipbook } from "@/components/TechnicalFlipbook";
 
 const CREATIVE_POSTERS = [
   {
@@ -46,8 +47,6 @@ const CREATIVE_POSTERS = [
 
 const INFILTRIX_GRID_SRC = "/images/Group 3016501.png";
 const VASTOS_BOARD_SRC = "/images/Group 3016500.png";
-const NLDB_SPREAD_SRC =
-  "/images/Handwritten LLM Database Systems Cheat Sheet.png";
 
 export function AboutCreativeTechnical() {
   const shouldReduceMotion = useReducedMotion();
@@ -257,38 +256,13 @@ export function AboutCreativeTechnical() {
 
       {/* TECHNICAL. SECTION */}
       <section aria-labelledby="technical-heading" className="flex flex-col gap-6">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2
-            id="technical-heading"
-            className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
-          >
-            Technical.
-          </h2>
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
-            NLDB Engine · Pages 1/2 &amp; 2/2
-          </p>
-        </div>
-
-        {/* Full 2-Page Open Spiral Notebook Spread (1536×1024 exact aspect) */}
-        <button
-          type="button"
-          onClick={() =>
-            setLightbox({
-              src: NLDB_SPREAD_SRC,
-              alt: "NLDB Engine — An LLM-Driven Natural Language Database Engine with Cryptographic HITL Concurrency Control (Pages 1/2 and 2/2)",
-            })
-          }
-          aria-label="Expand NLDB Engine architecture notebook spread"
-          className="group relative aspect-[1536/1024] w-full overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-[0_14px_30px_rgba(0,0,0,0.12)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] dark:border-white/15"
+        <h2
+          id="technical-heading"
+          className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
         >
-          <Image
-            src={NLDB_SPREAD_SRC}
-            alt="NLDB Engine — An LLM-Driven Natural Language Database Engine with Cryptographic HITL Concurrency Control (Pages 1/2 and 2/2)"
-            fill
-            sizes="(max-width: 1440px) 92vw, 1248px"
-            className="object-contain transition-transform duration-300 group-hover:scale-[1.008]"
-          />
-        </button>
+          Technical.
+        </h2>
+        <TechnicalFlipbook />
       </section>
 
       {/* Full-Screen Lightbox Preview */}
