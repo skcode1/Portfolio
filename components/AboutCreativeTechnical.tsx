@@ -32,6 +32,10 @@ export const CREATIVE_POSTERS = [
     title: "World No Tobacco Day",
   },
   {
+    src: "/images/Instagram story - 34.png",
+    title: "Instagram Story Poster 34",
+  },
+  {
     src: "/images/Instagram story - 35.png",
     title: "Happy Vishu 2026",
   },
