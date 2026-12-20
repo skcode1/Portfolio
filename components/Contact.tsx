@@ -105,7 +105,7 @@ export function Contact() {
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="mx-auto max-w-container scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
+        className="mx-auto max-w-[1120px] scroll-mt-20 border-t border-[var(--border-subtle)] px-6 py-16 sm:py-20"
       >
         <div className="mb-10">
           <p className="type-mono-label text-muted">Get in Touch</p>
@@ -292,7 +292,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="inline-flex items-center gap-2 rounded-pill bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[var(--text-primary)] px-5 py-2.5 text-sm font-medium text-[var(--bg-canvas)] transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -317,8 +317,8 @@ export function Contact() {
         </div>
       </section>
 
-      <footer className="border-t border-line py-8">
-        <div className="mx-auto flex max-w-container flex-wrap items-center justify-between gap-4 px-5 text-xs text-muted sm:px-8">
+      <footer className="border-t border-[var(--border-subtle)] py-8">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-[var(--text-secondary)]">
           <span className="font-mono">{PROFILE.footer}</span>
           <span className="font-mono">Press ⌘K or / to navigate</span>
         </div>

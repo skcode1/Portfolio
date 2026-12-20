@@ -54,11 +54,11 @@ export function CaseStudyCard({
       <article
         id={project.slug}
         aria-labelledby={`${project.slug}-title`}
-        className={`relative scroll-mt-24 rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--line-strong)] ${className}`}
+        className={`relative scroll-mt-24 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 transition-colors sm:p-9 ${className}`}
       >
         {/* Solid 44px circular index badge, inset from the card corner */}
         <span
-          className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] font-mono text-xs font-medium text-[var(--fg)]"
+          className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-xs font-medium text-[var(--text-primary)] tabular-nums"
           aria-label={`Case study ${project.number}`}
         >
           {project.number}
@@ -75,17 +75,17 @@ export function CaseStudyCard({
           <div
             role="tablist"
             aria-label={`${project.title} view switcher`}
-            className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-1"
+            className="inline-flex rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={mode === "overview"}
               onClick={() => handleModeChange("overview")}
-              className={`rounded-lg px-3 py-1 font-mono text-xs transition-colors duration-150 ${
+              className={`rounded-[4px] px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                 mode === "overview"
-                  ? "bg-[var(--accent)] font-medium text-[var(--accent-ink)]"
-                  : "text-muted hover:bg-surface-hover hover:text-fg"
+                  ? "bg-[var(--text-primary)] font-medium text-[var(--bg-canvas)]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
               }`}
             >
               Overview
@@ -95,10 +95,10 @@ export function CaseStudyCard({
               role="tab"
               aria-selected={mode === "architecture"}
               onClick={() => handleModeChange("architecture")}
-              className={`rounded-lg px-3 py-1 font-mono text-xs transition-colors duration-150 ${
+              className={`rounded-[4px] px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                 mode === "architecture"
-                  ? "bg-[var(--accent)] font-medium text-[var(--accent-ink)]"
-                  : "text-muted hover:bg-surface-hover hover:text-fg"
+                  ? "bg-[var(--text-primary)] font-medium text-[var(--bg-canvas)]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
               }`}
             >
               Architecture

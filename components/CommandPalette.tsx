@@ -114,31 +114,40 @@ export function CommandPalette() {
   const items = useMemo<CommandItem[]>(() => {
     const sectionItems: CommandItem[] = [
       {
+        id: "go-home",
+        group: "Go to",
+        label: "Home",
+        hint: "Intro & thesis",
+        shortcut: "G H",
+        keywords: "home top intro hero",
+        action: () => navigateToSection("top"),
+      },
+      {
         id: "go-work",
         group: "Go to",
         label: "Work",
-        hint: "Flagship case studies",
+        hint: "Featured systems & index",
         shortcut: "G W",
-        keywords: "work projects case studies flagship",
+        keywords: "work projects featured clarify mariscope",
         action: () => navigateToSection("work"),
       },
       {
-        id: "go-experience",
+        id: "go-lab",
         group: "Go to",
-        label: "Experience",
-        hint: "Chronological timeline",
-        shortcut: "G E",
-        keywords: "experience roles timeline history",
-        action: () => navigateToSection("experience"),
+        label: "Lab",
+        hint: "Principles & technical stack",
+        shortcut: "G L",
+        keywords: "lab principles stack architecture",
+        action: () => navigateToSection("lab"),
       },
       {
-        id: "go-stack",
+        id: "go-open-source",
         group: "Go to",
-        label: "Stack",
-        hint: "Languages, AI/ML, Systems",
-        shortcut: "G S",
-        keywords: "stack skills tools languages",
-        action: () => navigateToSection("stack"),
+        label: "Open Source",
+        hint: "Experience & repository archive",
+        shortcut: "G O",
+        keywords: "open source experience archive community",
+        action: () => navigateToSection("open-source"),
       },
       {
         id: "go-about",
@@ -235,7 +244,7 @@ export function CommandPalette() {
         id: "theme-dark",
         group: "Switch",
         label: "Theme: Dark",
-        hint: "Deep navy ground",
+        hint: "Warm charcoal ground",
         shortcut: "T D",
         keywords: "theme dark night mode",
         action: () => {
@@ -247,9 +256,9 @@ export function CommandPalette() {
         id: "theme-light",
         group: "Switch",
         label: "Theme: Light",
-        hint: "Slate-paper ground",
+        hint: "Warm alabaster ground",
         shortcut: "T L",
-        keywords: "theme light day mode",
+        keywords: "theme light day mode alabaster",
         action: () => {
           applyThemePreference("light");
           closeDialog();
@@ -507,25 +516,14 @@ export function CommandPaletteTrigger({
 }: {
   className?: string;
 }) {
-  const [isMac, setIsMac] = useState(true);
-
-  useEffect(() => {
-    if (typeof navigator !== "undefined") {
-      setIsMac(/Mac|iPhone|iPad|iPod/i.test(navigator.platform));
-    }
-  }, []);
-
   return (
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
       aria-label="Open command palette"
-      className={`inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:border-line-strong hover:bg-surface-hover hover:text-fg ${className}`}
+      className={`inline-flex items-center justify-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 font-mono text-[11px] leading-none text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)] ${className}`}
     >
-      <Search className="h-3.5 w-3.5" aria-hidden="true" />
-      <kbd className="hidden font-mono text-[11px] text-fg/90 sm:inline">
-        {isMac ? "⌘K" : "Ctrl K"}
-      </kbd>
+      <kbd className="font-mono">⌘K</kbd>
     </button>
   );
 }

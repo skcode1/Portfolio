@@ -5,7 +5,7 @@ export function Stack() {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="mx-auto max-w-container scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
+      className="mx-auto max-w-[1120px] scroll-mt-20 px-6 py-16 sm:py-20"
     >
       <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -30,7 +30,7 @@ export function Stack() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--fg)]/85"
+                  className="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
                 >
                   {item}
                 </li>

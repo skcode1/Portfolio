@@ -50,7 +50,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "clarify-ai",
     number: "01",
-    title: "Clarify-AI",
+    title: "Clarify AI",
     summary: "Local-first AI image super-resolution and enhancement.",
     tags: [
       "Python",
@@ -64,8 +64,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "CoreML",
     ],
     links: [
-      { label: "GitHub", href: "https://github.com/skcode1" },
-      { label: "PyPI: clarify-ai", href: "https://pypi.org/project/clarify-ai/" },
+      { label: "GitHub", href: "https://github.com/skcode1/Clarify" },
+      {
+        label: "PyPI: clarify-ai",
+        href: "https://pypi.org/project/clarify-ai/",
+      },
       {
         label: "PyPI: clarify-ai-mcp",
         href: "https://pypi.org/project/clarify-ai-mcp/",
@@ -151,7 +154,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "maritime-oil-spill",
     number: "02",
-    title: "Maritime Oil Spill Detection and Vessel Attribution",
+    title: "MariScope",
     summary:
       "Automated SAR slick segmentation and Lagrangian vessel attribution pipeline.",
     tags: [
@@ -163,7 +166,12 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "GeoPandas",
       "Shapely",
     ],
-    links: [{ label: "GitHub", href: "https://github.com/skcode1" }],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/skcode1/Oil-Spill-Detection-Pipeline",
+      },
+    ],
     problem: "Slicks seen on satellite imagery do not say who caused them.",
     decision:
       "Segment slicks with a ResNet-34 U-Net on Sentinel-1 SAR imagery, vectorize them to GeoJSON, then run a Lagrangian RK2 advection engine on ERA5 winds and Copernicus currents to hindcast the origin and rank vessels from AIS telemetry.",
@@ -242,7 +250,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "equiscale",
     number: "03",
-    title: "EquiScale",
+    title: "EquiScale (DevTrails)",
     summary: "AI-powered parametric insurance for gig workers.",
     tags: [
       "Python",
@@ -251,15 +259,19 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "Actuarial Methods",
       "Streamlit",
     ],
-    links: [{ label: "GitHub", href: "https://github.com/skcode1" }],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/skcode1/DevTrails-Hackathon",
+      },
+    ],
     problem:
       "Gig workers have irregular weekly income that fixed premiums do not fit.",
     decision:
       "Track income disruption with a 4-state Markov chain; price risk with exact PMF Value-at-Risk, Shannon entropy loading and severe-state coinsurance; validate claims with Modified Z-scores and Likelihood Ratios in a zero-computation fraud pipeline.",
     tradeoff:
       "Closed-form pricing is explainable and cheap to run, but is only as good as the four-state model of income.",
-    outcome:
-      "Top 100 of 4,400+ teams at the Guidewire DevTrails Hackathon.",
+    outcome: "Top 100 of 4,400+ teams at the Guidewire DevTrails Hackathon.",
     hasMeasuredOutcome: true,
     source: "Guidewire DevTrails Hackathon submission & evaluation",
     architecture: {
@@ -413,7 +425,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: "enterprise-logistics",
     number: "05",
-    title: "Enterprise Logistics and Telemetry Platform",
+    title: "VIREX LOGI",
     summary:
       "Unified supply-chain telemetry, geospatial dispatch, and probabilistic ETA engine.",
     tags: [
@@ -425,7 +437,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "OSRM",
       "MySQL",
     ],
-    links: [{ label: "GitHub", href: "https://github.com/skcode1" }],
+    links: [{ label: "GitHub", href: "https://github.com/skcode1/LMS" }],
     problem:
       "Supply-chain telemetry, order dispatch and multi-category inventory sat in separate views.",
     decision:
@@ -533,4 +545,3 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     source: "Verified GitHub portfolio index (skcode1)",
   },
 ];
-

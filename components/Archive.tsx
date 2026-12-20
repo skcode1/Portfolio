@@ -6,7 +6,7 @@ export function Archive() {
     <section
       id="archive"
       aria-labelledby="archive-heading"
-      className="mx-auto max-w-container scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
+      className="mx-auto max-w-[1120px] scroll-mt-20 px-6 py-16 sm:py-20"
     >
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>

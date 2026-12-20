@@ -31,7 +31,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
         aria-expanded={open}
         aria-controls="mobile-nav-drawer"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-pill border border-line bg-surface text-fg transition-colors hover:border-accent/60"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
       >
         {open ? (
           <X className="h-4 w-4" aria-hidden="true" />
@@ -44,7 +44,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="absolute left-0 right-0 top-full border-b border-line bg-[var(--bg)]/85 px-5 py-4 backdrop-blur-md"
+          className="absolute left-0 right-0 top-full border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-6 py-4"
         >
           <ul className="flex flex-col gap-1">
             {links.map((item) => (
@@ -52,12 +52,21 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-tag px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-hover hover:text-accent"
+                  className="block rounded-[4px] px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li className="pt-2 sm:hidden">
+              <Link
+                href="/#contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex w-full items-center justify-center rounded-[4px] bg-[var(--text-primary)] px-[14px] py-[8px] text-[12px] font-medium text-[var(--bg-canvas)]"
+              >
+                Get in touch →
+              </Link>
+            </li>
           </ul>
         </nav>
       )}

@@ -9,6 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        canvas: "var(--bg-canvas)",
+        "editorial-surface": "var(--bg-surface)",
+        "editorial-hover": "var(--bg-surface-hover)",
+        ink: "var(--text-primary)",
+        taupe: "var(--text-secondary)",
+        terracotta: "var(--accent-primary)",
+        hairline: "var(--border-subtle)",
         bg: "var(--bg)",
         surface: "var(--surface)",
         "surface-2": "var(--surface-2)",
@@ -32,12 +39,13 @@ const config: Config = {
         ],
       },
       borderRadius: {
-        tag: "6px",
-        card: "14px",
+        editorial: "4px",
+        tag: "4px",
+        card: "4px",
         pill: "999px",
       },
       boxShadow: {
-        card: "var(--card-shadow)",
+        card: "none",
       },
       maxWidth: {
         container: "1120px",

@@ -6,10 +6,10 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto max-w-container scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
+      className="mx-auto max-w-[1120px] scroll-mt-20 border-t border-[var(--border-subtle)] px-6 py-16 sm:py-20"
     >
       <div className="mb-10">
-        <p className="type-mono-label text-muted">Background</p>
+        <p className="type-mono-label text-accent">Background</p>
         <h2 id="about-heading" className="type-h2 mt-2 text-fg">
           About &amp; Credentials
         </h2>
@@ -19,13 +19,13 @@ export function About() {
         {/* Narrative + Secondary Portrait */}
         <div className="rounded-card border border-line bg-surface p-6 shadow-card lg:col-span-7">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div className="relative aspect-square w-full max-w-[280px] shrink-0 overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--surface-2)]">
+            <div className="relative aspect-square w-full max-w-[200px] shrink-0 overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <Image
                 src="/soumik-about.webp"
                 alt="Soumik Kar secondary portrait"
                 fill
-                sizes="280px"
-                className="h-full w-full object-cover"
+                sizes="128px"
+                className="object-cover"
               />
             </div>
 
@@ -91,4 +91,3 @@ export function About() {
     </section>
   );
 }
-

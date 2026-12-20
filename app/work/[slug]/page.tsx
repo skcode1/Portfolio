@@ -53,7 +53,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       <main
         id="main-content"
-        className="mx-auto max-w-container px-5 py-12 sm:px-8 sm:py-16"
+        className="mx-auto max-w-[1120px] px-6 py-12 sm:py-16"
       >
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
@@ -116,8 +116,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </nav>
       </main>
 
-      <footer className="border-t border-line py-8">
-        <div className="mx-auto max-w-container px-5 text-xs text-muted sm:px-8">
+      <footer className="border-t border-[var(--border-subtle)] py-8">
+        <div className="mx-auto max-w-[1120px] px-6 text-xs text-[var(--text-secondary)]">
           <span className="font-mono">{PROFILE.footer}</span>
         </div>
       </footer>

@@ -42,13 +42,15 @@ export interface PrincipleItem {
 export const PROFILE = {
   name: "Soumik Kar",
   monogram: "SK",
-  role: "AI & Full-Stack Engineer",
+  role: "Systems & AI Engineer",
   domains: ["Machine Learning", "Data Analytics", "Cloud", "Security"],
   location: "Chennai, India",
   timezone: "Asia/Kolkata",
   timezoneLabel: "IST / UTC+5:30",
   status: "Open to SWE and Applied AI/ML internships",
-  heroHeadline: "AI and backend systems that ship lean.",
+  heroHeadline: "Builder. Researcher. Explorer.",
+  heroIntro:
+    "I’m Soumik. I build and ship production software end-to-end—full-stack logistics platforms, actuarial pricing engines, and computer vision pipelines for satellite and medical imaging. Lately, I’ve been wiring LLMs into guarded SQL engines, hardening backend infrastructure, and running local models on bare metal. When I'm not shipping code or mentoring open-source contributors, I'm tweaking my Arch Linux setup.",
   heroSubheadline:
     "Computer Science undergraduate at SRMIST building production AI pipelines, distributed backends and full-stack apps. Two packages on PyPI. Top 100 of 4,400+ teams at the Guidewire DevTrails Hackathon.",
   aboutNarrative:
@@ -101,7 +103,8 @@ export const PROFILE = {
   ] satisfies EducationItem[],
   certifications: [
     {
-      title: "Microsoft Applied Skills: Generate Reports with AI Research Agents",
+      title:
+        "Microsoft Applied Skills: Generate Reports with AI Research Agents",
       issuer: "Microsoft",
       date: "March 2026",
       source: "Microsoft Applied Skills Credential",
@@ -185,4 +188,3 @@ export const PROFILE = {
   ] satisfies PrincipleItem[],
   footer: "© 2026 Soumik Kar. Chennai, India.",
 } as const;
-
