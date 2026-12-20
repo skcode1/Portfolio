@@ -428,20 +428,20 @@ dialog.cmd-dialog::backdrop {
 }
 
 /* Single-lockup theme visibility safeguards */
-.light-only {
-  display: inline-flex;
+.brand-lockup-light {
+  display: block;
 }
 
-[data-theme="dark"] .light-only {
+[data-theme="dark"] .brand-lockup-light {
   display: none !important;
 }
 
-.dark-only {
+.brand-lockup-dark {
   display: none !important;
 }
 
-[data-theme="dark"] .dark-only {
-  display: flex !important;
+[data-theme="dark"] .brand-lockup-dark {
+  display: block !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,289 +1,170 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   MotionConfig,
   motion,
   useReducedMotion,
 } from "framer-motion";
-import {
-  SKILL_ITEMS,
-  STACK_DOMAINS,
-  type SkillCategoryId,
-} from "@/data/stack";
-
-const FILTER_TABS: {
-  id: SkillCategoryId;
-  label: string;
-  count: number;
-}[] = [
-  { id: "all", label: "All Systems", count: SKILL_ITEMS.length },
-  ...STACK_DOMAINS.map((domain) => ({
-    id: domain.id,
-    label: domain.tabLabel,
-    count: domain.items.length,
-  })),
-];
-
-function SkillDomainGlyph({
-  category,
-}: {
-  category: Exclude<SkillCategoryId, "all">;
-}) {
-  switch (category) {
-    case "languages":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]"
-        >
-          <path
-            d="M8 7L3 12L8 17M16 7L21 12L16 17M13.5 5L10.5 19"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "ai-ml":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]"
-        >
-          <circle cx="6" cy="12" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-          <circle cx="18" cy="7" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-          <circle cx="18" cy="17" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-          <path
-            d="M8.1 11.1L15.9 7.8M8.1 12.9L15.9 16.2"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-    case "backend":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]"
-        >
-          <rect
-            x="4"
-            y="4.5"
-            width="16"
-            height="6"
-            rx="1.5"
-            stroke="currentColor"
-            strokeWidth="1.65"
-          />
-          <rect
-            x="4"
-            y="13.5"
-            width="16"
-            height="6"
-            rx="1.5"
-            stroke="currentColor"
-            strokeWidth="1.65"
-          />
-          <circle cx="8" cy="7.5" r="0.9" fill="currentColor" />
-          <circle cx="8" cy="16.5" r="0.9" fill="currentColor" />
-        </svg>
-      );
-    case "frontend":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]"
-        >
-          <rect
-            x="3.5"
-            y="4.5"
-            width="17"
-            height="15"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.65"
-          />
-          <path
-            d="M3.5 9.5H20.5M9.5 9.5V19.5"
-            stroke="currentColor"
-            strokeWidth="1.65"
-          />
-        </svg>
-      );
-    case "tools":
-      return (
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]"
-        >
-          <path
-            d="M4.5 7.5L9.5 12L4.5 16.5M12 16.5H19.5"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <rect
-            x="2.5"
-            y="4"
-            width="19"
-            height="16"
-            rx="2.5"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          />
-        </svg>
-      );
-  }
-}
+import { X } from "lucide-react";
+import { SKILL_FOLDERS, type SkillFolderId } from "@/data/stack";
+import { SkillDomainGlyph, SkillFolder } from "@/components/SkillFolder";
 
 export function Stack() {
-  const [selectedCategory, setSelectedCategory] =
-    useState<SkillCategoryId>("all");
+  const [openFolderId, setOpenFolderId] = useState<SkillFolderId | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const visibleSkills = useMemo(() => {
-    if (selectedCategory === "all") return SKILL_ITEMS;
-    return SKILL_ITEMS.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+  const activeFolder =
+    SKILL_FOLDERS.find((folder) => folder.id === openFolderId) ?? null;
+
+  useEffect(() => {
+    if (!openFolderId) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenFolderId(null);
+      }
+    };
+
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node | null;
+      if (containerRef.current && target && !containerRef.current.contains(target)) {
+        setOpenFolderId(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+    };
+  }, [openFolderId]);
+
+  const handleToggle = (id: SkillFolderId) => {
+    setOpenFolderId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <MotionConfig reducedMotion="user">
       <section
         id="stack"
         aria-labelledby="stack-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
+        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 lg:px-[72px] xl:px-[96px]"
       >
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="type-mono-label text-[var(--muted)]">
-              Technical Inventory
-            </p>
-            <h2 id="stack-heading" className="type-h2 mt-2 text-[var(--fg)]">
-              Stack &amp; Domain Matrix
-            </h2>
-          </div>
-          <p className="font-mono text-xs text-[var(--muted)]">
-            {visibleSkills.length} of {SKILL_ITEMS.length} verified tools
+        {/* Section Header */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2
+            id="stack-heading"
+            className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
+          >
+            <span className="text-[var(--fg)]">Technical stack.</span>{" "}
+            <span className="text-[var(--accent)]">Interactive folders.</span>
+          </h2>
+          <p className="font-mono text-[12px] text-[var(--muted)]">
+            Click any folder to inspect skills
           </p>
         </div>
 
-        {/* Top Interactive Category Filter Dock */}
-        <div className="mb-8 flex justify-start overflow-x-auto pb-1">
-          <div
-            role="tablist"
-            aria-label="Filter stack by engineering domain"
-            className="inline-flex min-w-max items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] p-1"
-          >
-            {FILTER_TABS.map((tab) => {
-              const active = selectedCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(tab.id)}
-                  className={`relative inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-[11.5px] transition-colors duration-150 ${
-                    active
-                      ? "font-medium text-[var(--fg)]"
-                      : "text-[var(--muted)] hover:text-[var(--fg)]"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="activeSkillDomain"
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 340, damping: 30 }
-                      }
-                      className="absolute inset-0 -z-0 rounded-full border border-[var(--line-strong)] bg-[var(--surface-2)]"
-                    />
-                  )}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="relative z-10 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-                    />
-                  )}
-                  <span className="relative z-10">
-                    {tab.label} ({tab.count})
-                  </span>
-                </button>
-              );
-            })}
+        {/* Outside-Click Scope for Folder Row & Detail Tray */}
+        <div ref={containerRef}>
+          {/* 3-Column Interactive Tactile Folders */}
+          <div className="grid grid-cols-1 gap-8 pt-12 md:grid-cols-3 lg:gap-10">
+            {SKILL_FOLDERS.map((folder) => (
+              <SkillFolder
+                key={folder.id}
+                folder={folder}
+                isOpen={openFolderId === folder.id}
+                onToggle={() => handleToggle(folder.id)}
+              />
+            ))}
           </div>
-        </div>
 
-        {/* Interactive Bento Skill Cards */}
-        <motion.div
-          layout={!shouldReduceMotion}
-          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visibleSkills.map((skill) => (
-              <motion.article
-                key={skill.name}
-                layout={!shouldReduceMotion}
+          {/* Expandable Tonal Detail Tray Below Folder Row */}
+          <AnimatePresence initial={false}>
+            {activeFolder && (
+              <motion.div
+                key={activeFolder.id}
+                id={`folder-tray-${activeFolder.id}`}
+                role="region"
+                aria-label={`${activeFolder.title} skills breakdown`}
                 initial={
-                  shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 12 }
                 }
-                animate={{ opacity: 1, scale: 1 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={
-                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 8 }
                 }
                 transition={{
-                  duration: 0.2,
+                  duration: shouldReduceMotion ? 0.12 : 0.24,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex items-start gap-3.5 rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-4 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                className="mt-8 rounded-[16px] border border-[var(--line)] bg-[var(--grid-surface)] p-6 sm:p-7"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)]">
-                  <SkillDomainGlyph category={skill.category} />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-sans text-[15px] font-medium text-[var(--fg)]">
-                      {skill.name}
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: activeFolder.primaryColor }}
+                      className="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20"
+                    />
+                    <h3 className="font-sans text-lg font-semibold text-[var(--fg)]">
+                      {activeFolder.index} · {activeFolder.title}
                     </h3>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                      {skill.domain}
+                    <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)] tabular-nums">
+                      {activeFolder.countLabel}
                     </span>
                   </div>
-                  <p className="mt-1 text-[13px] leading-snug text-[var(--muted)]">
-                    {skill.usageNote}
-                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => setOpenFolderId(null)}
+                    aria-label={`Close ${activeFolder.title} folder`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  >
+                    <span>Close (Esc)</span>
+                    <X className="h-3 w-3" aria-hidden="true" />
+                  </button>
                 </div>
-              </motion.article>
-            ))}
+
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {activeFolder.items.map((skill) => (
+                    <article
+                      key={skill.name}
+                      className="group flex items-start gap-3.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)]"
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)]">
+                        <SkillDomainGlyph category={skill.category} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h4 className="font-sans text-[15px] font-medium text-[var(--fg)]">
+                            {skill.name}
+                          </h4>
+                          <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--muted)]">
+                            {skill.domain}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[13px] leading-snug text-[var(--muted)]">
+                          {skill.usageNote}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </section>
     </MotionConfig>
   );

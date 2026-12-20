@@ -118,7 +118,8 @@ export const SKILL_ITEMS: SkillItem[] = [
     name: "OpenCV",
     domain: "AI, ML & Data",
     category: "ai-ml",
-    usageNote: "256×256 overlap tiling & seam-free image blending in Clarify AI",
+    usageNote:
+      "256×256 overlap tiling & seam-free image blending in Clarify AI",
   },
   {
     name: "PyTorch",
@@ -293,5 +294,89 @@ export const SKILL_ITEMS: SkillItem[] = [
     domain: "DevOps & Design Tools",
     category: "tools",
     usageNote: "GFG Campus Body & SRM Digital Wing UI design workshops",
+  },
+];
+
+export type SkillFolderId = "frontend" | "backend" | "tools-devops";
+
+export interface SkillFolderDefinition {
+  id: SkillFolderId;
+  index: string;
+  title: string;
+  countLabel: string;
+  primaryColor: string;
+  backPocketColor: string;
+  flapGradient: string;
+  inkColor: string;
+  items: SkillItem[];
+}
+
+const FRONTEND_SKILL_NAMES = new Set([
+  "React.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Vite",
+  "Framer Motion",
+  "GSAP",
+  "Streamlit",
+]);
+
+const TOOLS_DEVOPS_SKILL_NAMES = new Set([
+  "REST APIs",
+  "Git/GitHub",
+  "Docker",
+  "Linux",
+  "Maven",
+  "Figma",
+]);
+
+const frontendSkills = SKILL_ITEMS.filter((item) =>
+  FRONTEND_SKILL_NAMES.has(item.name)
+);
+const toolsDevopsSkills = SKILL_ITEMS.filter((item) =>
+  TOOLS_DEVOPS_SKILL_NAMES.has(item.name)
+);
+const backendSkills = SKILL_ITEMS.filter(
+  (item) =>
+    !FRONTEND_SKILL_NAMES.has(item.name) &&
+    !TOOLS_DEVOPS_SKILL_NAMES.has(item.name)
+);
+
+export const SKILL_FOLDERS: SkillFolderDefinition[] = [
+  {
+    id: "frontend",
+    index: "01",
+    title: "Frontend",
+    countLabel: `${frontendSkills.length} skills`,
+    primaryColor: "#FFC27A",
+    backPocketColor: "#E5A95F",
+    flapGradient:
+      "linear-gradient(160deg, #FFD29D 0%, #FFC27A 60%, #EBA654 100%)",
+    inkColor: "#1F2227",
+    items: frontendSkills,
+  },
+  {
+    id: "backend",
+    index: "02",
+    title: "Backend",
+    countLabel: `${backendSkills.length} skills`,
+    primaryColor: "#E2541F",
+    backPocketColor: "#B83E12",
+    flapGradient:
+      "linear-gradient(160deg, #EE6B38 0%, #E2541F 60%, #C24314 100%)",
+    inkColor: "#FFF9F5",
+    items: backendSkills,
+  },
+  {
+    id: "tools-devops",
+    index: "03",
+    title: "Tools & DevOps",
+    countLabel: `${toolsDevopsSkills.length} tools`,
+    primaryColor: "#3D1308",
+    backPocketColor: "#250B04",
+    flapGradient:
+      "linear-gradient(160deg, #592011 0%, #3D1308 60%, #2A0C05 100%)",
+    inkColor: "#F6F2EE",
+    items: toolsDevopsSkills,
   },
 ];

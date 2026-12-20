@@ -106,28 +106,17 @@ export function Navbar() {
                 height={42}
                 priority
                 unoptimized
-                className="light-only h-10 w-auto select-none object-contain dark:hidden"
+                className="brand-lockup-light h-10 w-auto select-none object-contain dark:hidden"
               />
-              <span className="dark-only hidden items-center gap-3 dark:flex">
-                <span className="h-[42px] w-[42px] shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#18181B]">
-                  <Image
-                    src="/images/avatar.png"
-                    alt="Soumik Kar"
-                    width={42}
-                    height={42}
-                    priority
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-                <span className="flex flex-col">
-                  <span className="font-script text-[26px] font-bold leading-none text-[#FAFAFA]">
-                    Soumik Kar
-                  </span>
-                  <span className="mt-0.5 font-mono text-[11px] tracking-tight text-[#A1A1AA]">
-                    AI &amp; Full-Stack Engineer
-                  </span>
-                </span>
-              </span>
+              <Image
+                src="/images/brand-lockup-dark.svg"
+                alt="Soumik Kar — AI & Full-Stack Engineer"
+                width={260}
+                height={42}
+                priority
+                unoptimized
+                className="brand-lockup-dark hidden h-10 w-auto select-none object-contain dark:block"
+              />
             </Link>
           </div>
 
