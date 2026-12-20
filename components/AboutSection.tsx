@@ -48,16 +48,9 @@ export function AboutSection({
   const shouldReduceMotion = useReducedMotion();
   const [activeShowcase, setActiveShowcase] = useState<ShowcaseId>(null);
   const [slideIndex, setSlideIndex] = useState(0);
-  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
+  const [isInfiltrixPaused, setIsInfiltrixPaused] = useState(false);
   const [figmaSlide, setFigmaSlide] = useState(0);
   const [figmaDir, setFigmaDir] = useState<1 | -1>(1);
-
-  const goToSlide = (nextIdx: number, direction: 1 | -1) => {
-    setSlideDirection(direction);
-    setSlideIndex(
-      (nextIdx + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length,
-    );
-  };
 
   const goToFigmaSlide = (nextIdx: number, direction: 1 | -1) => {
     setFigmaDir(direction);
@@ -69,13 +62,21 @@ export function AboutSection({
   const handleSelectShowcase = (id: ShowcaseId) => {
     if (id === "infiltrix") {
       setSlideIndex(0);
-      setSlideDirection(1);
+      setIsInfiltrixPaused(false);
     } else if (id === "figma") {
       setFigmaSlide(0);
       setFigmaDir(1);
     }
     setActiveShowcase(id);
   };
+
+  useEffect(() => {
+    if (activeShowcase !== "infiltrix" || isInfiltrixPaused) return;
+    const timer = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % INFILTRIX_SLIDES.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [activeShowcase, isInfiltrixPaused]);
 
   useEffect(() => {
     if (!activeShowcase) return;
@@ -85,10 +86,8 @@ export function AboutSection({
         setActiveShowcase(null);
       } else if (activeShowcase === "infiltrix") {
         if (e.key === "ArrowRight") {
-          setSlideDirection(1);
           setSlideIndex((i) => (i + 1) % INFILTRIX_SLIDES.length);
         } else if (e.key === "ArrowLeft") {
-          setSlideDirection(-1);
           setSlideIndex(
             (i) => (i - 1 + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length,
           );
@@ -207,49 +206,39 @@ export function AboutSection({
                         className="object-contain"
                       />
 
-                      {/* Interactive Carousel Overlay — ONLY on the First Poster (Top-Left: x=152, y=487, 1080×1350) */}
-                      <div className="absolute left-[4%] top-[13.93%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[4px] bg-white shadow-md">
-                        <AnimatePresence mode="wait" custom={slideDirection}>
+                      {/* Auto-Cycling Crossfade Overlay — ONLY on the First Poster (Top-Left: x=152, y=487, 1080×1350) */}
+                      <div
+                        onMouseEnter={() => setIsInfiltrixPaused(true)}
+                        onMouseLeave={() => setIsInfiltrixPaused(false)}
+                        className="absolute left-[4%] top-[13.93%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[4px] bg-white shadow-md"
+                      >
+                        <AnimatePresence mode="sync">
                           <motion.div
                             key={slideIndex}
-                            custom={slideDirection}
                             initial={
                               shouldReduceMotion
                                 ? { opacity: 0 }
-                                : { opacity: 0, x: slideDirection * 18 }
+                                : { opacity: 0, scale: 1.035 }
                             }
-                            animate={{ opacity: 1, x: 0 }}
+                            animate={{ opacity: 1, scale: 1 }}
                             exit={
                               shouldReduceMotion
                                 ? { opacity: 0 }
-                                : { opacity: 0, x: slideDirection * -18 }
+                                : { opacity: 0, scale: 0.985 }
                             }
                             transition={{
-                              duration: shouldReduceMotion ? 0.1 : 0.2,
+                              duration: shouldReduceMotion ? 0.15 : 0.7,
+                              ease: [0.22, 1, 0.36, 1],
                             }}
-                            drag="x"
-                            dragConstraints={{ left: 0, right: 0 }}
-                            dragElastic={0.25}
-                            onDragEnd={(_, info) => {
-                              if (
-                                info.offset.x < -30 ||
-                                info.velocity.x < -300
-                              ) {
-                                goToSlide(slideIndex + 1, 1);
-                              } else if (
-                                info.offset.x > 30 ||
-                                info.velocity.x > 300
-                              ) {
-                                goToSlide(slideIndex - 1, -1);
-                              }
-                            }}
-                            className="relative h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+                            className="absolute inset-0"
                           >
                             <Image
                               src={INFILTRIX_SLIDES[slideIndex].src}
                               alt={`Infiltrix poster ${slideIndex + 1} of ${INFILTRIX_SLIDES.length} — ${INFILTRIX_SLIDES[slideIndex].title}`}
                               fill
                               priority
+                              quality={100}
+                              unoptimized
                               sizes="(max-width: 1024px) 30vw, 18vw"
                               draggable={false}
                               className="pointer-events-none select-none object-cover"
@@ -257,26 +246,8 @@ export function AboutSection({
                           </motion.div>
                         </AnimatePresence>
 
-                        {/* Prev / Next Buttons on Slot 1 Only */}
-                        <button
-                          type="button"
-                          aria-label="Previous slide"
-                          onClick={() => goToSlide(slideIndex - 1, -1)}
-                          className="absolute left-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white shadow transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          <ChevronLeft className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Next slide"
-                          onClick={() => goToSlide(slideIndex + 1, 1)}
-                          className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white shadow transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          <ChevronRight className="h-4 w-4" />
-                        </button>
-
-                        {/* Slide Counter */}
-                        <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/75 px-2 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-white tabular-nums">
+                        {/* Minimal Slide Counter */}
+                        <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-white backdrop-blur-sm tabular-nums">
                           {slideIndex + 1} / {INFILTRIX_SLIDES.length}
                         </span>
                       </div>

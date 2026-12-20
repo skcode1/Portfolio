@@ -84,26 +84,27 @@ export function AboutCreativeTechnical() {
   const [posterIndex, setPosterIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [infiltrixSlide, setInfiltrixSlide] = useState(0);
-  const [infiltrixDir, setInfiltrixDir] = useState<1 | -1>(1);
+  const [isInfiltrixPaused, setIsInfiltrixPaused] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(
     null
   );
 
   const openInfiltrixLightbox = () => {
     setInfiltrixSlide(0);
-    setInfiltrixDir(1);
+    setIsInfiltrixPaused(false);
     setLightbox({
       src: INFILTRIX_GRID_SRC,
       alt: "Infiltrix design grid — 6 launch posters",
     });
   };
 
-  const goInfiltrixSlide = (nextIdx: number, dir: 1 | -1) => {
-    setInfiltrixDir(dir);
-    setInfiltrixSlide(
-      (nextIdx + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length
-    );
-  };
+  useEffect(() => {
+    if (lightbox?.src !== INFILTRIX_GRID_SRC || isInfiltrixPaused) return;
+    const timer = setInterval(() => {
+      setInfiltrixSlide((prev) => (prev + 1) % INFILTRIX_SLIDES.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [lightbox, isInfiltrixPaused]);
 
   const prevPoster = () => {
     setDirection(-1);
@@ -128,10 +129,8 @@ export function AboutCreativeTechnical() {
         setLightbox(null);
       } else if (lightbox.src === INFILTRIX_GRID_SRC) {
         if (e.key === "ArrowRight") {
-          setInfiltrixDir(1);
           setInfiltrixSlide((i) => (i + 1) % INFILTRIX_SLIDES.length);
         } else if (e.key === "ArrowLeft") {
-          setInfiltrixDir(-1);
           setInfiltrixSlide(
             (i) => (i - 1 + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length
           );
@@ -387,40 +386,31 @@ export function AboutCreativeTechnical() {
                     className="object-contain"
                   />
 
-                  {/* Interactive Carousel Overlay — ONLY on the First Poster (Top-Left: x=152, y=487, 1080×1350) */}
-                  <div className="absolute left-[4%] top-[13.93%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[4px] bg-white shadow-md">
-                    <AnimatePresence mode="wait" custom={infiltrixDir}>
+                  {/* Auto-Cycling Crossfade Overlay — ONLY on the First Poster (Top-Left: x=152, y=487, 1080×1350) */}
+                  <div
+                    onMouseEnter={() => setIsInfiltrixPaused(true)}
+                    onMouseLeave={() => setIsInfiltrixPaused(false)}
+                    className="absolute left-[4%] top-[13.93%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[4px] bg-white shadow-md"
+                  >
+                    <AnimatePresence mode="sync">
                       <motion.div
                         key={infiltrixSlide}
-                        custom={infiltrixDir}
                         initial={
                           shouldReduceMotion
                             ? { opacity: 0 }
-                            : { opacity: 0, x: infiltrixDir * 18 }
+                            : { opacity: 0, scale: 1.035 }
                         }
-                        animate={{ opacity: 1, x: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
                         exit={
                           shouldReduceMotion
                             ? { opacity: 0 }
-                            : { opacity: 0, x: infiltrixDir * -18 }
+                            : { opacity: 0, scale: 0.985 }
                         }
                         transition={{
-                          duration: shouldReduceMotion ? 0.1 : 0.2,
+                          duration: shouldReduceMotion ? 0.15 : 0.7,
+                          ease: [0.22, 1, 0.36, 1],
                         }}
-                        drag="x"
-                        dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={0.25}
-                        onDragEnd={(_, info) => {
-                          if (info.offset.x < -30 || info.velocity.x < -300) {
-                            goInfiltrixSlide(infiltrixSlide + 1, 1);
-                          } else if (
-                            info.offset.x > 30 ||
-                            info.velocity.x > 300
-                          ) {
-                            goInfiltrixSlide(infiltrixSlide - 1, -1);
-                          }
-                        }}
-                        className="relative h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+                        className="absolute inset-0"
                       >
                         <Image
                           src={INFILTRIX_SLIDES[infiltrixSlide].src}
@@ -436,32 +426,8 @@ export function AboutCreativeTechnical() {
                       </motion.div>
                     </AnimatePresence>
 
-                    {/* Prev / Next Buttons on Slot 1 Only */}
-                    <button
-                      type="button"
-                      aria-label="Previous Infiltrix slide"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        goInfiltrixSlide(infiltrixSlide - 1, -1);
-                      }}
-                      className="absolute left-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white shadow transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next Infiltrix slide"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        goInfiltrixSlide(infiltrixSlide + 1, 1);
-                      }}
-                      className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white shadow transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-
-                    {/* Slide Counter Pill */}
-                    <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/75 px-2 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-white tabular-nums">
+                    {/* Minimal Slide Counter Pill */}
+                    <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[9.5px] font-semibold leading-none text-white backdrop-blur-sm tabular-nums">
                       {infiltrixSlide + 1} / {INFILTRIX_SLIDES.length}
                     </span>
                   </div>
