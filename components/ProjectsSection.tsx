@@ -50,7 +50,7 @@ export function ProjectsSection() {
               id="folder-index-heading"
               className="type-h2 mt-2 text-[var(--fg)]"
             >
-              Folder Index.
+              All projects.
             </h2>
           </div>
 
@@ -77,7 +77,7 @@ export function ProjectsSection() {
                   >
                     {active && (
                       <motion.span
-                        layoutId="projectsFilterPill"
+                        layoutId="projectFilterPill"
                         transition={
                           shouldReduceMotion
                             ? { duration: 0 }

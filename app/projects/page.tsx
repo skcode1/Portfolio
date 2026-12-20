@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PROFILE } from "@/data/profile";
-import { FLAGSHIP_PROJECTS } from "@/data/projects";
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { ProjectsEditorialBand } from "@/components/ProjectsEditorialBand";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { Archive } from "@/components/Archive";
 
@@ -12,41 +11,12 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const flagshipProjects = FLAGSHIP_PROJECTS.slice(0, 5);
-
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      {/* Page Header */}
-      <header className="mx-auto max-w-[1440px] px-[5%] pb-8 pt-12 sm:px-10 sm:pt-16 lg:px-[72px] xl:px-[96px]">
-        <p className="type-mono-label text-[var(--accent)]">
-          Engineering Portfolio · 2026
-        </p>
-        <h1 className="type-display mt-3 max-w-[16ch] text-[var(--fg)]">
-          Projects &amp; Systems.
-        </h1>
-        <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">
-          Production AI pipelines, distributed backends, and engineering
-          experiments.
-        </p>
-      </header>
+      {/* Top Editorial Header + 2-Grid Outcome Comparison + Alternating Ledger */}
+      <ProjectsEditorialBand />
 
-      {/* Band 1: 2-Column Flagship Case Studies */}
-      <section
-        aria-label="Flagship Case Studies"
-        className="mx-auto max-w-[1440px] px-[5%] pb-16 pt-4 sm:px-10 sm:pb-20 lg:px-[72px] xl:px-[96px]"
-      >
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {flagshipProjects.map((project, index) => (
-            <CaseStudyCard
-              key={project.slug}
-              project={project}
-              className={index === 0 ? "lg:col-span-2" : ""}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Band 2: Filterable 6-Card Dynamic Notched Folder Index */}
+      {/* Interactive 6-Card Dynamic Notched Folder Grid */}
       <ProjectsSection />
 
       {/* Lighter Engineering Archive List */}
