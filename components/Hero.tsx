@@ -96,7 +96,9 @@ export function Hero() {
           {/* Right Column */}
           <div className="flex items-center justify-center lg:col-span-6 lg:justify-end xl:col-span-6">
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+              initial={
+                shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }
+              }
               animate={
                 shouldReduceMotion
                   ? { opacity: 1, y: 0 }
@@ -125,14 +127,24 @@ export function Hero() {
                 className="hero-portrait-glow pointer-events-none absolute inset-[-12%] rounded-full opacity-90 blur-3xl"
               />
 
-              {/* Portrait placed directly on the background with subtle warm tint in dark mode */}
+              {/* Light Mode Portrait (unchanged) */}
               <Image
                 src="/images/hero-portrait.png"
                 alt="Charcoal pencil sketch portrait of Soumik Kar"
                 width={960}
                 height={1120}
                 priority
-                className="hero-portrait-img relative z-10 h-auto max-h-[76dvh] w-full object-contain mix-blend-multiply"
+                className="relative z-10 h-auto max-h-[76dvh] w-full object-contain mix-blend-multiply dark:hidden"
+              />
+
+              {/* Dark Mode Portrait (White-Pencil Sketch) */}
+              <Image
+                src="/images/White-Pencil Portrait of a Confident Gentleman.png"
+                alt="White-pencil sketch portrait of Soumik Kar"
+                width={960}
+                height={1120}
+                priority
+                className="hero-portrait-img relative z-10 hidden h-auto max-h-[76dvh] w-full object-contain dark:block"
               />
             </motion.div>
           </div>
