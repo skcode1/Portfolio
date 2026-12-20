@@ -17,12 +17,11 @@ export const EXPERIENCE: ExperienceRole[] = [
     source: "Verified experience record — Infiltrix",
   },
   {
-    period: "May 2026 – Present",
+    period: "May 2026 – Dec 2026",
     role: "Google Student Ambassador",
     organization: "Google SRM Ramapuram",
     description:
       "Delivered workshops, tutorials and product trials on Gemini, Veo and Gemini Nano for building RAG and agentic AI apps. Curated monthly highlights on AI market trends.",
-    current: true,
     source: "Verified experience record — Google SRM Ramapuram",
   },
   {
@@ -42,12 +41,11 @@ export const EXPERIENCE: ExperienceRole[] = [
     source: "Verified experience record — Open Source Connect Global",
   },
   {
-    period: "Dec 2025 – Present",
+    period: "Dec 2025 – Dec 2026",
     role: "Member",
     organization: "GeeksforGeeks SRM RMP",
     description:
       "Practised data structures, algorithms and competitive programming; supported organising coding contests and workshops.",
-    current: true,
     source: "Verified experience record — GeeksforGeeks SRM RMP",
   },
   {
