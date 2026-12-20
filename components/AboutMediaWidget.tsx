@@ -193,9 +193,6 @@ export function AboutMediaWidget() {
   >(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
-  const [infiltrixView, setInfiltrixView] = useState<"carousel" | "overview">(
-    "carousel"
-  );
 
   const active = TRACKS[activeIndex];
 
@@ -210,7 +207,6 @@ export function AboutMediaWidget() {
     if (id === "infiltrix") {
       setSlideIndex(0);
       setSlideDirection(1);
-      setInfiltrixView("carousel");
     }
     setActiveShowcase(id);
   };
@@ -248,16 +244,10 @@ export function AboutMediaWidget() {
   useEffect(() => {
     if (!activeShowcase) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveShowcase(null);
-      } else if (
-        activeShowcase === "infiltrix" &&
-        infiltrixView === "carousel"
-      ) {
+      } else if (activeShowcase === "infiltrix") {
         if (e.key === "ArrowRight") {
           setSlideDirection(1);
           setSlideIndex((i) => (i + 1) % INFILTRIX_SLIDES.length);
@@ -272,10 +262,9 @@ export function AboutMediaWidget() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeShowcase, infiltrixView]);
+  }, [activeShowcase]);
 
   const selectTrack = (index: number, openPreview = true) => {
     setActiveIndex(index);
@@ -295,9 +284,12 @@ export function AboutMediaWidget() {
 
   const progressPct = Math.min(100, (elapsed / active.durationSec) * 100);
   const spinning = isPlaying && !shouldReduceMotion;
+  const nextSlideIndex = (slideIndex + 1) % INFILTRIX_SLIDES.length;
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between gap-2 bg-transparent">
+    <div className="relative flex h-full w-full flex-col gap-2 bg-transparent">
+      {/* Player shell keeps exact natural height (matches bio card when closed, never stretches when sheet pops out) */}
+      <div className="flex flex-1 flex-col justify-between gap-2">
       {/* Unified Zero-Gap Container sitting directly on the page background */}
       <div className="relative z-10 flex flex-1 flex-col overflow-hidden rounded-[20px] border border-black/10 bg-transparent shadow-[0_12px_30px_rgba(0,0,0,0.10)] dark:border-white/20 dark:shadow-[0_16px_38px_rgba(0,0,0,0.65)] dark:ring-1 dark:ring-white/10">
         {/* TIER 1: Top Frosted Glass Panel */}
@@ -689,284 +681,247 @@ export function AboutMediaWidget() {
         </div>
         <Volume2 aria-hidden="true" className="h-4 w-4 shrink-0" />
       </div>
+      </div>
 
-      {/* Animated Showcase Overlay: Vastos Brand Board & Infiltrix 6-Slide Carousel / Overview */}
+      {/* Non-Blocking Side-by-Side Pop-Out Sheet: Vastos Brand Board & Infiltrix Inline Dual-Slot Carousel */}
       <AnimatePresence>
         {activeShowcase && (
           <motion.div
-            key="showcase-overlay"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="media-showcase-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0.1 : 0.2 }}
-            onClick={() => setActiveShowcase(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm lg:p-8"
+            key={activeShowcase}
+            role="region"
+            aria-label={
+              activeShowcase === "vastos"
+                ? "Vastos Brand and Carousel showcase sheet"
+                : "Infiltrix Design Base interactive carousel sheet"
+            }
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: -24, scale: 0.94, rotate: -1 }
+            }
+            animate={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: -20, scale: 0.95, rotate: -1 }
+            }
+            transition={{ type: "spring", stiffness: 340, damping: 26 }}
+            style={{ willChange: "transform, opacity" }}
+            className="relative z-40 mt-2 w-full rounded-[16px] border border-black/15 bg-white p-3 shadow-[0_18px_38px_rgba(0,0,0,0.20)] transform-gpu dark:border-white/15 dark:bg-[#18181C] lg:self-end lg:w-[440px] lg:max-w-[calc(100vw-3rem)] min-[2180px]:absolute min-[2180px]:left-[calc(100%+16px)] min-[2180px]:top-0 min-[2180px]:mt-0 min-[2180px]:self-auto min-[2180px]:w-[440px]"
           >
-            <motion.div
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: 40, scale: 0.94 }
-              }
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: 40, scale: 0.95 }
-              }
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90dvh] w-full max-w-[700px] flex-col gap-3 overflow-y-auto rounded-[22px] border border-white/30 bg-[#ECEBE6]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.38)] backdrop-blur-xl dark:border-white/15 dark:bg-[#141418]/95 sm:p-5"
-            >
-              {/* Top Header */}
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5A3A22] dark:text-[#C08B63]">
-                    {activeShowcase === "vastos"
-                      ? "Instagram Carousel · Brand Showcase"
-                      : "Design Base · Interactive 6-Slide Carousel"}
-                  </p>
-                  <h3
-                    id="media-showcase-title"
-                    className="font-sans text-[18px] font-bold leading-snug text-[#1A1918] dark:text-[#F6F6F4]"
-                  >
-                    {activeShowcase === "vastos"
-                      ? "Vastos — Brand & Posts"
-                      : "Infiltrix — Launch Series"}
-                  </h3>
+            {/* Compact Header + Close Button */}
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#F2E0C7]/80">
+                  {activeShowcase === "vastos"
+                    ? "Vastos · Brand & Carousel"
+                    : "Infiltrix · Design Base"}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close sheet"
+                onClick={() => setActiveShowcase(null)}
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/10 bg-[#ECEBE6] text-[#1A1918] transition-colors hover:bg-[#DFD7CE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            {/* VASTOS: Clean Pop-Out Brand Board Sheet */}
+            {activeShowcase === "vastos" && (
+              <div className="relative aspect-[3823/2946] w-full overflow-hidden rounded-[10px] border border-black/10 bg-white">
+                <Image
+                  src={VASTOS_SHOWCASE_SRC}
+                  alt="Vastos Brand Board and Posts"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 92vw, 420px"
+                  className="object-contain p-1"
+                />
+              </div>
+            )}
+
+            {/* INFILTRIX: Group 3016501.png Grid + Inline Carousel on First & Second Poster Slots */}
+            {activeShowcase === "infiltrix" && (
+              <div className="flex flex-col gap-2">
+                <div className="relative w-full overflow-hidden rounded-[10px] border border-black/10 bg-[#9C9C9C]">
+                  {/* Base Full Overview Image (Group 3016501.png: 3802x3495) */}
+                  <div className="relative aspect-[3802/3495] w-full">
+                    <Image
+                      src={INFILTRIX_OVERVIEW_SRC}
+                      alt="Infiltrix Overview Grid"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 92vw, 420px"
+                      className="object-cover"
+                    />
+
+                    {/* INLINE CAROUSEL OVERLAY: Slot 1 (exact x=152, y=487, 1080x1350 in 3802x3495) */}
+                    <div className="absolute left-[4%] top-[13.93%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[3px] bg-white shadow-sm">
+                      <AnimatePresence mode="wait" custom={slideDirection}>
+                        <motion.div
+                          key={slideIndex}
+                          custom={slideDirection}
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, x: slideDirection * 18 }
+                          }
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, x: slideDirection * -18 }
+                          }
+                          transition={{ duration: shouldReduceMotion ? 0.1 : 0.22 }}
+                          drag="x"
+                          dragConstraints={{ left: 0, right: 0 }}
+                          dragElastic={0.25}
+                          onDragEnd={(_, info) => {
+                            if (info.offset.x < -30 || info.velocity.x < -300) {
+                              goToSlide(slideIndex + 1, 1);
+                            } else if (
+                              info.offset.x > 30 ||
+                              info.velocity.x > 300
+                            ) {
+                              goToSlide(slideIndex - 1, -1);
+                            }
+                          }}
+                          className="relative h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+                        >
+                          <Image
+                            src={INFILTRIX_SLIDES[slideIndex].src}
+                            alt={`Infiltrix poster ${slideIndex + 1} of ${INFILTRIX_SLIDES.length} — ${INFILTRIX_SLIDES[slideIndex].title}`}
+                            fill
+                            priority
+                            sizes="130px"
+                            draggable={false}
+                            className="pointer-events-none select-none object-cover"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+
+                      {/* Prev / Next Controls right on Slot 1 */}
+                      <button
+                        type="button"
+                        aria-label="Previous slide"
+                        onClick={() => goToSlide(slideIndex - 1, -1)}
+                        className="absolute left-1 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next slide"
+                        onClick={() => goToSlide(slideIndex + 1, 1)}
+                        className="absolute right-1 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      >
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
+
+                      {/* Compact Slide Number Pill */}
+                      <span className="absolute bottom-1 right-1 rounded-full bg-black/70 px-1.5 py-0.5 font-mono text-[8px] font-semibold leading-none text-white tabular-nums">
+                        {slideIndex + 1}/{INFILTRIX_SLIDES.length}
+                      </span>
+                    </div>
+
+                    {/* INLINE CAROUSEL OVERLAY: Slot 2 (exact x=1369, y=494, 1080x1350 in 3802x3495) */}
+                    <div className="absolute left-[36.01%] top-[14.13%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[3px] bg-black shadow-sm">
+                      <AnimatePresence mode="wait" custom={slideDirection}>
+                        <motion.div
+                          key={nextSlideIndex}
+                          custom={slideDirection}
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, x: slideDirection * 18 }
+                          }
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, x: slideDirection * -18 }
+                          }
+                          transition={{ duration: shouldReduceMotion ? 0.1 : 0.22 }}
+                          drag="x"
+                          dragConstraints={{ left: 0, right: 0 }}
+                          dragElastic={0.25}
+                          onDragEnd={(_, info) => {
+                            if (info.offset.x < -30 || info.velocity.x < -300) {
+                              goToSlide(slideIndex + 1, 1);
+                            } else if (
+                              info.offset.x > 30 ||
+                              info.velocity.x > 300
+                            ) {
+                              goToSlide(slideIndex - 1, -1);
+                            }
+                          }}
+                          className="relative h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+                        >
+                          <Image
+                            src={INFILTRIX_SLIDES[nextSlideIndex].src}
+                            alt={`Infiltrix poster ${nextSlideIndex + 1} of ${INFILTRIX_SLIDES.length} — ${INFILTRIX_SLIDES[nextSlideIndex].title}`}
+                            fill
+                            priority
+                            sizes="130px"
+                            draggable={false}
+                            className="pointer-events-none select-none object-cover"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+
+                      {/* Prev / Next Controls right on Slot 2 */}
+                      <button
+                        type="button"
+                        aria-label="Previous slide"
+                        onClick={() => goToSlide(slideIndex - 1, -1)}
+                        className="absolute left-1 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next slide"
+                        onClick={() => goToSlide(slideIndex + 1, 1)}
+                        className="absolute right-1 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-black/65 text-white transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      >
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
+
+                      {/* Compact Slide Number Pill */}
+                      <span className="absolute bottom-1 right-1 rounded-full bg-black/70 px-1.5 py-0.5 font-mono text-[8px] font-semibold leading-none text-white tabular-nums">
+                        {nextSlideIndex + 1}/{INFILTRIX_SLIDES.length}
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
-                  {activeShowcase === "infiltrix" && (
-                    <div
-                      role="tablist"
-                      aria-label="Infiltrix view mode"
-                      className="flex items-center rounded-full border border-[#5A3A22]/15 bg-white/70 p-0.5 dark:border-white/15 dark:bg-white/10"
-                    >
+                {/* Compact Caption + Dot Indicators */}
+                <div className="flex items-center justify-between gap-2 px-0.5">
+                  <p className="min-w-0 truncate font-sans text-[11px] font-medium text-[#1A1918]/80 dark:text-[#F6F6F4]/80">
+                    {INFILTRIX_SLIDES[slideIndex].title}
+                  </p>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {INFILTRIX_SLIDES.map((slide, idx) => (
                       <button
+                        key={slide.src}
                         type="button"
-                        role="tab"
-                        aria-selected={infiltrixView === "carousel"}
-                        onClick={() => setInfiltrixView("carousel")}
-                        className={`rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                          infiltrixView === "carousel"
-                            ? "bg-[#5A3A22] text-[#F6F2EE] dark:bg-[#C08B63] dark:text-[#09090B]"
-                            : "text-[#5A3A22]/80 hover:text-[#1A1918] dark:text-[#DFD7CE]/80 dark:hover:text-white"
+                        aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
+                        onClick={() =>
+                          goToSlide(idx, idx >= slideIndex ? 1 : -1)
+                        }
+                        className={`h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                          idx === slideIndex
+                            ? "w-4 bg-[#5A3A22] dark:bg-[#C08B63]"
+                            : "w-1.5 bg-[#5A3A22]/30 hover:bg-[#5A3A22]/60 dark:bg-white/25 dark:hover:bg-white/45"
                         }`}
-                      >
-                        Slides
-                      </button>
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={infiltrixView === "overview"}
-                        onClick={() => setInfiltrixView("overview")}
-                        className={`rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
-                          infiltrixView === "overview"
-                            ? "bg-[#5A3A22] text-[#F6F2EE] dark:bg-[#C08B63] dark:text-[#09090B]"
-                            : "text-[#5A3A22]/80 hover:text-[#1A1918] dark:text-[#DFD7CE]/80 dark:hover:text-white"
-                        }`}
-                      >
-                        Overview
-                      </button>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    aria-label="Close showcase"
-                    onClick={() => setActiveShowcase(null)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-white/80 text-[#1A1918] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
-
-              {/* VASTOS: Animated Brand Board Showcase */}
-              {activeShowcase === "vastos" && (
-                <motion.div
-                  initial={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0.1 : 0.3 }}
-                  className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-inner dark:border-white/10 dark:bg-[#0D0D10]"
-                >
-                  <Image
-                    src={VASTOS_SHOWCASE_SRC}
-                    alt="Vastos Brand Board and Instagram Carousels"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 92vw, 660px"
-                    className="object-contain p-1"
-                  />
-                </motion.div>
-              )}
-
-              {/* INFILTRIX: Functional Swipeable 6-Slide Carousel OR Overview Grid */}
-              {activeShowcase === "infiltrix" && (
-                <div className="flex flex-col gap-3">
-                  <AnimatePresence mode="wait">
-                    {infiltrixView === "overview" ? (
-                      <motion.div
-                        key="infiltrix-overview"
-                        initial={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, y: 10 }
-                        }
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, y: -10 }
-                        }
-                        transition={{ duration: shouldReduceMotion ? 0.1 : 0.25 }}
-                        className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border border-black/10 bg-white shadow-inner dark:border-white/10 dark:bg-[#0D0D10]"
-                      >
-                        <Image
-                          src={INFILTRIX_OVERVIEW_SRC}
-                          alt="Infiltrix Launch Series overview grid"
-                          fill
-                          priority
-                          sizes="(max-width: 768px) 92vw, 660px"
-                          className="object-contain p-1"
-                        />
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="infiltrix-carousel"
-                        initial={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, y: 10 }
-                        }
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, y: -10 }
-                        }
-                        transition={{ duration: shouldReduceMotion ? 0.1 : 0.25 }}
-                        className="flex flex-col gap-3"
-                      >
-                        {/* Swipeable Carousel Viewport */}
-                        <div className="relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-[16px] border border-black/10 bg-white shadow-lg dark:border-white/15 dark:bg-[#0D0D10]">
-                          <AnimatePresence mode="wait" custom={slideDirection}>
-                            <motion.div
-                              key={slideIndex}
-                              custom={slideDirection}
-                              initial={
-                                shouldReduceMotion
-                                  ? { opacity: 0 }
-                                  : { opacity: 0, x: slideDirection * 56 }
-                              }
-                              animate={{ opacity: 1, x: 0 }}
-                              exit={
-                                shouldReduceMotion
-                                  ? { opacity: 0 }
-                                  : { opacity: 0, x: slideDirection * -56 }
-                              }
-                              transition={{
-                                type: "spring",
-                                stiffness: 320,
-                                damping: 28,
-                              }}
-                              drag="x"
-                              dragConstraints={{ left: 0, right: 0 }}
-                              dragElastic={0.25}
-                              onDragEnd={(_, info) => {
-                                if (
-                                  info.offset.x < -60 ||
-                                  info.velocity.x < -400
-                                ) {
-                                  goToSlide(slideIndex + 1, 1);
-                                } else if (
-                                  info.offset.x > 60 ||
-                                  info.velocity.x > 400
-                                ) {
-                                  goToSlide(slideIndex - 1, -1);
-                                }
-                              }}
-                              className="relative h-full w-full cursor-grab touch-pan-y select-none active:cursor-grabbing will-change-transform transform-gpu"
-                            >
-                              <Image
-                                src={INFILTRIX_SLIDES[slideIndex].src}
-                                alt={`Infiltrix carousel slide ${slideIndex + 1} of ${INFILTRIX_SLIDES.length} — ${INFILTRIX_SLIDES[slideIndex].title}`}
-                                fill
-                                priority
-                                sizes="(max-width: 768px) 88vw, 380px"
-                                className="pointer-events-none select-none object-contain"
-                                draggable={false}
-                              />
-                            </motion.div>
-                          </AnimatePresence>
-
-                          {/* Left / Right Swipe Buttons */}
-                          <button
-                            type="button"
-                            aria-label="Previous slide"
-                            onClick={() => goToSlide(slideIndex - 1, -1)}
-                            className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/85 text-[#1A1918] shadow-md backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                          >
-                            <ChevronLeft className="h-5 w-5" />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="Next slide"
-                            onClick={() => goToSlide(slideIndex + 1, 1)}
-                            className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/85 text-[#1A1918] shadow-md backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                          >
-                            <ChevronRight className="h-5 w-5" />
-                          </button>
-
-                          {/* Slide Counter Pill */}
-                          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white tabular-nums">
-                            {slideIndex + 1} / {INFILTRIX_SLIDES.length}
-                          </span>
-                        </div>
-
-                        {/* Caption + Dot Indicators + Swipe Hint */}
-                        <div className="flex flex-col items-center gap-2">
-                          <p className="text-center font-sans text-xs font-medium text-[#1A1918]/85 dark:text-[#F6F6F4]/85">
-                            {INFILTRIX_SLIDES[slideIndex].title}
-                          </p>
-                          <div className="flex items-center justify-center gap-2">
-                            {INFILTRIX_SLIDES.map((slide, idx) => (
-                              <button
-                                key={slide.src}
-                                type="button"
-                                aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
-                                onClick={() =>
-                                  goToSlide(idx, idx >= slideIndex ? 1 : -1)
-                                }
-                                className={`h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
-                                  idx === slideIndex
-                                    ? "w-6 bg-[#5A3A22] dark:bg-[#C08B63]"
-                                    : "w-2 bg-[#5A3A22]/30 hover:bg-[#5A3A22]/60 dark:bg-white/25 dark:hover:bg-white/45"
-                                }`}
-                              />
-                            ))}
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => goToSlide(slideIndex + 1, 1)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#5A3A22]/15 bg-white/60 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#5A3A22] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/10 dark:text-[#F2E0C7] dark:hover:bg-white/20"
-                          >
-                            Swipe / Next
-                            <ChevronRight className="h-3 w-3" />
-                          </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )}
-            </motion.div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

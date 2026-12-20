@@ -25,7 +25,7 @@ export function AboutSection({
 
       {/* Top 2-Column Bento: Bio Card (left 8 cols) + CD Player Widget (right 4 cols) */}
       <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-        <div className="relative aspect-[850/512] w-full overflow-hidden rounded-[20px] border border-black/5 bg-[#F4F1EC] shadow-[0_10px_28px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#141418] lg:col-span-8">
+        <div className="relative aspect-[850/512] w-full self-start overflow-hidden rounded-[20px] border border-black/5 bg-[#F4F1EC] shadow-[0_10px_28px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#141418] lg:col-span-8">
           <Image
             src="/images/Group 20.png"
             alt="Soumik Kar sketch portrait and bio — Chennai, Tamil Nadu, India"
