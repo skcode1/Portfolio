@@ -31,7 +31,7 @@ export function applyThemePreference(pref: ThemePreference): void {
   if (themeMeta) {
     themeMeta.setAttribute(
       "content",
-      resolved === "dark" ? "#181A1F" : "#ECEBE6"
+      resolved === "dark" ? "#09090B" : "#ECEBE6"
     );
   }
   window.dispatchEvent(
@@ -85,13 +85,13 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className={`relative h-[42px] w-[42px] shrink-0 overflow-hidden rounded-full transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] ${
-        isDark ? "bg-[#ECEBE6]" : "bg-[#222428]"
+        isDark ? "bg-[#FAFAFA]" : "bg-[#222428]"
       }`}
     >
       <span
         className={`absolute inset-[2px] flex translate-x-[3px] -translate-y-[1px] items-center justify-center rounded-full transition-colors duration-200 ${
           isDark
-            ? "bg-[#222428] text-[#ECEBE6] shadow-[inset_0_-3px_3px_rgba(255,255,255,0.16)]"
+            ? "bg-[#18181B] text-[#FAFAFA] shadow-[inset_0_-3px_3px_rgba(255,255,255,0.14)]"
             : "bg-[#ECEBE6] text-[#111111] shadow-[inset_0_-3px_3px_rgba(90,58,34,0.45)]"
         }`}
       >

@@ -23,6 +23,7 @@ export interface FlagshipProject {
   slug: string;
   number: "01" | "02" | "03" | "04" | "05";
   title: string;
+  eyebrowOutcome: string;
   summary: string;
   tags: string[];
   links: ProjectLink[];
@@ -42,6 +43,9 @@ export interface FlagshipProject {
 export interface ArchiveProject {
   title: string;
   summary: string;
+  domain: string;
+  stackTags: string[];
+  detail: string;
   href: string;
   source: string;
 }
@@ -51,6 +55,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     slug: "clarify-ai",
     number: "01",
     title: "Clarify AI",
+    eyebrowOutcome: "< 50 MB RUNTIME · < 2 GB PEAK RAM ON 4K",
     summary: "Local-first AI image super-resolution and enhancement.",
     tags: [
       "Python",
@@ -155,6 +160,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     slug: "maritime-oil-spill",
     number: "02",
     title: "MariScope",
+    eyebrowOutcome: "4-STAGE SAR + LAGRANGIAN RK2 + AIS ATTRIBUTION",
     summary:
       "Automated SAR slick segmentation and Lagrangian vessel attribution pipeline.",
     tags: [
@@ -251,6 +257,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     slug: "equiscale",
     number: "03",
     title: "EquiScale (DevTrails)",
+    eyebrowOutcome: "TOP 100 OF 4,400+ TEAMS · GUIDEWIRE DEVTRAILS",
     summary: "AI-powered parametric insurance for gig workers.",
     tags: [
       "Python",
@@ -335,6 +342,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     slug: "nldb-engine",
     number: "04",
     title: "NLDB Engine",
+    eyebrowOutcome: "SHA-256 LOCK-FREE HITL · AST + REGEX GUARDRAILS",
     summary: "Cryptographic natural-language database interface.",
     tags: [
       "Python",
@@ -426,6 +434,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     slug: "enterprise-logistics",
     number: "05",
     title: "VIREX LOGI",
+    eyebrowOutcome: "MONTE CARLO ETA · OSRM + SPRING BOOT CORE",
     summary:
       "Unified supply-chain telemetry, geospatial dispatch, and probabilistic ETA engine.",
     tags: [
@@ -511,36 +520,60 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
     title: "SymphonyForge",
     summary: "Applied AI",
+    domain: "Applied AI",
+    stackTags: ["Python", "Applied AI"],
+    detail:
+      "Applied AI exploration project focused on structured orchestration and deterministic workflow execution.",
     href: "https://github.com/skcode1",
     source: "Verified GitHub portfolio index (skcode1)",
   },
   {
     title: "Utility-Belt",
     summary: "Python automation utilities",
+    domain: "Automation",
+    stackTags: ["Python", "CLI", "Scripting"],
+    detail:
+      "Reusable Python automation scripts built to remove repetitive local developer tasks.",
     href: "https://github.com/skcode1",
     source: "Verified GitHub portfolio index (skcode1)",
   },
   {
     title: "Logistics-Management",
     summary: "DBMS schema design",
+    domain: "Databases",
+    stackTags: ["MySQL", "MariaDB", "DBMS"],
+    detail:
+      "Normalized relational schema and transaction design for multi-category inventory and shipment tracking.",
     href: "https://github.com/skcode1",
     source: "Verified GitHub portfolio index (skcode1)",
   },
   {
     title: "JavaFX setup guide",
     summary: "JDK 24 and OpenJFX",
+    domain: "Systems & Tooling",
+    stackTags: ["Java", "JDK 24", "OpenJFX", "Maven"],
+    detail:
+      "Reproducible setup documentation for configuring JDK 24 alongside OpenJFX desktop toolchains.",
     href: "https://github.com/skcode1",
     source: "Verified GitHub portfolio index (skcode1)",
   },
   {
     title: "NXTGEN'26 hackathon platform",
     summary: "Event platform with 18 sections",
+    domain: "Frontend",
+    stackTags: ["React.js", "Tailwind CSS", "Responsive UI"],
+    detail:
+      "Full event platform comprising 18 structured sections built for NXTGEN'26.",
     href: "https://github.com/skcode1",
     source: "Verified GitHub portfolio index (skcode1)",
   },
   {
     title: "Plagiarism Checker",
     summary: "Longest Common Subsequence (LCS)",
+    domain: "Algorithms",
+    stackTags: ["Algorithms", "LCS", "Dynamic Programming"],
+    detail:
+      "Text similarity analyzer implemented using Longest Common Subsequence (LCS) dynamic programming.",
     href: "https://github.com/skcode1",
     source: "Verified GitHub portfolio index (skcode1)",
   },

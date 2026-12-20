@@ -33,7 +33,7 @@ export function LocationClockPills() {
       {/* Location Pill */}
       <div className="tactile-amatic-pill select-none">
         <span aria-hidden="true" className="tactile-amatic-dot" />
-        <span className="font-amatic text-[22px] font-bold uppercase leading-none tracking-[0.05em] text-[#111111]">
+        <span className="font-amatic text-[22px] font-bold uppercase leading-none tracking-[0.05em] text-[var(--fg)]">
           CHENNAI, TAMIL NADU, INDIA
         </span>
         <span aria-hidden="true" className="tactile-amatic-dot" />
@@ -47,7 +47,7 @@ export function LocationClockPills() {
         <span aria-hidden="true" className="tactile-amatic-dot" />
         <time
           suppressHydrationWarning
-          className="min-w-[68px] text-center font-amatic text-[22px] font-bold leading-none tracking-[0.05em] text-[#111111] tabular-nums"
+          className="min-w-[68px] text-center font-amatic text-[22px] font-bold leading-none tracking-[0.05em] text-[var(--fg)] tabular-nums"
         >
           {time}
         </time>

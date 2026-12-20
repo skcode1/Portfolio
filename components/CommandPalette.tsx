@@ -244,9 +244,9 @@ export function CommandPalette() {
         id: "theme-dark",
         group: "Switch",
         label: "Theme: Dark",
-        hint: "Warm charcoal ground",
+        hint: "Obsidian graphite ground",
         shortcut: "T D",
-        keywords: "theme dark night mode",
+        keywords: "theme dark night mode obsidian",
         action: () => {
           applyThemePreference("dark");
           closeDialog();

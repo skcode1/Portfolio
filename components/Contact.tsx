@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, Mail, Send } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CopyButton } from "@/components/CopyButton";
 
@@ -83,7 +83,7 @@ export function Contact() {
           });
         }
         setServerError(
-          data.error || "Failed to send message. Please email directly.",
+          data.error || "Failed to send message. Please email directly."
         );
         setStatus("error");
         return;
@@ -105,44 +105,41 @@ export function Contact() {
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="mx-auto max-w-[1120px] scroll-mt-24 border-t border-[var(--border-subtle)] px-6 py-16 sm:py-20"
+        className="mx-auto max-w-[1340px] scroll-mt-24 border-t border-[var(--line)] px-8 py-16 sm:py-20 lg:px-14"
       >
         <div className="mb-10">
-          <p className="type-mono-label text-muted">Get in Touch</p>
-          <h2 id="contact-heading" className="type-h2 mt-2 text-fg">
+          <p className="type-mono-label text-[var(--muted)]">Get in Touch</p>
+          <h2 id="contact-heading" className="type-h2 mt-2 text-[var(--fg)]">
             Contact
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Direct Channels */}
-          <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-card lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:p-8 lg:col-span-5">
             <div>
-              <h3 className="type-h3 text-fg">Direct channels</h3>
-              <p className="mt-2 text-sm text-muted">
+              <h3 className="type-h3 text-[var(--fg)]">Direct channels</h3>
+              <p className="mt-2 text-sm text-[var(--muted)]">
                 {PROFILE.status}. Fastest response via email or LinkedIn.
               </p>
 
-              <div className="mt-6 rounded-tag border border-line bg-surface-2 p-4">
-                <div className="type-mono-label flex items-center gap-1.5 text-muted">
+              <div className="mt-6 space-y-3">
+                <div className="type-mono-label flex items-center gap-1.5 text-[var(--muted)]">
                   <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Email</span>
+                  <span>One-click email copy</span>
                 </div>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="font-mono text-sm text-fg transition-colors hover:text-accent"
-                  >
-                    {PROFILE.email}
-                  </a>
-                  <CopyButton value={PROFILE.email} label="Copy" />
-                </div>
+                <CopyButton
+                  variant="tactile"
+                  value={PROFILE.email}
+                  label={PROFILE.email}
+                  copiedLabel="Copied to clipboard"
+                />
               </div>
             </div>
 
-            <div className="mt-8 border-t border-line pt-5">
-              <div className="type-mono-label text-muted">Links</div>
-              <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
+            <div className="mt-8 border-t border-[var(--line)] pt-5">
+              <div className="type-mono-label text-[var(--muted)]">Links</div>
+              <ul className="mt-3 grid grid-cols-2 gap-2.5 text-sm">
                 {[
                   PROFILE.links.github,
                   PROFILE.links.linkedin,
@@ -154,7 +151,7 @@ export function Contact() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-fg transition-colors hover:text-accent"
+                      className="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg)] transition-colors hover:text-[var(--accent)]"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight
@@ -169,7 +166,7 @@ export function Contact() {
                     href={PROFILE.resumePath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-accent transition-opacity hover:opacity-80"
+                    className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--accent)] transition-opacity hover:opacity-80"
                   >
                     <span>Resume PDF</span>
                     <ArrowUpRight
@@ -183,7 +180,7 @@ export function Contact() {
           </div>
 
           {/* Validated Form */}
-          <div className="rounded-card border border-line bg-surface p-6 shadow-card lg:col-span-7">
+          <div className="rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:p-8 lg:col-span-7">
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {/* Honeypot field hidden from human users */}
               <div className="sr-only" aria-hidden="true">
@@ -203,7 +200,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="type-mono-label block text-muted"
+                    className="type-mono-label block text-[var(--muted)]"
                   >
                     Name
                   </label>
@@ -219,7 +216,7 @@ export function Contact() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
                     aria-invalid={Boolean(errors.name)}
-                    className="mt-1.5 w-full rounded-tag border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                   />
                   {errors.name && (
                     <p className="mt-1 font-mono text-xs text-danger">
@@ -231,7 +228,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="type-mono-label block text-muted"
+                    className="type-mono-label block text-[var(--muted)]"
                   >
                     Email
                   </label>
@@ -246,7 +243,7 @@ export function Contact() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
                     aria-invalid={Boolean(errors.email)}
-                    className="mt-1.5 w-full rounded-tag border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                   />
                   {errors.email && (
                     <p className="mt-1 font-mono text-xs text-danger">
@@ -260,11 +257,11 @@ export function Contact() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="contact-message"
-                    className="type-mono-label block text-muted"
+                    className="type-mono-label block text-[var(--muted)]"
                   >
                     Message
                   </label>
-                  <span className="font-mono text-[11px] text-muted">
+                  <span className="font-mono text-[11px] text-[var(--muted)]">
                     {message.length}/2000
                   </span>
                 </div>
@@ -279,7 +276,7 @@ export function Contact() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share role details, project scope, or timeline."
                   aria-invalid={Boolean(errors.message)}
-                  className="mt-1.5 w-full resize-y rounded-tag border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+                  className="mt-1.5 w-full resize-y rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
                 {errors.message && (
                   <p className="mt-1 font-mono text-xs text-danger">
@@ -292,17 +289,22 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-[var(--text-primary)] px-5 py-2.5 text-sm font-medium text-[var(--bg-canvas)] transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="sculpted-cta-pill group font-sans text-[14px] font-light tracking-[0.01em] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
-                    {status === "submitting" ? "Sending..." : "Send message"}
+                    {status === "submitting" ? "Sending..." : "Send Message"}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    →
                   </span>
                 </button>
 
                 <div aria-live="polite" className="text-xs">
                   {status === "success" && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-accent">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[var(--accent)]">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <span>Message received. Thank you.</span>
                     </span>
@@ -317,8 +319,8 @@ export function Contact() {
         </div>
       </section>
 
-      <footer className="border-t border-[var(--border-subtle)] py-8">
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-[var(--text-secondary)]">
+      <footer className="border-t border-[var(--line)] py-8">
+        <div className="mx-auto flex max-w-[1340px] flex-wrap items-center justify-between gap-4 px-8 text-xs text-[var(--muted)] lg:px-14">
           <span className="font-mono">{PROFILE.footer}</span>
           <span className="font-mono">Press ⌘K or / to navigate</span>
         </div>

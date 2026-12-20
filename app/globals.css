@@ -4,19 +4,19 @@
 
 :root,
 [data-theme="light"] {
-  /* Warm-Stone Tactile Palette */
+  /* Warm-Stone Tactile Palette (Light Mode Intact) */
   --bg: #ECEBE6;
   --surface: #F7F6F2;
-  --surface-2: #E6E3DC;
+  --surface-2: #E2E0D8;
   --surface-recessed: #DFD7CE;
-  --surface-hover: #D6CEC3;
+  --surface-hover: #DBD6CC;
   --fg: #111111;
   --fg-body: #2A2D34;
-  --muted: #55524C;
+  --muted: #525763;
   --earth-rim: #4A3525;
   --ink-pill: #222428;
-  --line: rgba(62, 42, 30, 0.16);
-  --line-strong: rgba(62, 42, 30, 0.28);
+  --line: rgba(42, 45, 52, 0.14);
+  --line-strong: rgba(42, 45, 52, 0.28);
   --accent: #2F5BFF;
   --accent-soft: rgba(47, 91, 255, 0.10);
   --accent-ink: #FFFFFF;
@@ -24,7 +24,16 @@
   --backdrop: rgba(17, 17, 17, 0.42);
   --card-shadow: none;
 
-  /* Compatibility aliases for secondary sections */
+  /* Sculpted semantic controls (light mode) */
+  --nav-pill-bg: #ECEBE6;
+  --nav-pill-border: transparent;
+  --nav-pill-shadow: inset 0 -4px 3px 0 #5A3A22;
+  --header-scrolled: rgba(236, 235, 230, 0.85);
+  --tab-active-bg: #25282F;
+  --tab-active-fg: #ECEBE6;
+  --tab-active-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.65);
+
+  /* Compatibility aliases */
   --bg-canvas: var(--bg);
   --bg-surface: var(--surface);
   --bg-surface-hover: var(--surface-hover);
@@ -39,25 +48,40 @@
 }
 
 [data-theme="dark"] {
-  --bg: #181A1F;
-  --surface: #202329;
-  --surface-2: #2A2D34;
-  --surface-recessed: #2E323B;
-  --surface-hover: #333740;
-  --fg: #ECEBE6;
-  --fg-body: #D5D3CC;
-  --muted: #A6ABB5;
-  --earth-rim: #8A6B52;
-  --ink-pill: #ECEBE6;
-  --line: rgba(236, 235, 230, 0.14);
-  --line-strong: rgba(236, 235, 230, 0.28);
-  --accent: #5C7EFF;
-  --accent-soft: rgba(92, 126, 255, 0.14);
+  /* Deep Obsidian Ground & Carbon Surface Elevation */
+  --bg: #09090B;
+  --surface: #111113;
+  --surface-2: #18181B;
+  --surface-recessed: #18181B;
+  --surface-hover: #202024;
+
+  /* Crisp Monochrome Typography & Hairline Borders */
+  --fg: #FAFAFA;
+  --fg-body: #D4D4D8;
+  --muted: #A1A1AA;
+  --earth-rim: rgba(255, 255, 255, 0.16);
+  --ink-pill: #FAFAFA;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Focused Electric Cobalt / Cyan-Indigo Accent */
+  --accent: #3B82F6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
   --accent-ink: #FFFFFF;
   --danger: #FCA5A5;
-  --backdrop: rgba(10, 11, 13, 0.72);
+  --backdrop: rgba(9, 9, 11, 0.78);
   --card-shadow: none;
 
+  /* Sculpted semantic controls (obsidian dark mode) */
+  --nav-pill-bg: #18181B;
+  --nav-pill-border: rgba(255, 255, 255, 0.16);
+  --nav-pill-shadow: none;
+  --header-scrolled: rgba(9, 9, 11, 0.80);
+  --tab-active-bg: #18181B;
+  --tab-active-fg: #FAFAFA;
+  --tab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* Compatibility aliases */
   --bg-canvas: var(--bg);
   --bg-surface: var(--surface);
   --bg-surface-hover: var(--surface-hover);
@@ -65,8 +89,8 @@
   --text-secondary: var(--muted);
   --accent-primary: var(--accent);
   --border-subtle: var(--line);
-  --nav-pill-active: var(--surface-recessed);
-  --espresso: var(--earth-rim);
+  --nav-pill-active: var(--surface-2);
+  --espresso: rgba(255, 255, 255, 0.16);
   --pill-bg: var(--surface);
   color-scheme: dark;
 }
@@ -167,11 +191,6 @@
   line-height: 1.5;
 }
 
-[data-theme="dark"] .hero-sketch {
-  filter: invert(0.92) contrast(1.05);
-  mix-blend-mode: screen;
-}
-
 .tactile-amatic-pill {
   display: inline-flex;
   width: fit-content;
@@ -200,6 +219,28 @@
   flex-shrink: 0;
 }
 
+[data-theme="dark"] .tactile-amatic-pill {
+  background: linear-gradient(180deg, #18181B 0%, #111113 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.65),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .tactile-amatic-pill:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.75),
+    0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .tactile-amatic-dot {
+  background-color: #3B82F6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.65);
+}
+
 .sculpted-cta-pill {
   display: inline-flex;
   align-items: center;
@@ -226,6 +267,43 @@
 
 .sculpted-cta-pill:active {
   transform: translateY(0px) scale(0.98);
+}
+
+[data-theme="dark"] .sculpted-cta-pill {
+  background: linear-gradient(180deg, #FAFAFA 0%, #E4E4E7 100%);
+  color: #09090B;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 4px 16px rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .sculpted-cta-pill:hover {
+  background: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 6px 22px rgba(255, 255, 255, 0.20);
+}
+
+@keyframes telemetry-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-telemetry-marquee {
+  display: flex;
+  width: max-content;
+  animation: telemetry-marquee 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-telemetry-marquee,
+.marquee-wrapper:focus-within .animate-telemetry-marquee {
+  animation-play-state: paused;
 }
 
 /* Native <dialog> backdrop for CommandPalette */

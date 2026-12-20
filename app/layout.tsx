@@ -91,11 +91,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ECEBE6" },
-    { media: "(prefers-color-scheme: dark)", color: "#181A1F" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
   ],
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('editorial-theme');var r=t==='dark'?'dark':'light';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='dark'?'#181A1F':'#ECEBE6');}}catch(e){document.documentElement.dataset.theme='light';}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('editorial-theme');var r=t==='dark'?'dark':'light';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='dark'?'#09090B':'#ECEBE6');}}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export default function RootLayout({
   children,
