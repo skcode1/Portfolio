@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import type { SkillFolderDefinition, SkillCategoryId } from "@/data/stack";
 
@@ -170,64 +170,46 @@ interface SkillFolderProps {
 }
 
 export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
-  const [isHovered, setIsHovered] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const popOutItems = folder.items.slice(0, 6);
   const remainingCount = Math.max(0, folder.items.length - popOutItems.length);
 
-  const flapRotateX = shouldReduceMotion
-    ? 0
-    : isOpen
-      ? -32
-      : isHovered
-        ? -14
-        : 0;
-  const flapTranslateY = shouldReduceMotion ? 0 : isOpen ? 8 : 0;
-
   return (
-    <div className="relative pt-16">
+    <div className="relative flex flex-col items-center pt-16">
       <button
         type="button"
         aria-expanded={isOpen}
         aria-controls={`folder-tray-${folder.id}`}
+        aria-label={`${folder.title} (${folder.countLabel}) — click to ${isOpen ? "close" : "open"}`}
         onClick={onToggle}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group relative block h-[215px] w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] rounded-[18px]"
+        className="group relative block w-full cursor-pointer rounded-[18px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
       >
-        {/* Layer 1 (z-0): Back Folder Wall + Raised Left Tab */}
-        <div aria-hidden="true" className="absolute inset-0 z-0">
-          {/* Top-left folder tab */}
-          <div
-            style={{ backgroundColor: folder.backPocketColor }}
-            className="absolute -top-4 left-0 h-7 w-[112px] rounded-t-[12px] dark:border-x dark:border-t dark:border-white/[0.12]"
-          />
-          {/* Back pocket body */}
-          <div
-            style={{ backgroundColor: folder.backPocketColor }}
-            className="absolute inset-0 rounded-[18px] shadow-[0_14px_30px_rgba(0,0,0,0.08)] dark:border dark:border-white/[0.12] dark:shadow-[0_18px_36px_rgba(0,0,0,0.45)]"
-          />
-        </div>
+        {/* Subtle inset back pocket visible only when front PNG flap tilts open */}
+        <div
+          aria-hidden="true"
+          style={{ backgroundColor: folder.backPocketColor }}
+          className={`pointer-events-none absolute inset-x-[4%] bottom-[2%] top-[18%] z-0 rounded-[14px] transition-opacity duration-300 dark:border dark:border-white/[0.12] ${
+            isOpen ? "opacity-95" : "opacity-0 group-hover:opacity-70"
+          }`}
+        />
 
-        {/* Layer 2 (z-10): Pop-Out Skill Badges Container */}
+        {/* Pop-Out Skill Badges Layer (z-10, tucked behind PNG cover at rest) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-2 bottom-[calc(100%-34px)] z-10 flex flex-wrap items-end justify-center gap-1.5 pb-1"
         >
-          {/* Subtle peeking paper tabs inside closed folder lip */}
+          {/* Subtle peeking paper tabs behind top edge when closed */}
           <div
-            className={`absolute inset-x-5 -bottom-4 flex items-end justify-center gap-2 transition-all duration-200 ${
+            className={`absolute inset-x-6 -bottom-2 flex items-end justify-center gap-2 transition-all duration-200 ${
               isOpen
                 ? "opacity-0"
-                : isHovered
-                  ? "-translate-y-2 opacity-100"
-                  : "-translate-y-0.5 opacity-90"
+                : "opacity-80 group-hover:-translate-y-2 group-hover:opacity-100"
             }`}
           >
-            <span className="h-5 w-16 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)]/90 shadow-sm" />
-            <span className="h-6 w-20 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)] shadow-sm" />
-            <span className="h-5 w-14 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)]/90 shadow-sm" />
+            <span className="h-4 w-14 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)]/90 shadow-sm" />
+            <span className="h-5 w-16 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)] shadow-sm" />
+            <span className="h-4 w-12 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)]/90 shadow-sm" />
           </div>
 
           {popOutItems.map((skill, index) => {
@@ -313,75 +295,45 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           )}
         </div>
 
-        {/* Layer 3 (z-20): 3D Perspective Front Folder Flap */}
+        {/* Front Folder Cover — PNG Artwork with 3D tilt on hover/click */}
         <motion.div
+          style={{ transformOrigin: "bottom center", transformPerspective: 900 }}
           initial={false}
           animate={{
-            rotateX: flapRotateX,
-            y: flapTranslateY,
+            rotateX: shouldReduceMotion ? 0 : isOpen ? -28 : 0,
+            y: shouldReduceMotion ? 0 : isOpen ? 8 : 0,
+            scale: shouldReduceMotion ? 1 : isOpen ? 1.01 : 1,
           }}
+          whileHover={
+            isOpen || shouldReduceMotion ? undefined : { rotateX: -12 }
+          }
           transition={
             shouldReduceMotion
               ? { duration: 0.12 }
               : { type: "spring", stiffness: 320, damping: 26 }
           }
-          style={{
-            transformOrigin: "bottom center",
-            transformPerspective: 900,
-            background: folder.flapGradient,
-            color: folder.inkColor,
-          }}
-          className="relative z-20 flex h-full w-full flex-col justify-between rounded-[18px] p-6 shadow-[0_6px_18px_rgba(0,0,0,0.12)] dark:border dark:border-white/[0.12]"
+          className="relative z-20 w-full select-none"
         >
-          {/* Top Row: Folder Index + Item Count */}
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-medium tracking-[0.08em] opacity-80 tabular-nums">
-              {folder.index}
-            </span>
-            <span
-              style={{
-                borderColor:
-                  folder.id === "frontend"
-                    ? "rgba(31, 34, 39, 0.28)"
-                    : "rgba(255, 255, 255, 0.28)",
-              }}
-              className="rounded-full border px-2.5 py-0.5 font-mono text-[11px] opacity-90 tabular-nums"
-            >
-              {folder.countLabel}
-            </span>
-          </div>
-
-          {/* Bottom Row: Bold Folder Title + Toggle Hint Pill */}
-          <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-            <h3 className="font-sans text-[20px] sm:text-[22px] font-bold uppercase leading-none tracking-[0.02em] pb-1.5 text-white">
-              {folder.title}
-            </h3>
-
-            <span
-              style={{
-                backgroundColor:
-                  folder.id === "frontend"
-                    ? "rgba(255, 255, 255, 0.22)"
-                    : folder.id === "backend"
-                      ? "rgba(255, 255, 255, 0.22)"
-                      : "rgba(246, 242, 238, 0.16)",
-                color: "#FFFFFF",
-              }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.04em] transition-transform duration-200 group-hover:scale-[1.03]"
-            >
-              <span>{isOpen ? "close" : "open"}</span>
-              <span
-                aria-hidden="true"
-                className={`inline-block transition-transform duration-200 ${
-                  isOpen ? "rotate-180" : "group-hover:translate-y-0.5"
-                }`}
-              >
-                ↓
-              </span>
-            </span>
-          </div>
+          <Image
+            src={folder.coverImage}
+            alt={`${folder.title} folder (${folder.countLabel})`}
+            width={298}
+            height={184}
+            priority
+            unoptimized
+            className="block h-auto w-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_16px_32px_rgba(0,0,0,0.55)]"
+          />
         </motion.div>
       </button>
+
+      {/* Subtle active indicator pill beneath folder base */}
+      <span
+        aria-hidden="true"
+        style={{ backgroundColor: folder.primaryColor }}
+        className={`mt-3 h-1 w-10 rounded-full transition-all duration-200 ${
+          isOpen ? "scale-x-100 opacity-100" : "scale-x-50 opacity-0"
+        }`}
+      />
     </div>
   );
 }

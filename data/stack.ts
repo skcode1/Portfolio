@@ -304,6 +304,7 @@ export interface SkillFolderDefinition {
   index: string;
   title: string;
   countLabel: string;
+  coverImage: string;
   primaryColor: string;
   backPocketColor: string;
   flapGradient: string;
@@ -331,15 +332,15 @@ const TOOLS_DEVOPS_SKILL_NAMES = new Set([
 ]);
 
 const frontendSkills = SKILL_ITEMS.filter((item) =>
-  FRONTEND_SKILL_NAMES.has(item.name)
+  FRONTEND_SKILL_NAMES.has(item.name),
 );
 const toolsDevopsSkills = SKILL_ITEMS.filter((item) =>
-  TOOLS_DEVOPS_SKILL_NAMES.has(item.name)
+  TOOLS_DEVOPS_SKILL_NAMES.has(item.name),
 );
 const backendSkills = SKILL_ITEMS.filter(
   (item) =>
     !FRONTEND_SKILL_NAMES.has(item.name) &&
-    !TOOLS_DEVOPS_SKILL_NAMES.has(item.name)
+    !TOOLS_DEVOPS_SKILL_NAMES.has(item.name),
 );
 
 export const SKILL_FOLDERS: SkillFolderDefinition[] = [
@@ -348,6 +349,7 @@ export const SKILL_FOLDERS: SkillFolderDefinition[] = [
     index: "01",
     title: "Frontend",
     countLabel: `${frontendSkills.length} skills`,
+    coverImage: "/images/folder-frontend.png",
     primaryColor: "#FFC27A",
     backPocketColor: "#E5A95F",
     flapGradient:
@@ -360,6 +362,7 @@ export const SKILL_FOLDERS: SkillFolderDefinition[] = [
     index: "02",
     title: "Backend",
     countLabel: `${backendSkills.length} skills`,
+    coverImage: "/images/folder-backend.png",
     primaryColor: "#E2541F",
     backPocketColor: "#B83E12",
     flapGradient:
@@ -372,6 +375,7 @@ export const SKILL_FOLDERS: SkillFolderDefinition[] = [
     index: "03",
     title: "Tools & DevOps",
     countLabel: `${toolsDevopsSkills.length} tools`,
+    coverImage: "/images/folder-tools.png",
     primaryColor: "#3D1308",
     backPocketColor: "#250B04",
     flapGradient:
