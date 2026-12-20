@@ -21,10 +21,10 @@ export function About() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
             <div className="relative aspect-square w-full max-w-[200px] shrink-0 overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               <Image
-                src="/soumik-about.webp"
-                alt="Soumik Kar secondary portrait"
+                src="/images/avatar.png"
+                alt="Soumik Kar portrait"
                 fill
-                sizes="128px"
+                sizes="200px"
                 className="object-cover"
               />
             </div>

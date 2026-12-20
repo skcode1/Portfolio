@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Antonio,
-  Great_Vibes,
+  Caveat,
   JetBrains_Mono,
+  Oswald,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -21,17 +21,17 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-script",
-  display: "swap",
-});
-
-const antonio = Antonio({
+const oswald = Oswald({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-condensed",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -97,16 +97,16 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${greatVibes.variable} ${antonio.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${oswald.variable} ${caveat.variable}`}
     >
       <head>
         <meta name="theme-color" content="#ECEBE6" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+      <body className="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[var(--text-primary)] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--bg-canvas)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[var(--fg)] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--bg)]"
         >
           Skip to content
         </a>

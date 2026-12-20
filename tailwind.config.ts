@@ -10,16 +10,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "var(--bg-canvas)",
-        "editorial-surface": "var(--bg-surface)",
-        "editorial-hover": "var(--bg-surface-hover)",
-        ink: "var(--text-primary)",
-        taupe: "var(--text-secondary)",
-        terracotta: "var(--accent-primary)",
-        hairline: "var(--border-subtle)",
+        canvas: "var(--bg)",
+        "editorial-surface": "var(--surface)",
+        "editorial-hover": "var(--surface-hover)",
+        ink: "var(--fg)",
+        taupe: "var(--muted)",
+        hairline: "var(--line)",
         bg: "var(--bg)",
         surface: "var(--surface)",
         "surface-2": "var(--surface-2)",
+        "surface-recessed": "var(--surface-recessed)",
         "surface-hover": "var(--surface-hover)",
         line: "var(--line)",
         "line-strong": "var(--line-strong)",
@@ -31,7 +31,12 @@ const config: Config = {
         danger: "var(--danger)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        sans: [
+          "var(--font-jakarta)",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
         mono: [
           "var(--font-mono)",
           "ui-monospace",
@@ -51,7 +56,7 @@ const config: Config = {
         card: "none",
       },
       maxWidth: {
-        container: "1120px",
+        container: "1280px",
       },
     },
   },

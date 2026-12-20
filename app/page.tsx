@@ -15,13 +15,16 @@ export default function HomePage() {
       id="top"
       className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]"
     >
-      {/* 1. Top Navigation Bar */}
-      <Navbar />
+      {/* Above-the-fold 100dvh intro frame */}
+      <div className="flex min-h-screen min-h-[100dvh] flex-col justify-between">
+        {/* 1. Top Navigation Bar */}
+        <Navbar />
 
-      <main id="main-content">
         {/* 2. Hero / Intro Block */}
         <Hero />
+      </div>
 
+      <main id="main-content">
         {/* 3. Featured Work & Compact Project Index */}
         <FeaturedWork />
 
