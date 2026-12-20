@@ -155,9 +155,9 @@ export const PROFILE = {
       source: "Maritime Oil Spill Detection pipeline specification",
     },
     {
-      title: "Gemini-based RAG and agentic workshops",
-      detail: "Google Student Ambassador",
-      source: "Google SRM Ramapuram Ambassador activity",
+      title: "Full-stack systems & UI craft",
+      detail: "Next.js · TypeScript",
+      source: "Portfolio and full-stack engineering work",
     },
   ] satisfies FocusItem[],
   principles: [

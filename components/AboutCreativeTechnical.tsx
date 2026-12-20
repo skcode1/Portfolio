@@ -89,12 +89,32 @@ export function AboutCreativeTechnical() {
   const shouldReduceMotion = useReducedMotion();
   const [posterIndex, setPosterIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [isPosterPaused, setIsPosterPaused] = useState(false);
+  const [slot1Index, setSlot1Index] = useState(0);
+  const [slot2Index, setSlot2Index] = useState(0);
+  const [isInfiltrixCardPaused, setIsInfiltrixCardPaused] = useState(false);
   const [infiltrixSlide, setInfiltrixSlide] = useState(0);
   const [infiltrixSlot2Slide, setInfiltrixSlot2Slide] = useState(0);
   const [isInfiltrixPaused, setIsInfiltrixPaused] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(
     null
   );
+
+  useEffect(() => {
+    if (isInfiltrixCardPaused || lightbox) return;
+    const timer = setInterval(() => {
+      setSlot1Index((prev) => (prev + 1) % INFILTRIX_SLIDES.length);
+    }, 1800);
+    return () => clearInterval(timer);
+  }, [isInfiltrixCardPaused, lightbox]);
+
+  useEffect(() => {
+    if (isInfiltrixCardPaused || lightbox) return;
+    const timer = setInterval(() => {
+      setSlot2Index((prev) => (prev + 1) % INFILTRIX_SLOT2_SLIDES.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, [isInfiltrixCardPaused, lightbox]);
 
   const openInfiltrixLightbox = () => {
     setInfiltrixSlide(0);
@@ -116,6 +136,15 @@ export function AboutCreativeTechnical() {
     }, 1800);
     return () => clearInterval(timer);
   }, [lightbox, isInfiltrixPaused]);
+
+  useEffect(() => {
+    if (isPosterPaused || lightbox) return;
+    const timer = setInterval(() => {
+      setDirection(1);
+      setPosterIndex((prev) => (prev + 1) % CREATIVE_POSTERS.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isPosterPaused, lightbox]);
 
   const prevPoster = () => {
     setDirection(-1);
@@ -179,20 +208,93 @@ export function AboutCreativeTechnical() {
         </h2>
 
         <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
-          {/* Slot 1: Infiltrix Grid */}
+          {/* Slot 1: Infiltrix Grid with Live Dual Auto-Carousel Over Top-Left & Top-Middle Slots */}
           <button
             type="button"
             onClick={openInfiltrixLightbox}
+            onMouseEnter={() => setIsInfiltrixCardPaused(true)}
+            onMouseLeave={() => setIsInfiltrixCardPaused(false)}
             aria-label="Expand Infiltrix design grid"
-            className="group relative aspect-square w-full overflow-hidden rounded-[12px] border border-black/10 bg-[#929598] shadow-[0_10px_24px_rgba(0,0,0,0.08)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] dark:border-white/15"
+            className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] border border-black/10 bg-[#929598] shadow-[0_10px_24px_rgba(0,0,0,0.08)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] dark:border-white/15"
           >
-            <Image
-              src={INFILTRIX_GRID_SRC}
-              alt="Infiltrix design grid"
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-            />
+            {/* Locked to Group 3016501.png native aspect (3802×3495) so both overlays stay pixel-aligned */}
+            <div className="relative aspect-[3802/3495] w-full transition-transform duration-300 group-hover:scale-[1.02]">
+              <Image
+                src={INFILTRIX_GRID_SRC}
+                alt="Infiltrix design showcase"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-contain"
+              />
+
+              {/* Slot 1 — Top-Left Poster Auto-Carousel (1800ms) */}
+              <div className="pointer-events-none absolute left-[4%] top-[13.93%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[3px] bg-black">
+                <AnimatePresence mode="sync">
+                  <motion.div
+                    key={slot1Index}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 1.03 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.99 }
+                    }
+                    transition={{
+                      duration: shouldReduceMotion ? 0.15 : 0.45,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={INFILTRIX_SLIDES[slot1Index].src}
+                      alt={`Infiltrix slot 1 slide ${slot1Index + 1}`}
+                      fill
+                      unoptimized
+                      sizes="180px"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Slot 2 — Top-Middle Poster Auto-Carousel (2200ms) */}
+              <div className="pointer-events-none absolute left-[36.01%] top-[14.13%] h-[38.63%] w-[28.41%] overflow-hidden rounded-[3px] bg-black">
+                <AnimatePresence mode="sync">
+                  <motion.div
+                    key={slot2Index}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 1.03 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.99 }
+                    }
+                    transition={{
+                      duration: shouldReduceMotion ? 0.15 : 0.45,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={INFILTRIX_SLOT2_SLIDES[slot2Index]}
+                      alt={`Infiltrix slot 2 slide ${slot2Index + 1}`}
+                      fill
+                      unoptimized
+                      sizes="180px"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
           </button>
 
           {/* Slot 2: Vastos Brand Board */}
@@ -216,9 +318,11 @@ export function AboutCreativeTechnical() {
             />
           </button>
 
-          {/* Slot 3: Interactive 9-Poster Carousel (Edge-to-Edge Blurred Backdrop + Crisp Uncropped Poster) */}
+          {/* Slot 3: Auto-Cycling 10-Poster Carousel (Edge-to-Edge Blurred Backdrop + Crisp Uncropped Poster) */}
           <div
             id="creative-posters-carousel"
+            onMouseEnter={() => setIsPosterPaused(true)}
+            onMouseLeave={() => setIsPosterPaused(false)}
             className="relative aspect-square w-full scroll-mt-24 overflow-hidden rounded-[12px] border border-black/10 bg-[#1A1918]/10 shadow-[0_10px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 dark:border-white/15 dark:bg-black/30"
           >
             <AnimatePresence mode="wait" custom={direction}>
@@ -228,15 +332,18 @@ export function AboutCreativeTechnical() {
                 initial={
                   shouldReduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, x: direction * 42 }
+                    : { opacity: 0, x: direction * 24 }
                 }
                 animate={{ opacity: 1, x: 0 }}
                 exit={
                   shouldReduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, x: direction * -42 }
+                    : { opacity: 0, x: direction * -24 }
                 }
-                transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.15 : 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.22}
