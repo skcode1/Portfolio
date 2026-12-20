@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { PROFILE } from "@/data/profile";
+import { FLAGSHIP_PROJECTS } from "@/data/projects";
+import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { Archive } from "@/components/Archive";
 
@@ -10,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const flagshipProjects = FLAGSHIP_PROJECTS.slice(0, 5);
+
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       {/* Page Header */}
@@ -18,17 +22,32 @@ export default function ProjectsPage() {
           Engineering Portfolio · 2026
         </p>
         <h1 className="type-display mt-3 max-w-[16ch] text-[var(--fg)]">
-          Selected Work &amp; Systems.
+          Projects &amp; Systems.
         </h1>
         <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">
-          Local-first ONNX inference packages, geospatial SAR pipelines,
-          closed-form actuarial insurance engines, cryptographic SQL guardrails,
-          and full-stack supply-chain platforms.
+          Production AI pipelines, distributed backends, and engineering
+          experiments.
         </p>
       </header>
 
-      {/* Filterable 6-Card Dynamic Notched Folder Grid */}
-      <ProjectsSection mode="index" />
+      {/* Band 1: 2-Column Flagship Case Studies */}
+      <section
+        aria-label="Flagship Case Studies"
+        className="mx-auto max-w-[1440px] px-[5%] pb-16 pt-4 sm:px-10 sm:pb-20 lg:px-[72px] xl:px-[96px]"
+      >
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {flagshipProjects.map((project, index) => (
+            <CaseStudyCard
+              key={project.slug}
+              project={project}
+              className={index === 0 ? "lg:col-span-2" : ""}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Band 2: Filterable 6-Card Dynamic Notched Folder Index */}
+      <ProjectsSection />
 
       {/* Lighter Engineering Archive List */}
       <div className="border-t border-[var(--line)]">
