@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ChevronLeft,
   Github,
+  Instagram,
   Pause,
   Play,
   SkipBack,
@@ -14,7 +15,6 @@ import {
   Volume2,
   Youtube,
 } from "lucide-react";
-import { PROFILE } from "@/data/profile";
 
 interface TrackItem {
   id: string;
@@ -27,36 +27,69 @@ interface TrackItem {
 
 const SOCIALS = [
   {
+    id: "github",
+    label: "GitHub",
+    handle: "skcode1",
+    href: "https://github.com/skcode1",
+    badge: "gh",
+    badgeClass: "bg-[#1A1918] text-white",
+  },
+  {
     id: "linkedin",
-    label: "Linkedin",
-    handle: "SOUMIK",
-    href: PROFILE.links.linkedin.href,
+    label: "LinkedIn",
+    handle: "karsoumik",
+    href: "https://www.linkedin.com/in/karsoumik/",
     badge: "in",
     badgeClass: "bg-[#0A66C2] text-white",
   },
   {
     id: "x",
     label: "X.com",
-    handle: "SOUMIK",
-    href: "https://x.com",
+    handle: "@ksoumik029",
+    href: "https://x.com/ksoumik029",
     badge: "𝕏",
-    badgeClass: "border border-[#1A1918]/30 bg-white/70 text-[#1A1918]",
+    badgeClass: "border border-[#1A1918]/30 bg-white/80 text-[#1A1918]",
   },
   {
-    id: "github",
-    label: "GitHub",
-    handle: "SKCODE1",
-    href: PROFILE.links.github.href,
-    badge: "gh",
-    badgeClass: "bg-[#1A1918] text-white",
+    id: "instagram",
+    label: "Instagram",
+    handle: "@shyonkar34",
+    href: "https://www.instagram.com/shyonkar34/",
+    badge: "IG",
+    badgeClass:
+      "bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white",
   },
   {
     id: "behance",
     label: "Behance",
-    handle: "SOUMIK",
-    href: "https://www.behance.net",
+    handle: "mshrking",
+    href: "https://www.behance.net/mshrking",
     badge: "Bē",
     badgeClass: "bg-[#1769FF] text-white",
+  },
+  {
+    id: "leetcode",
+    label: "LeetCode",
+    handle: "Soumik_kar",
+    href: "https://leetcode.com/u/Soumik_kar/",
+    badge: "LC",
+    badgeClass: "bg-[#FFA116] text-[#1A1918]",
+  },
+  {
+    id: "gfg",
+    label: "GeeksforGeeks",
+    handle: "soumikkar",
+    href: "https://www.geeksforgeeks.org/profile/soumikkar",
+    badge: "GFG",
+    badgeClass: "bg-[#2F8D46] text-white",
+  },
+  {
+    id: "codechef",
+    label: "CodeChef",
+    handle: "soumik_kar",
+    href: "https://www.codechef.com/users/soumik_kar",
+    badge: "CC",
+    badgeClass: "bg-[#5B4638] text-white",
   },
 ] as const;
 
@@ -163,31 +196,16 @@ export function AboutMediaWidget() {
   const spinning = isPlaying && !shouldReduceMotion;
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between gap-2.5 overflow-hidden rounded-[22px] border border-white/15 p-2.5 shadow-[0_14px_36px_rgba(0,0,0,0.22)]">
-      {/* Blurred Atmospheric Backdrop (Rectangle 104.png) */}
-      <Image
-        src="/images/Rectangle 104.png"
-        alt=""
-        aria-hidden="true"
-        fill
-        priority
-        unoptimized
-        className="pointer-events-none object-cover object-center"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-black/25 backdrop-blur-[4px]"
-      />
-
-      {/* Unified Zero-Gap Container: Top Panel + Soft Brown Play Bar */}
-      <div className="relative z-10 flex flex-1 flex-col overflow-hidden rounded-[18px] border border-white/40 shadow-[0_8px_22px_rgba(0,0,0,0.16)]">
+    <div className="relative flex h-full w-full flex-col justify-between gap-2 bg-transparent">
+      {/* Unified Zero-Gap Container sitting directly on the page background */}
+      <div className="relative z-10 flex flex-1 flex-col overflow-hidden rounded-[20px] border border-black/10 bg-transparent shadow-[0_12px_30px_rgba(0,0,0,0.10)] dark:border-white/20 dark:shadow-[0_16px_38px_rgba(0,0,0,0.65)] dark:ring-1 dark:ring-white/10">
         {/* TIER 1: Top Frosted Glass Panel */}
-        <div className="bg-[#E6DED3]/55 p-2 backdrop-blur-md">
+        <div className="bg-[#E6DED3]/65 p-2 backdrop-blur-md dark:bg-[#1E1C1A]/85">
           <div className="grid grid-cols-12 items-stretch gap-2">
             {/* LEFT COLUMN (col-span-5): Turntable + Sticky-Note Glossy Glass Socials Board */}
             <div className="col-span-5 flex h-full flex-col gap-2">
               {/* Turntable + Full-Size Revolving CD */}
-              <div className="relative aspect-[172/156] w-full overflow-hidden rounded-[12px] border border-white/50 bg-[#F4F1EC] shadow-inner">
+              <div className="relative aspect-[172/156] w-full overflow-hidden rounded-[12px] border border-white/50 bg-[#F4F1EC] shadow-inner dark:border-white/15">
                 <Image
                   src="/images/Minimalist White Turntable with Vinyl Record 1.png"
                   alt="Minimalist white turntable"
@@ -231,8 +249,8 @@ export function AboutMediaWidget() {
 
               {/* Sticky-Note Glossy Glass Socials Board — stretches flush down to the brown play bar */}
               <div
-                aria-label="Social links"
-                className="relative flex min-h-[128px] flex-1 -rotate-[0.6deg] flex-col rounded-[12px] border border-white/55 bg-gradient-to-br from-[#FFF9EE]/60 via-white/35 to-[#F1E6D6]/30 p-1.5 pt-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_6px_16px_rgba(0,0,0,0.12)] backdrop-blur-md transition-transform duration-200 hover:rotate-0 dark:border-white/25 dark:from-[#2B2621]/75 dark:via-[#211E1B]/55 dark:to-[#181614]/50 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.45)]"
+                aria-label="Social and coding profiles"
+                className="relative flex min-h-[128px] max-h-[146px] flex-1 -rotate-[0.6deg] flex-col rounded-[12px] border border-white/55 bg-gradient-to-br from-[#FFF9EE]/60 via-white/35 to-[#F1E6D6]/30 p-1.5 pt-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_6px_16px_rgba(0,0,0,0.12)] backdrop-blur-md transition-transform duration-200 hover:rotate-0 dark:border-white/25 dark:from-[#2B2621]/75 dark:via-[#211E1B]/55 dark:to-[#181614]/50 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.45)]"
               >
                 {/* Translucent masking-tape / pin strip at top center */}
                 <span
@@ -240,7 +258,7 @@ export function AboutMediaWidget() {
                   className="pointer-events-none absolute -top-1.5 left-1/2 h-3 w-12 -translate-x-1/2 rotate-[1deg] rounded-[2px] border border-white/40 bg-[#E8D9C5]/75 shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-[#B89F84]/45"
                 />
 
-                {/* Scrollable 4-Profile List */}
+                {/* Scrollable 8-Profile List */}
                 <div className="flex flex-1 flex-col gap-1.5 overflow-y-auto pr-0.5 [scrollbar-color:rgba(90,58,34,0.4)_transparent] [scrollbar-width:thin] dark:[scrollbar-color:rgba(223,215,206,0.35)_transparent]">
                   {SOCIALS.map((social) => (
                     <a
@@ -251,19 +269,26 @@ export function AboutMediaWidget() {
                       className="flex h-[38px] w-full shrink-0 items-center gap-2 rounded-[9px] border border-white/60 bg-gradient-to-br from-white/50 via-white/25 to-white/[0.12] px-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_2px_8px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all hover:from-white/65 hover:to-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/20 dark:from-white/15 dark:via-white/[0.08] dark:to-white/5 dark:hover:from-white/25"
                     >
                       <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold shadow-sm ${social.badgeClass}`}
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full shadow-sm ${social.badgeClass}`}
                       >
                         {social.id === "github" ? (
                           <Github aria-hidden="true" className="h-3.5 w-3.5" />
+                        ) : social.id === "instagram" ? (
+                          <Instagram
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5"
+                          />
                         ) : (
-                          social.badge
+                          <span className="text-[9px] font-extrabold leading-none">
+                            {social.badge}
+                          </span>
                         )}
                       </span>
                       <div className="min-w-0 leading-none">
                         <p className="truncate font-sans text-[11.5px] font-bold text-[#5A3A22] dark:text-[#F2E0C7]">
                           {social.label}
                         </p>
-                        <p className="mt-0.5 truncate font-sans text-[8px] font-medium uppercase tracking-wider text-[#5A3A22]/75 dark:text-[#DFD7CE]/75">
+                        <p className="mt-0.5 truncate font-sans text-[8px] font-medium tracking-wide text-[#5A3A22]/75 dark:text-[#DFD7CE]/75">
                           {social.handle}
                         </p>
                       </div>
@@ -275,7 +300,7 @@ export function AboutMediaWidget() {
 
             {/* RIGHT COLUMN (col-span-7): Transparent Glossy Glass Playlist Grid + Amatic SC Clock */}
             <div className="col-span-7 flex flex-col justify-between gap-1.5">
-              <div className="flex flex-1 flex-col gap-1 rounded-[14px] border border-white/45 bg-gradient-to-br from-white/25 via-white/[0.12] to-white/5 p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md">
+              <div className="flex flex-1 flex-col gap-1 rounded-[14px] border border-white/45 bg-gradient-to-br from-white/25 via-white/[0.12] to-white/5 p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-white/15 dark:from-white/10 dark:via-white/5 dark:to-transparent">
                 {TRACKS.map((track, idx) => {
                   const isSelected = idx === activeIndex;
                   return (
@@ -285,8 +310,8 @@ export function AboutMediaWidget() {
                       onClick={() => selectTrack(idx)}
                       className={`group flex h-[38px] w-full items-center justify-between gap-2 rounded-[10px] border px-2 text-left backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                         isSelected
-                          ? "border-white/75 bg-gradient-to-r from-white/55 via-white/35 to-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_3px_10px_rgba(0,0,0,0.12)]"
-                          : "border-white/40 bg-gradient-to-r from-white/30 via-white/15 to-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] hover:border-white/60 hover:from-white/45"
+                          ? "border-white/75 bg-gradient-to-r from-white/55 via-white/35 to-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_3px_10px_rgba(0,0,0,0.12)] dark:border-white/30 dark:from-white/20 dark:via-white/10 dark:to-white/5"
+                          : "border-white/40 bg-gradient-to-r from-white/30 via-white/15 to-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] hover:border-white/60 hover:from-white/45 dark:border-white/10 dark:from-white/10 dark:via-white/5 dark:to-transparent dark:hover:border-white/25 dark:hover:from-white/15"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-2">
@@ -300,10 +325,10 @@ export function AboutMediaWidget() {
                           />
                         </div>
                         <div className="min-w-0 leading-none">
-                          <p className="truncate font-sans text-[12px] font-bold text-[#5A3A22]">
+                          <p className="truncate font-sans text-[12px] font-bold text-[#5A3A22] dark:text-[#F2E0C7]">
                             {track.title}
                           </p>
-                          <p className="mt-0.5 truncate font-sans text-[8.5px] font-medium uppercase tracking-wide text-[#5A3A22]/75">
+                          <p className="mt-0.5 truncate font-sans text-[8.5px] font-medium uppercase tracking-wide text-[#5A3A22]/75 dark:text-[#DFD7CE]/75">
                             {track.subtitle}
                           </p>
                         </div>
@@ -316,7 +341,7 @@ export function AboutMediaWidget() {
                       ) : (
                         <ArrowRight
                           aria-hidden="true"
-                          className="h-3.5 w-3.5 shrink-0 text-[#1A1918]/80 transition-transform group-hover:translate-x-0.5"
+                          className="h-3.5 w-3.5 shrink-0 text-[#1A1918]/80 transition-transform group-hover:translate-x-0.5 dark:text-[#DFD7CE]/80"
                         />
                       )}
                     </button>
@@ -327,7 +352,7 @@ export function AboutMediaWidget() {
               {/* Borderless Amatic SC Live Time + Location */}
               <div
                 aria-label="Current time in Chennai, India (IST)"
-                className="flex items-baseline justify-center gap-2 font-amatic text-[22px] font-bold leading-none tracking-[0.06em] text-[#1A1918] tabular-nums"
+                className="flex items-baseline justify-center gap-2 font-amatic text-[22px] font-bold leading-none tracking-[0.06em] text-[#1A1918] tabular-nums dark:text-[#F6F6F4]"
               >
                 <span suppressHydrationWarning>{chennaiTime}</span>
                 <span>CHENNAI</span>
@@ -337,7 +362,7 @@ export function AboutMediaWidget() {
         </div>
 
         {/* TIER 2: Soft Brown Glass Play Bar — Flush Directly Under Top Panel (Zero Gap) */}
-        <div className="flex flex-1 flex-col justify-between gap-2 border-t border-white/30 bg-[#B89F84]/80 p-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] backdrop-blur-md">
+        <div className="flex flex-1 flex-col justify-between gap-2 border-t border-white/30 bg-[#B89F84]/85 p-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-white/35 shadow-sm">
@@ -451,8 +476,8 @@ export function AboutMediaWidget() {
         </div>
       </div>
 
-      {/* TIER 3: Standalone Volume Bar directly on Rectangle 104.png backdrop */}
-      <div className="relative z-10 flex items-center gap-2 px-1 pb-0.5 text-white/85">
+      {/* TIER 3: Standalone Volume Bar directly on page background */}
+      <div className="relative z-10 flex items-center gap-2 px-1 pb-0.5 text-[#5A3A22]/85 dark:text-[#DFD7CE]/85">
         <ChevronLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
         <div
           role="slider"
@@ -476,16 +501,16 @@ export function AboutMediaWidget() {
               setVolume((v) => Math.max(0, v - 5));
             }
           }}
-          className="relative flex h-3 w-full cursor-pointer items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+          className="relative flex h-3 w-full cursor-pointer items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
-          <div className="h-[4px] w-full overflow-hidden rounded-full bg-[#5A3A22]/75">
+          <div className="h-[4px] w-full overflow-hidden rounded-full bg-[#5A3A22]/35 dark:bg-white/25">
             <div
-              className="h-full rounded-full bg-white"
+              className="h-full rounded-full bg-[#5A3A22] dark:bg-white"
               style={{ width: `${volume}%` }}
             />
           </div>
           <span
-            className="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-white shadow-sm"
+            className="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-[#5A3A22] shadow-sm dark:bg-white"
             style={{ left: `${volume}%` }}
           />
         </div>

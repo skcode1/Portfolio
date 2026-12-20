@@ -210,7 +210,7 @@ export function AboutFolders() {
                               }
                         }
                         onClick={() => setLightboxPaper(paper)}
-                        className={`absolute inset-x-[7%] top-0 ${zClass} aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[10px] border border-black/15 bg-white shadow-[0_18px_36px_rgba(0,0,0,0.22)] transition-shadow hover:shadow-[0_24px_44px_rgba(0,0,0,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
+                        className={`absolute inset-x-[7%] top-0 ${zClass} aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[6px] bg-transparent drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)] transition-all hover:drop-shadow-[0_20px_32px_rgba(0,0,0,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
                       >
                         <Image
                           src={paper.src}
