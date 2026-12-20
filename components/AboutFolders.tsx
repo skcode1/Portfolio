@@ -11,7 +11,6 @@ interface AboutFolderItem {
   coverImage: string;
   backColor: string;
   paperImage: string;
-  paperAspect: string;
   paperWidth: number;
   paperHeight: number;
 }
@@ -23,7 +22,6 @@ const ABOUT_FOLDERS: AboutFolderItem[] = [
     coverImage: "/images/Group 3016526.png",
     backColor: "#C29258",
     paperImage: "/images/Soumik Kar Student Profile Notebook Page.png",
-    paperAspect: "aspect-[3/2]",
     paperWidth: 1536,
     paperHeight: 1024,
   },
@@ -33,7 +31,6 @@ const ABOUT_FOLDERS: AboutFolderItem[] = [
     coverImage: "/images/Group 3016525.png",
     backColor: "#B34B24",
     paperImage: "/images/Handwritten Notebook Project Portfolio.png",
-    paperAspect: "aspect-[2/3]",
     paperWidth: 1024,
     paperHeight: 1536,
   },
@@ -43,7 +40,6 @@ const ABOUT_FOLDERS: AboutFolderItem[] = [
     coverImage: "/images/Group 3016524.png",
     backColor: "#260B05",
     paperImage: "/images/Ongoing AI Projects Notebook Page.png",
-    paperAspect: "aspect-[2/3]",
     paperWidth: 1024,
     paperHeight: 1536,
   },
@@ -129,7 +125,7 @@ export function AboutFolders() {
                 className="pointer-events-none absolute inset-x-0 bottom-[7%] top-0 z-0 rounded-[18px] shadow-[0_12px_26px_rgba(0,0,0,0.12)] dark:border dark:border-white/[0.1] dark:shadow-[0_16px_32px_rgba(0,0,0,0.48)]"
               />
 
-              {/* Popping-Out Handwritten Notebook Paper (Sibling button so clicking opens Lightbox validly) */}
+              {/* Popping-Out Handwritten Notebook Paper — Uniform size across all 3 folders */}
               <AnimatePresence>
                 {isOpen && (
                   <motion.button
@@ -138,18 +134,18 @@ export function AboutFolders() {
                     initial={
                       shouldReduceMotion
                         ? { opacity: 0, y: -96 }
-                        : { opacity: 0, y: 36, scale: 0.86, rotate: -2 }
+                        : { opacity: 0, y: 40, scale: 0.85, rotate: -2 }
                     }
                     animate={{
                       opacity: 1,
-                      y: shouldReduceMotion ? -96 : -108,
+                      y: -96,
                       scale: 1,
                       rotate: shouldReduceMotion ? 0 : -1,
                     }}
                     exit={
                       shouldReduceMotion
                         ? { opacity: 0, y: -96 }
-                        : { opacity: 0, y: 28, scale: 0.88, rotate: 0 }
+                        : { opacity: 0, y: 30, scale: 0.88, rotate: 0 }
                     }
                     transition={
                       shouldReduceMotion
@@ -157,7 +153,7 @@ export function AboutFolders() {
                         : { type: "spring", stiffness: 280, damping: 22 }
                     }
                     onClick={() => setLightboxItem(folder)}
-                    className={`absolute inset-x-[12%] top-0 z-20 ${folder.paperAspect} max-h-[210px] cursor-zoom-in overflow-hidden rounded-[10px] border border-black/15 bg-white shadow-[0_18px_36px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
+                    className="absolute inset-x-[7%] top-0 z-20 aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[10px] border border-black/15 bg-white shadow-[0_18px_36px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <Image
                       src={folder.paperImage}
