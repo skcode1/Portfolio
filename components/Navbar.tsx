@@ -102,13 +102,13 @@ export function Navbar() {
               <Image
                 src="/images/brand-lockup.png"
                 alt="Soumik Kar — AI & Full-Stack Engineer"
-                width={265}
-                height={44}
+                width={260}
+                height={42}
                 priority
                 unoptimized
-                className="h-[44px] w-auto select-none object-contain dark:hidden"
+                className="light-only h-10 w-auto select-none object-contain dark:hidden"
               />
-              <span className="hidden items-center gap-3 dark:flex">
+              <span className="dark-only hidden items-center gap-3 dark:flex">
                 <span className="h-[42px] w-[42px] shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#18181B]">
                   <Image
                     src="/images/avatar.png"

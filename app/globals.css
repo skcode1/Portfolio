@@ -427,6 +427,23 @@ dialog.cmd-dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
+/* Single-lockup theme visibility safeguards */
+.light-only {
+  display: inline-flex;
+}
+
+[data-theme="dark"] .light-only {
+  display: none !important;
+}
+
+.dark-only {
+  display: none !important;
+}
+
+[data-theme="dark"] .dark-only {
+  display: flex !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
