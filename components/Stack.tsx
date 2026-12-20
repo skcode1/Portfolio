@@ -59,44 +59,39 @@ export function Stack() {
       <section
         id="stack"
         aria-labelledby="stack-heading"
-        className="w-full scroll-mt-24 overflow-x-clip pb-16"
+        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 lg:px-[72px] xl:px-[96px]"
       >
-        {/* Section Header (Standard 1440px column alignment) */}
-        <div className="mx-auto max-w-[1440px] border-t border-[var(--line)] px-[5%] pt-16 sm:px-10 lg:px-[72px] xl:px-[96px]">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-            <h2
-              id="stack-heading"
-              className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
-            >
-              <span className="text-[var(--fg)]">Technical stack.</span>{" "}
-              <span className="text-[var(--accent)]">Interactive folders.</span>
-            </h2>
+        {/* Section Header */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2
+            id="stack-heading"
+            className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
+          >
+            <span className="text-[var(--fg)]">Technical stack.</span>{" "}
+            <span className="text-[var(--accent)]">Interactive folders.</span>
+          </h2>
 
-            {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
-              Click any folder to inspect skills
-            </p> */}
-          </div>
+          {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
+            Click any folder to inspect skills
+          </p> */}
         </div>
 
         {/* Outside-Click Scope for Folder Row & Detail Tray */}
         <div ref={containerRef}>
-          {/* Full-width edge-trimmed breakout for ONLY the 3-folder row (not clipped by 1440px) */}
-          <div className="mx-auto w-full max-w-[1680px] px-3 sm:px-4 lg:px-6">
-            <div className="grid grid-cols-1 items-end gap-8 pb-6 pt-28 md:grid-cols-3 md:gap-6 lg:gap-10 xl:gap-12">
-              {SKILL_FOLDERS.map((folder) => (
-                <SkillFolder
-                  key={folder.id}
-                  folder={folder}
-                  isOpen={openFolderId === folder.id}
-                  onToggle={() => handleToggle(folder.id)}
-                />
-              ))}
-            </div>
+          {/* Balanced 3-Column Folder Row aligned flush with heading & Experience */}
+          <div className="grid grid-cols-1 items-end gap-8 pb-6 pt-24 md:grid-cols-3 md:gap-7 lg:gap-9">
+            {SKILL_FOLDERS.map((folder) => (
+              <SkillFolder
+                key={folder.id}
+                folder={folder}
+                isOpen={openFolderId === folder.id}
+                onToggle={() => handleToggle(folder.id)}
+              />
+            ))}
           </div>
 
-          {/* Expanding Folder Content Grid — Standard 1440px column alignment */}
-          <div className="mx-auto max-w-[1440px] px-[5%] sm:px-10 lg:px-[72px] xl:px-[96px]">
-            <AnimatePresence mode="wait">
+          {/* Expanding Folder Content Grid — Unfolds directly below the 3 folders on click */}
+          <AnimatePresence mode="wait">
             {activeFolder && (
               <motion.div
                 key={activeFolder.id}
@@ -195,8 +190,7 @@ export function Stack() {
                 </div>
               </motion.div>
             )}
-            </AnimatePresence>
-          </div>
+          </AnimatePresence>
         </div>
       </section>
     </MotionConfig>

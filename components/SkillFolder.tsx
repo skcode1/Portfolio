@@ -281,7 +281,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         style={{ perspective: 1100 }}
-        className="group relative block aspect-[276/163] w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] rounded-[14px]"
+        className="group relative mx-auto block aspect-[276/163] w-full max-w-[360px] cursor-pointer rounded-[14px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
       >
         {/* Layer 1 (z-0): Stationary Folder Backing (Exact match to PNG tab silhouette: x=0..96, y=0..17; body y=18..162 in 276×163) */}
         <div
