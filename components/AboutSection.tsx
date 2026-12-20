@@ -55,14 +55,14 @@ export function AboutSection({
   const goToSlide = (nextIdx: number, direction: 1 | -1) => {
     setSlideDirection(direction);
     setSlideIndex(
-      (nextIdx + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length
+      (nextIdx + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length,
     );
   };
 
   const goToFigmaSlide = (nextIdx: number, direction: 1 | -1) => {
     setFigmaDir(direction);
     setFigmaSlide(
-      (nextIdx + CREATIVE_POSTERS.length) % CREATIVE_POSTERS.length
+      (nextIdx + CREATIVE_POSTERS.length) % CREATIVE_POSTERS.length,
     );
   };
 
@@ -90,7 +90,7 @@ export function AboutSection({
         } else if (e.key === "ArrowLeft") {
           setSlideDirection(-1);
           setSlideIndex(
-            (i) => (i - 1 + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length
+            (i) => (i - 1 + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length,
           );
         }
       } else if (activeShowcase === "figma") {
@@ -100,7 +100,7 @@ export function AboutSection({
         } else if (e.key === "ArrowLeft") {
           setFigmaDir(-1);
           setFigmaSlide(
-            (i) => (i - 1 + CREATIVE_POSTERS.length) % CREATIVE_POSTERS.length
+            (i) => (i - 1 + CREATIVE_POSTERS.length) % CREATIVE_POSTERS.length,
           );
         }
       }
@@ -140,15 +140,6 @@ export function AboutSection({
               sizes="(max-width: 1024px) 100vw, 66vw"
               className="object-cover"
             />
-            {/* Dark-mode crisp off-white label override positioned over the baked-in header region of Group 20.png */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[66.8%] top-[10.8%] hidden -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[6px] bg-[#141418]/85 px-3 py-1 backdrop-blur-[2px] dark:flex sm:px-4"
-            >
-              <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#ECEBE6] sm:text-[13px]">
-                CHENNAI, TAMILNADU, INDIA
-              </span>
-            </div>
           </div>
 
           {/* Clean Large Left-Side Pop-Out Over Bio Card (Right Music Player Stays 100% Untouched) */}

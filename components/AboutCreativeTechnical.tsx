@@ -144,7 +144,18 @@ export function AboutCreativeTechnical() {
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-20 px-[5%] pb-8 pt-6 sm:px-10 lg:px-[72px] xl:px-[96px]">
-      {/* CREATIVE. SECTION */}
+      {/* 1. TECHNICAL. SECTION (FIRST) */}
+      <section aria-labelledby="technical-heading" className="flex flex-col gap-6">
+        <h2
+          id="technical-heading"
+          className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
+        >
+          Tech<span className="text-[var(--accent)]">nical.</span>
+        </h2>
+        <TechnicalFlipbook />
+      </section>
+
+      {/* 2. CREATIVE. SECTION (SECOND) */}
       <section aria-labelledby="creative-heading" className="flex flex-col gap-6">
         <h2
           id="creative-heading"
@@ -318,17 +329,6 @@ export function AboutCreativeTechnical() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* TECHNICAL. SECTION */}
-      <section aria-labelledby="technical-heading" className="flex flex-col gap-6">
-        <h2
-          id="technical-heading"
-          className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
-        >
-          Tech<span className="text-[var(--accent)]">nical.</span>
-        </h2>
-        <TechnicalFlipbook />
       </section>
 
       {/* Full-Screen Lightbox Preview */}
