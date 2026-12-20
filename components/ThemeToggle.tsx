@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 
 export type ThemePreference = "dark" | "light" | "system";
 
@@ -31,7 +31,7 @@ export function applyThemePreference(pref: ThemePreference): void {
   if (themeMeta) {
     themeMeta.setAttribute(
       "content",
-      resolved === "dark" ? "#171614" : "#FBF8F3"
+      resolved === "dark" ? "#181A1F" : "#ECEBE6"
     );
   }
   window.dispatchEvent(
@@ -39,18 +39,8 @@ export function applyThemePreference(pref: ThemePreference): void {
   );
 }
 
-const OPTIONS: {
-  value: ThemePreference;
-  label: string;
-  Icon: typeof Moon;
-}[] = [
-  { value: "light", label: "Light", Icon: Sun },
-  { value: "dark", label: "Dark", Icon: Moon },
-  { value: "system", label: "System", Icon: Monitor },
-];
-
 export function ThemeToggle() {
-  const [preference, setPreference] = useState<ThemePreference>("light");
+  const [resolved, setResolved] = useState<"light" | "dark">("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -58,74 +48,51 @@ export function ThemeToggle() {
     try {
       const stored = localStorage.getItem(THEME_STORAGE_KEY);
       if (stored === "dark" || stored === "light" || stored === "system") {
-        setPreference(stored);
+        setResolved(resolveTheme(stored));
       } else {
-        setPreference("light");
+        setResolved("light");
       }
     } catch {
-      setPreference("light");
+      setResolved("light");
     }
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleMediaChange = () => {
-      try {
-        const stored = localStorage.getItem(THEME_STORAGE_KEY);
-        if (stored === "system") {
-          document.documentElement.dataset.theme = mediaQuery.matches
-            ? "dark"
-            : "light";
-        }
-      } catch {
-        // Ignore
-      }
-    };
 
     const handleThemeEvent = (event: Event) => {
       const customEvent = event as CustomEvent<ThemePreference>;
       if (customEvent.detail) {
-        setPreference(customEvent.detail);
+        setResolved(resolveTheme(customEvent.detail));
       }
     };
 
-    mediaQuery.addEventListener("change", handleMediaChange);
     window.addEventListener("theme-change", handleThemeEvent);
     return () => {
-      mediaQuery.removeEventListener("change", handleMediaChange);
       window.removeEventListener("theme-change", handleThemeEvent);
     };
   }, []);
 
-  const handleSelect = useCallback((next: ThemePreference) => {
-    setPreference(next);
+  const handleToggle = useCallback(() => {
+    const next: ThemePreference = resolved === "dark" ? "light" : "dark";
+    setResolved(next);
     applyThemePreference(next);
-  }, []);
+  }, [resolved]);
+
+  const isDark = mounted && resolved === "dark";
 
   return (
-    <div
-      role="group"
-      aria-label="Color theme"
-      className="inline-flex items-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5"
+    <button
+      type="button"
+      onClick={handleToggle}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-pressed={isDark}
+      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--nav-pill-active)] p-1 shadow-inner transition-transform duration-150 hover:scale-[1.03]"
     >
-      {OPTIONS.map(({ value, label, Icon }) => {
-        const active = mounted ? preference === value : value === "light";
-        return (
-          <button
-            key={value}
-            type="button"
-            onClick={() => handleSelect(value)}
-            aria-label={`${label} theme`}
-            aria-pressed={active}
-            title={`${label} theme`}
-            className={`inline-flex h-7 w-7 items-center justify-center rounded-[4px] transition-colors duration-150 ${
-              active
-                ? "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
-                : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        );
-      })}
-    </div>
+      <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-[var(--pill-bg)] text-[var(--text-primary)] shadow-[0_1px_2px_rgba(17,17,17,0.14)]">
+        {isDark ? (
+          <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </span>
+    </button>
   );
 }

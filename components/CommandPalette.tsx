@@ -256,9 +256,9 @@ export function CommandPalette() {
         id: "theme-light",
         group: "Switch",
         label: "Theme: Light",
-        hint: "Warm alabaster ground",
+        hint: "Warm stone ground",
         shortcut: "T L",
-        keywords: "theme light day mode alabaster",
+        keywords: "theme light day mode stone",
         action: () => {
           applyThemePreference("light");
           closeDialog();

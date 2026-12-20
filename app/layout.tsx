@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Antonio,
+  Great_Vibes,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -16,19 +21,33 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+});
+
+const antonio = Antonio({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-condensed",
+  display: "swap",
+});
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://soumikkar.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Soumik Kar — Systems & AI Engineer",
+    default: "Soumik Kar — AI & Full-Stack Engineer",
     template: "%s — Soumik Kar",
   },
   description:
-    "Builder. Researcher. Explorer. Computer Science undergraduate at SRMIST building full-stack logistics platforms, actuarial pricing engines, and computer vision pipelines.",
+    "Builder. Thinker. Tinkerer. I build software that ships—end to end. Full-stack systems, guarded LLM orchestration, computer vision pipelines, and resilient backend infrastructure.",
   keywords: [
     "Soumik Kar",
-    "Systems & AI Engineer",
+    "AI & Full-Stack Engineer",
     "Clarify AI",
     "MariScope",
     "NLDB Engine",
@@ -43,16 +62,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    title: "Soumik Kar — Systems & AI Engineer",
+    title: "Soumik Kar — AI & Full-Stack Engineer",
     description:
-      "Clean architecture. Real systems. Production AI pipelines, actuarial pricing engines, and full-stack platforms.",
+      "I build software that ships—end to end. Full-stack systems, guarded LLM orchestration, and computer vision pipelines.",
     siteName: "Soumik Kar",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Soumik Kar — Systems & AI Engineer",
-    description:
-      "Builder. Researcher. Explorer. Clean architecture. Real systems.",
+    title: "Soumik Kar — AI & Full-Stack Engineer",
+    description: "Builder. Thinker. Tinkerer. AI & Full-Stack Engineer.",
   },
   robots: {
     index: true,
@@ -62,12 +80,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF8F3" },
-    { media: "(prefers-color-scheme: dark)", color: "#171614" },
+    { media: "(prefers-color-scheme: light)", color: "#ECEBE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#181A1F" },
   ],
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('editorial-theme');var r=t==='dark'?'dark':'light';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='dark'?'#171614':'#FBF8F3');}}catch(e){document.documentElement.dataset.theme='light';}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('editorial-theme');var r=t==='dark'?'dark':'light';document.documentElement.dataset.theme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='dark'?'#181A1F':'#ECEBE6');}}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export default function RootLayout({
   children,
@@ -79,10 +97,10 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${greatVibes.variable} ${antonio.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#FBF8F3" />
+        <meta name="theme-color" content="#ECEBE6" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">

@@ -4,55 +4,61 @@
 
 :root,
 [data-theme="light"] {
-  /* Warm Editorial Minimalist Tokens */
-  --bg-canvas: #FBF8F3;
-  --bg-surface: #F2EDE4;
-  --bg-surface-hover: #EAE3D7;
-  --text-primary: #1A1918;
-  --text-secondary: #6E6A63;
+  /* Warm Stone Homepage Palette */
+  --bg-canvas: #ECEBE6;
+  --bg-surface: #E3E0D8;
+  --bg-surface-hover: #DBD6CC;
+  --text-primary: #111111;
+  --text-secondary: #5B564F;
   --accent-primary: #A0401E;
-  --border-subtle: #E6E0D6;
+  --border-subtle: rgba(74, 53, 37, 0.16);
+  --nav-pill-active: #DFD7CE;
+  --espresso: #4A3525;
+  --pill-bg: #ECEBE6;
 
   /* Semantic aliases for shared components & deep-dive routes */
-  --bg: #FBF8F3;
-  --surface: #F2EDE4;
-  --surface-2: #EAE3D7;
-  --surface-hover: #EAE3D7;
-  --fg: #1A1918;
-  --muted: #6E6A63;
-  --line: #E6E0D6;
-  --line-strong: #D4CCC0;
+  --bg: #ECEBE6;
+  --surface: #E3E0D8;
+  --surface-2: #DFD7CE;
+  --surface-hover: #DBD6CC;
+  --fg: #111111;
+  --muted: #5B564F;
+  --line: rgba(74, 53, 37, 0.16);
+  --line-strong: rgba(74, 53, 37, 0.30);
   --accent: #A0401E;
-  --accent-soft: rgba(160, 64, 30, 0.08);
-  --accent-ink: #FBF8F3;
+  --accent-soft: rgba(160, 64, 30, 0.09);
+  --accent-ink: #ECEBE6;
   --danger: #991B1B;
-  --backdrop: rgba(26, 25, 24, 0.42);
+  --backdrop: rgba(17, 17, 17, 0.42);
   --card-shadow: none;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #171614;
-  --bg-surface: #211F1C;
-  --bg-surface-hover: #2B2824;
-  --text-primary: #FBF8F3;
-  --text-secondary: #A9A297;
+  --bg-canvas: #181A1F;
+  --bg-surface: #21242B;
+  --bg-surface-hover: #2A2E37;
+  --text-primary: #ECEBE6;
+  --text-secondary: #A9A69E;
   --accent-primary: #DF7B57;
-  --border-subtle: #322E29;
+  --border-subtle: rgba(236, 235, 230, 0.14);
+  --nav-pill-active: #2E323B;
+  --espresso: #8A6B52;
+  --pill-bg: #21242B;
 
-  --bg: #171614;
-  --surface: #211F1C;
-  --surface-2: #2B2824;
-  --surface-hover: #34302B;
-  --fg: #FBF8F3;
-  --muted: #A9A297;
-  --line: #322E29;
-  --line-strong: #47423B;
+  --bg: #181A1F;
+  --surface: #21242B;
+  --surface-2: #2A2E37;
+  --surface-hover: #323742;
+  --fg: #ECEBE6;
+  --muted: #A9A69E;
+  --line: rgba(236, 235, 230, 0.14);
+  --line-strong: rgba(236, 235, 230, 0.28);
   --accent: #DF7B57;
   --accent-soft: rgba(223, 123, 87, 0.14);
-  --accent-ink: #171614;
+  --accent-ink: #181A1F;
   --danger: #FCA5A5;
-  --backdrop: rgba(12, 11, 10, 0.72);
+  --backdrop: rgba(10, 11, 13, 0.72);
   --card-shadow: none;
   color-scheme: dark;
 }
@@ -117,10 +123,10 @@
 }
 
 .type-display {
-  font-size: clamp(2.75rem, 6.5vw, 4.75rem);
-  font-weight: 600;
-  line-height: 1.03;
-  letter-spacing: -0.03em;
+  font-size: clamp(3.25rem, 7.2vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 .type-h2 {
@@ -151,6 +157,11 @@
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.5;
+}
+
+[data-theme="dark"] .hero-sketch {
+  filter: invert(0.92) contrast(1.05);
+  mix-blend-mode: screen;
 }
 
 /* Native <dialog> backdrop for CommandPalette */

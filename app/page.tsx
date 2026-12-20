@@ -1,4 +1,4 @@
-import { Header } from "@/components/Header";
+import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { Principles } from "@/components/Principles";
@@ -16,7 +16,7 @@ export default function HomePage() {
       className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]"
     >
       {/* 1. Top Navigation Bar */}
-      <Header />
+      <Navbar />
 
       <main id="main-content">
         {/* 2. Hero / Intro Block */}

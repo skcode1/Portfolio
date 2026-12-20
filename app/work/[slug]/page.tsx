@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FLAGSHIP_PROJECTS } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
-import { Header } from "@/components/Header";
+import { Navbar } from "@/components/Navbar";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { CommandPalette } from "@/components/CommandPalette";
 
@@ -49,7 +49,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <div id="top" className="min-h-screen bg-bg text-fg">
-      <Header />
+      <Navbar />
 
       <main
         id="main-content"

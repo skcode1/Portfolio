@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: ["selector", '[data-theme="dark"]'],
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -37,6 +38,8 @@ const config: Config = {
           "SFMono-Regular",
           "monospace",
         ],
+        script: ["var(--font-script)", "cursive"],
+        condensed: ["var(--font-condensed)", "sans-serif"],
       },
       borderRadius: {
         editorial: "4px",

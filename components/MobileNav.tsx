@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 interface NavLink {
   label: string;
   href: string;
+  active?: boolean;
 }
 
 export function MobileNav({ links }: { links: NavLink[] }) {
@@ -24,14 +25,14 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="mobile-nav-drawer"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
       >
         {open ? (
           <X className="h-4 w-4" aria-hidden="true" />
@@ -52,7 +53,11 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-[4px] px-3 py-2 text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+                  className={`block rounded-full px-4 py-2 text-[12px] font-medium tracking-[0.06em] transition-colors ${
+                    item.active
+                      ? "bg-[#DFD7CE] text-[#111111] shadow-inner dark:bg-[var(--nav-pill-active)] dark:text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+                  }`}
                 >
                   {item.label}
                 </Link>
@@ -62,9 +67,9 @@ export function MobileNav({ links }: { links: NavLink[] }) {
               <Link
                 href="/#contact"
                 onClick={() => setOpen(false)}
-                className="inline-flex w-full items-center justify-center rounded-[4px] bg-[var(--text-primary)] px-[14px] py-[8px] text-[12px] font-medium text-[var(--bg-canvas)]"
+                className="inline-flex w-full items-center justify-center rounded-full border border-[#111111] bg-[#222428] px-5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-[#ECEBE6] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
               >
-                Get in touch →
+                GET IN TOUCH
               </Link>
             </li>
           </ul>
