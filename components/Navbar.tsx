@@ -199,7 +199,7 @@ export function Navbar() {
           </nav>
 
           {/* Right Zone — ⌘K + Layered Theme Switch + Sculpted CTA */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-3.5">
             <button
               type="button"
               onClick={() =>

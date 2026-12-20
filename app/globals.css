@@ -306,6 +306,13 @@
   animation-play-state: paused;
 }
 
+/* Smooth View Transitions API theme crossfade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Native <dialog> backdrop for CommandPalette */
 dialog.cmd-dialog::backdrop {
   background-color: var(--backdrop);
