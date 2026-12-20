@@ -1,35 +1,35 @@
 import { Hero } from "@/components/Hero";
-import { ProofSection } from "@/components/ProofSection";
+import { About } from "@/components/About";
 import { Principles } from "@/components/Principles";
+import { ProofSection } from "@/components/ProofSection";
 import { Stack } from "@/components/Stack";
 import { Experience } from "@/components/Experience";
 import { Archive } from "@/components/Archive";
-import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      {/* 1. Hero / Intro Block (100dvh full-viewport lock) */}
+      {/* 1. HOME (#top) */}
       <Hero />
 
-      {/* 2. Clean Editorial Proof & Outcome Ledger */}
+      {/* 2. ABOUT (#about) */}
+      <About />
+      <Principles />
+
+      {/* 3. PROJECTS (#work) */}
       <ProofSection />
 
-      {/* 3. Lab: Focus, Principles, Architecture & Stack */}
-      <Principles />
+      {/* 4. STACK (#stack) */}
       <Stack />
 
-      {/* 4. Open Source, Experience & Repository Archive */}
+      {/* 5. EXPERIENCE (#experience) */}
+      <Experience />
       <div id="open-source" className="scroll-mt-24">
-        <Experience />
         <Archive />
       </div>
 
-      {/* 5. About & Credentials */}
-      <About />
-
-      {/* 6. Contact & Footer */}
+      {/* 6. CONTACT (#contact) */}
       <Contact />
     </div>
   );

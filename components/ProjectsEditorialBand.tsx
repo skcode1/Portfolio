@@ -119,7 +119,7 @@ export function ProjectsEditorialBand() {
             <motion.article
               key={card.title}
               {...motionProps(index + 1)}
-              className="group flex min-h-[250px] flex-col justify-between bg-[var(--surface-2)]/75 p-7 transition-colors duration-200 hover:bg-[var(--surface-hover)]/80 sm:p-9 dark:border dark:border-[var(--line)] dark:bg-[var(--surface)] dark:hover:border-[var(--line-strong)]"
+              className="group flex min-h-[250px] flex-col justify-between rounded-[4px] bg-[var(--grid-surface)] p-7 transition-colors duration-200 hover:bg-[var(--grid-surface-hover)] sm:p-9"
             >
               <div>
                 <h2 className="font-sans text-[19px] font-medium text-[var(--fg)]">
@@ -175,10 +175,8 @@ export function ProjectsEditorialBand() {
             <Link
               key={row.title}
               href={row.href}
-              className={`group grid grid-cols-1 items-center gap-2 px-6 py-[18px] transition-colors duration-200 hover:bg-[var(--surface-hover)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:grid-cols-[1.5fr_1fr_1.4fr_auto] sm:gap-4 ${
-                row.tinted
-                  ? "bg-[var(--surface-2)]/75 dark:border dark:border-[var(--line)] dark:bg-[var(--surface)]"
-                  : "bg-transparent"
+              className={`group grid grid-cols-1 items-center gap-2 px-6 py-[18px] transition-colors duration-200 hover:bg-[var(--grid-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:grid-cols-[1.5fr_1fr_1.4fr_auto] sm:gap-4 ${
+                row.tinted ? "bg-[var(--grid-surface)]" : "bg-transparent"
               }`}
             >
               <span className="text-[15.5px] font-medium text-[var(--fg)]">

@@ -8,9 +8,11 @@
   --bg: #ECEBE6;
   --surface: #F7F6F2;
   --surface-2: #E2E0D8;
+  --grid-surface: #E2DFD6;
+  --grid-surface-hover: #D8D4C9;
   --surface-recessed: #DFD7CE;
   --surface-hover: #DBD6CC;
-  --fg: #111111;
+  --fg: #1F2227;
   --fg-body: #2A2D34;
   --muted: #525763;
   --earth-rim: #4A3525;
@@ -52,6 +54,8 @@
   --bg: #09090B;
   --surface: #111113;
   --surface-2: #18181B;
+  --grid-surface: #131316;
+  --grid-surface-hover: #1E1E24;
   --surface-recessed: #18181B;
   --surface-hover: #202024;
 
