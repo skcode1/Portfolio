@@ -23,6 +23,7 @@ interface TrackItem {
   type: "youtube" | "link";
   durationSec: number;
   disc: string;
+  url?: string;
 }
 
 const SOCIALS = [
@@ -101,6 +102,7 @@ const TRACKS: TrackItem[] = [
     type: "youtube",
     durationSec: 180,
     disc: "/images/Neon Night Motion Disc 1.png",
+    url: "https://youtu.be/4K6n5nHNHh0?si=5YBW0h6jpkK8hDAv",
   },
   {
     id: "khat",
@@ -109,6 +111,7 @@ const TRACKS: TrackItem[] = [
     type: "youtube",
     durationSec: 195,
     disc: "/images/Nautical Journey CD Artwork 1.png",
+    url: "https://youtu.be/wifuE4pd2-Q?si=1imolf37vKX6O7-f",
   },
   {
     id: "vastos",
@@ -304,17 +307,19 @@ export function AboutMediaWidget() {
                 {TRACKS.map((track, idx) => {
                   const isSelected = idx === activeIndex;
                   return (
-                    <button
+                    <div
                       key={track.id}
-                      type="button"
-                      onClick={() => selectTrack(idx)}
-                      className={`group flex h-[38px] w-full items-center justify-between gap-2 rounded-[10px] border px-2 text-left backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                      className={`group flex h-[38px] w-full items-center justify-between gap-2 rounded-[10px] border px-2 backdrop-blur-md transition-all ${
                         isSelected
                           ? "border-white/75 bg-gradient-to-r from-white/55 via-white/35 to-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_3px_10px_rgba(0,0,0,0.12)] dark:border-white/30 dark:from-white/20 dark:via-white/10 dark:to-white/5"
                           : "border-white/40 bg-gradient-to-r from-white/30 via-white/15 to-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] hover:border-white/60 hover:from-white/45 dark:border-white/10 dark:from-white/10 dark:via-white/5 dark:to-transparent dark:hover:border-white/25 dark:hover:from-white/15"
                       }`}
                     >
-                      <div className="flex min-w-0 items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => selectTrack(idx)}
+                        className="flex min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[6px]"
+                      >
                         <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-white/60 shadow-sm">
                           <Image
                             src={track.disc}
@@ -332,19 +337,28 @@ export function AboutMediaWidget() {
                             {track.subtitle}
                           </p>
                         </div>
-                      </div>
-                      {track.type === "youtube" ? (
-                        <Youtube
-                          aria-hidden="true"
-                          className="h-4 w-4 shrink-0 fill-red-600 text-white"
-                        />
+                      </button>
+
+                      {track.type === "youtube" && track.url ? (
+                        <a
+                          href={track.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Watch ${track.title} on YouTube`}
+                          className="inline-flex shrink-0 items-center justify-center rounded-sm transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        >
+                          <Youtube
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 fill-red-600 text-white"
+                          />
+                        </a>
                       ) : (
                         <ArrowRight
                           aria-hidden="true"
                           className="h-3.5 w-3.5 shrink-0 text-[#1A1918]/80 transition-transform group-hover:translate-x-0.5 dark:text-[#DFD7CE]/80"
                         />
                       )}
-                    </button>
+                    </div>
                   );
                 })}
               </div>
@@ -375,26 +389,50 @@ export function AboutMediaWidget() {
                 />
               </div>
               <div className="min-w-0 leading-tight">
-                <p className="truncate font-sans text-[19px] font-extrabold text-[#4A2E1B]">
-                  {active.title}
-                </p>
+                {active.url ? (
+                  <a
+                    href={active.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block truncate font-sans text-[19px] font-extrabold text-[#4A2E1B] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D2818] rounded-sm"
+                  >
+                    {active.title}
+                  </a>
+                ) : (
+                  <p className="truncate font-sans text-[19px] font-extrabold text-[#4A2E1B]">
+                    {active.title}
+                  </p>
+                )}
                 <p className="truncate font-sans text-[11px] font-bold uppercase tracking-wider text-white/90">
                   {active.subtitle}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-1 pr-1">
-              {active.type === "youtube" && (
+            {active.type === "youtube" && active.url ? (
+              <a
+                href={active.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${active.title} on YouTube`}
+                className="inline-flex items-center gap-1 rounded-sm pr-1 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D2818]"
+              >
                 <Youtube
                   aria-hidden="true"
                   className="h-4 w-4 fill-red-600 text-white"
                 />
-              )}
-              <ArrowRight
-                aria-hidden="true"
-                className="h-4 w-4 text-[#1A1918]"
-              />
-            </div>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 text-[#1A1918]"
+                />
+              </a>
+            ) : (
+              <div className="flex items-center gap-1 pr-1">
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 text-[#1A1918]"
+                />
+              </div>
+            )}
           </div>
 
           {/* Interactive Scrubber + Amatic SC Timestamps */}

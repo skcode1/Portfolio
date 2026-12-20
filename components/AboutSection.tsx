@@ -2,19 +2,26 @@ import Image from "next/image";
 import { AboutMediaWidget } from "@/components/AboutMediaWidget";
 import { AboutFolders } from "@/components/AboutFolders";
 
-export function AboutSection() {
+export function AboutSection({
+  showHeading = true,
+}: {
+  showHeading?: boolean;
+}) {
   return (
     <section
       id="about"
-      aria-labelledby="about-heading"
+      aria-labelledby={showHeading ? "about-heading" : undefined}
+      aria-label={showHeading ? undefined : "About Soumik Kar"}
       className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
     >
-      <h2
-        id="about-heading"
-        className="mb-8 font-sans text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
-      >
-        About.
-      </h2>
+      {showHeading && (
+        <h2
+          id="about-heading"
+          className="mb-8 font-sans text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
+        >
+          About.
+        </h2>
+      )}
 
       {/* Top 2-Column Bento: Bio Card (left 8 cols) + CD Player Widget (right 4 cols) */}
       <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">

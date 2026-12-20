@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PROFILE } from "@/data/profile";
-import { About } from "@/components/About";
+import { AboutSection } from "@/components/AboutSection";
 import { Principles } from "@/components/Principles";
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function AboutPage() {
         </p>
       </header>
 
-      <About />
+      <AboutSection showHeading={false} />
       <Principles />
 
       <section

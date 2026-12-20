@@ -176,7 +176,7 @@ export function AboutFolders() {
                         initial={
                           shouldReduceMotion
                             ? { opacity: 0, x: targetX, y: targetY }
-                            : { opacity: 0, x: 0, y: 40, scale: 0.85, rotate: 0 }
+                            : { opacity: 0, x: 0, y: 36, scale: 0.88, rotate: 0 }
                         }
                         animate={{
                           opacity: 1,
@@ -188,35 +188,39 @@ export function AboutFolders() {
                         exit={
                           shouldReduceMotion
                             ? { opacity: 0, x: targetX, y: targetY }
-                            : { opacity: 0, x: 0, y: 30, scale: 0.88, rotate: 0 }
+                            : { opacity: 0, x: 0, y: 24, scale: 0.9, rotate: 0 }
                         }
                         transition={
                           shouldReduceMotion
                             ? { duration: 0.14 }
                             : {
                                 type: "spring",
-                                stiffness: 280,
-                                damping: 22,
-                                delay: index * 0.06,
+                                stiffness: 360,
+                                damping: 28,
+                                mass: 0.8,
+                                delay: index * 0.04,
                               }
                         }
                         whileHover={
                           shouldReduceMotion
                             ? undefined
                             : {
-                                y: targetY - 12,
-                                scale: 1.03,
+                                y: targetY - 10,
+                                scale: 1.02,
                                 zIndex: 40,
                               }
                         }
+                        style={{ willChange: "transform, opacity" }}
                         onClick={() => setLightboxPaper(paper)}
-                        className={`absolute inset-x-[7%] top-0 ${zClass} aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[6px] bg-transparent drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)] transition-all hover:drop-shadow-[0_20px_32px_rgba(0,0,0,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
+                        className={`absolute inset-x-[7%] top-0 ${zClass} aspect-[4/3] transform-gpu cursor-zoom-in overflow-hidden rounded-[6px] bg-transparent drop-shadow-[0_12px_20px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
                       >
                         <Image
                           src={paper.src}
                           alt={paper.label}
                           fill
+                          priority
                           unoptimized
+                          sizes="(max-width: 768px) 80vw, 320px"
                           className="object-cover object-top"
                         />
                       </motion.button>
