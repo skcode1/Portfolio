@@ -114,24 +114,6 @@
   --nav-pill-active: var(--surface-2);
   --espresso: rgba(255, 255, 255, 0.16);
   --pill-bg: var(--surface);
-  --folder-glass-bg: linear-gradient(
-    145deg,
-    rgba(30, 30, 36, 0.78) 0%,
-    rgba(17, 17, 20, 0.62) 55%,
-    rgba(24, 24, 29, 0.74) 100%
-  );
-  --folder-glass-notch-fill: rgba(22, 22, 27, 0.72);
-  --folder-glass-sheen: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.03) 38%,
-    rgba(255, 255, 255, 0) 55%
-  );
-  --folder-glass-border: rgba(255, 255, 255, 0.18);
-  --folder-glass-edge-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 -10px 28px rgba(0, 0, 0, 0.32);
   color-scheme: dark;
 }
 
@@ -415,46 +397,6 @@
   --folder-from: #5E2110;
   --folder-mid: #3D1308;
   --folder-to: #240903;
-}
-
-/* =========================================================
-   DARK MODE — Monochrome Spectrum (Lightest 01 → Darkest 06)
-   Palette: #F6F6F4, #D4D4D9, #9A9AA3, #5A5A63, #2E2E33, #111114
-   ========================================================= */
-[data-theme="dark"] [data-folder="01"] {
-  --folder-from: #FFFFFF;
-  --folder-mid: #F6F6F4;
-  --folder-to: #E3E3E0;
-}
-
-[data-theme="dark"] [data-folder="02"] {
-  --folder-from: #E5E5E9;
-  --folder-mid: #D4D4D9;
-  --folder-to: #B8B8C0;
-}
-
-[data-theme="dark"] [data-folder="03"] {
-  --folder-from: #B3B3BC;
-  --folder-mid: #9A9AA3;
-  --folder-to: #7C7C86;
-}
-
-[data-theme="dark"] [data-folder="04"] {
-  --folder-from: #73737E;
-  --folder-mid: #5A5A63;
-  --folder-to: #42424A;
-}
-
-[data-theme="dark"] [data-folder="05"] {
-  --folder-from: #42424A;
-  --folder-mid: #2E2E33;
-  --folder-to: #1F1F24;
-}
-
-[data-theme="dark"] [data-folder="06"] {
-  --folder-from: #222228;
-  --folder-mid: #111114;
-  --folder-to: #08080A;
 }
 
 .folder-gradient-cover {

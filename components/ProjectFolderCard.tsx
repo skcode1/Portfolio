@@ -12,7 +12,7 @@ export function ProjectFolderCard({ project }: { project: FlagshipProject }) {
         background:
           "linear-gradient(135deg, var(--folder-from) 0%, var(--folder-mid) 52%, var(--folder-to) 100%)",
       }}
-      className="group relative block h-[340px] w-full overflow-hidden rounded-[20px] border border-[var(--line)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--line-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group relative block h-[340px] w-full overflow-hidden rounded-[20px] border border-[#1A1918]/10 transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1918]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {/* Layer 2: Hover-Reveal App Squircle Badge (Top Pocket) */}
       <div
@@ -57,12 +57,12 @@ export function ProjectFolderCard({ project }: { project: FlagshipProject }) {
             style={{ background: "var(--folder-glass-sheen)" }}
           />
 
-          <span className="relative z-10 -mt-7 font-sans text-[22px] font-semibold leading-none text-[var(--fg)] tabular-nums">
+          <span className="relative z-10 -mt-7 font-sans text-[22px] font-semibold leading-none text-[#1A1918] tabular-nums">
             {project.number}
           </span>
           <span
             aria-hidden="true"
-            className="relative z-10 mt-0.5 text-[15px] text-[var(--muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--fg)] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+            className="relative z-10 mt-0.5 text-[15px] text-[#4A4642] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1A1918] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
           >
             ↗
           </span>
@@ -76,22 +76,22 @@ export function ProjectFolderCard({ project }: { project: FlagshipProject }) {
           borderTop: "1px solid var(--folder-glass-border)",
         }}
       >
-        <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--muted)]">
-          <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
+        <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#4A4642]">
+          <span className="inline-flex items-center gap-1.5 text-[#5A3A22]">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+              className="h-1.5 w-1.5 rounded-full bg-[#5A3A22]"
             />
             <span className="truncate">{project.category}</span>
           </span>
           <span className="shrink-0 tabular-nums">{project.year}</span>
         </div>
 
-        <h3 className="mt-1.5 font-sans text-[19px] font-semibold leading-snug text-[var(--fg)]">
+        <h3 className="mt-1.5 font-sans text-[19px] font-semibold leading-snug text-[#1A1918]">
           {project.title}
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--muted)]">
+        <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#4A4642]">
           {project.summary}
         </p>
       </div>
