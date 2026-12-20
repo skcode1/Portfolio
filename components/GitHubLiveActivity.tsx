@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   BookMarked,
   ExternalLink,
@@ -15,9 +15,26 @@ type ContributionDay = {
   level: 0 | 1 | 2 | 3 | 4;
 };
 
-type YearData = {
-  total?: Record<string, number>;
+type TelemetryResponse = {
+  syncedAt?: string;
+  year?: number;
+  profile?: {
+    publicRepos: number;
+    followers: number;
+    following: number;
+  } | null;
+  totalContributions?: number;
   contributions?: ContributionDay[];
+  contributedRepos?: string[];
+  otherRepoCount?: number;
+  activityPct?: {
+    commits: number;
+    prs: number;
+    issues: number;
+    review: number;
+  };
+  commitRepos?: CommitRepo[];
+  createdRepos?: CreatedRepo[];
 };
 
 type CommitRepo = {
@@ -32,20 +49,6 @@ type CreatedRepo = {
   date: string;
   isFork?: boolean;
   url: string;
-};
-
-type GitHubEvent = {
-  type?: string;
-  repo?: { name?: string };
-  payload?: { size?: number; commits?: unknown[] };
-};
-
-type GitHubRepoPayload = {
-  full_name?: string;
-  language?: string | null;
-  created_at?: string;
-  fork?: boolean;
-  html_url?: string;
 };
 
 const YEARS = [2026, 2025, 2024, 2023] as const;
@@ -130,6 +133,19 @@ export function GitHubLiveActivity() {
     issues: FALLBACK_STATS_2026.issuesPct,
     review: FALLBACK_STATS_2026.reviewPct,
   });
+  const [contributedRepos, setContributedRepos] = useState<string[]>(
+    FALLBACK_STATS_2026.contributedRepos
+  );
+  const [otherRepoCount, setOtherRepoCount] = useState<number>(
+    FALLBACK_STATS_2026.otherRepoCount
+  );
+  const [profileStats, setProfileStats] = useState<{
+    publicRepos: number;
+    followers: number;
+    following: number;
+  } | null>(null);
+  const [syncedAt, setSyncedAt] = useState<string | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Track active light/dark theme via data-theme attribute
   useEffect(() => {
@@ -144,113 +160,59 @@ export function GitHubLiveActivity() {
     return () => obs.disconnect();
   }, []);
 
-  // Fetch live contribution calendar for the selected year
-  useEffect(() => {
-    let active = true;
-    fetch(
-      `https://github-contributions-api.jogruber.de/v4/skcode1?y=${selectedYear}`
-    )
-      .then((res) => res.json())
-      .then((data: YearData) => {
-        if (!active || !data.contributions?.length) return;
+  // Real-time fetch via /api/github with 60s auto-refresh
+  const loadTelemetry = useCallback(async (year: number) => {
+    setIsRefreshing(true);
+    try {
+      const res = await fetch(`/api/github?year=${year}`, {
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as TelemetryResponse;
+      if (Array.isArray(data.contributions) && data.contributions.length > 0) {
         setDays(data.contributions);
-        const yearSum =
-          data.total?.[String(selectedYear)] ??
-          data.contributions.reduce((s, d) => s + d.count, 0);
-        setTotalCount(yearSum);
-      })
-      .catch(() => {
-        if (!active) return;
-        setDays([]);
-      });
-    return () => {
-      active = false;
-    };
-  }, [selectedYear]);
-
-  // Fetch live recent public events to sync commits & created repos
-  useEffect(() => {
-    let active = true;
-    fetch("https://api.github.com/users/skcode1/events/public?per_page=100")
-      .then((res) => (res.ok ? res.json() : []))
-      .then((events: GitHubEvent[]) => {
-        if (!active || !Array.isArray(events) || events.length === 0) return;
-
-        const commitMap = new Map<string, number>();
-        let pushCount = 0;
-        let prCount = 0;
-        let issueCount = 0;
-        let reviewCount = 0;
-
-        for (const ev of events) {
-          const repoName = ev.repo?.name ?? "";
-          if (ev.type === "PushEvent" && repoName) {
-            const c = ev.payload?.size ?? ev.payload?.commits?.length ?? 1;
-            pushCount += c;
-            commitMap.set(repoName, (commitMap.get(repoName) ?? 0) + c);
-          } else if (ev.type === "PullRequestEvent") {
-            prCount += 1;
-          } else if (ev.type === "IssuesEvent") {
-            issueCount += 1;
-          } else if (ev.type === "PullRequestReviewEvent") {
-            reviewCount += 1;
-          }
-        }
-
-        const totalEvents = pushCount + prCount + issueCount + reviewCount;
-        if (totalEvents > 0) {
-          setActivityPct({
-            commits: Math.round((pushCount / totalEvents) * 100),
-            prs: Math.round((prCount / totalEvents) * 100),
-            issues: Math.round((issueCount / totalEvents) * 100),
-            review: Math.round((reviewCount / totalEvents) * 100),
-          });
-        }
-
-        if (commitMap.size > 0) {
-          const liveCommits = Array.from(commitMap.entries())
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 4)
-            .map(([name, commits]) => ({
-              name,
-              commits,
-              url: `https://github.com/${name}`,
-            }));
-          setCommitRepos(liveCommits);
-        }
-      })
-      .catch(() => {
-        // Keep FALLBACK_STATS_2026 silently on rate limit / offline
-      });
-
-    fetch(
-      "https://api.github.com/users/skcode1/repos?sort=created&per_page=2"
-    )
-      .then((res) => (res.ok ? res.json() : []))
-      .then((repos: GitHubRepoPayload[]) => {
-        if (!active || !Array.isArray(repos) || repos.length === 0) return;
-        const parsed = repos
-          .filter((r) => Boolean(r.full_name && r.html_url))
-          .map((r) => ({
-            name: r.full_name as string,
-            language: r.language || "TypeScript",
-            date: r.created_at
-              ? new Date(r.created_at).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })
-              : "",
-            isFork: Boolean(r.fork),
-            url: r.html_url as string,
-          }));
-        if (parsed.length > 0) setCreatedRepos(parsed);
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-    };
+      }
+      if (typeof data.totalContributions === "number") {
+        setTotalCount(data.totalContributions);
+      }
+      if (Array.isArray(data.commitRepos) && data.commitRepos.length > 0) {
+        setCommitRepos(data.commitRepos);
+      }
+      if (Array.isArray(data.createdRepos) && data.createdRepos.length > 0) {
+        setCreatedRepos(data.createdRepos);
+      }
+      if (
+        Array.isArray(data.contributedRepos) &&
+        data.contributedRepos.length > 0
+      ) {
+        setContributedRepos(data.contributedRepos);
+      }
+      if (typeof data.otherRepoCount === "number") {
+        setOtherRepoCount(data.otherRepoCount);
+      }
+      if (data.profile) {
+        setProfileStats(data.profile);
+      }
+      if (data.activityPct) {
+        setActivityPct(data.activityPct);
+      }
+      if (data.syncedAt) {
+        setSyncedAt(data.syncedAt);
+      }
+    } catch {
+      // Retain existing/fallback stats silently when offline
+    } finally {
+      setIsRefreshing(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadTelemetry(selectedYear);
+    const timer = setInterval(() => {
+      void loadTelemetry(selectedYear);
+    }, 60_000);
+    return () => clearInterval(timer);
+  }, [selectedYear, loadTelemetry]);
 
   // Group days into weekly columns for the 53-week grid
   const weeks = useMemo(() => {
@@ -297,16 +259,39 @@ export function GitHubLiveActivity() {
           </h2>
         </div>
 
-        <a
-          href="https://github.com/skcode1"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-[#5A3A22]/25 bg-white/80 px-4 py-1.5 font-mono text-[11px] font-semibold text-[#5A3A22] shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/10 dark:text-[#F2E0C7]"
-        >
-          <Github className="h-3.5 w-3.5" aria-hidden="true" />
-          View GitHub
-          <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => void loadTelemetry(selectedYear)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#5A3A22]/20 bg-white/75 px-3 py-1.5 font-mono text-[10.5px] font-medium text-[#5A3A22] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/5 dark:text-[#DFD7CE]"
+          >
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 rounded-full ${
+                isRefreshing ? "animate-ping bg-amber-500" : "bg-emerald-500"
+              }`}
+            />
+            {isRefreshing
+              ? "Syncing…"
+              : syncedAt
+                ? `Live · ${new Date(syncedAt).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}`
+                : "Live Telemetry"}
+          </button>
+
+          <a
+            href="https://github.com/skcode1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[#5A3A22]/25 bg-white/80 px-4 py-1.5 font-mono text-[11px] font-semibold text-[#5A3A22] shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/10 dark:text-[#F2E0C7]"
+          >
+            <Github className="h-3.5 w-3.5" aria-hidden="true" />
+            View GitHub
+            <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       {/* Main Grid: Calendar + Activity Overview (Left) | Year Switcher (Right) */}
@@ -314,9 +299,17 @@ export function GitHubLiveActivity() {
         <div className="overflow-hidden rounded-[16px] border border-[#5A3A22]/15 bg-white/80 shadow-[0_8px_28px_rgba(0,0,0,0.06)] backdrop-blur-md dark:border-white/[0.12] dark:bg-[#121215]">
           {/* Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] px-5 py-4 dark:border-white/10">
-            <h3 className="font-sans text-[15px] font-semibold text-[#1A1918] tabular-nums dark:text-[#F4F4F5]">
-              {totalCount.toLocaleString()} contributions in {selectedYear}
-            </h3>
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h3 className="font-sans text-[15px] font-semibold text-[#1A1918] tabular-nums dark:text-[#F4F4F5]">
+                {totalCount.toLocaleString()} contributions in {selectedYear}
+              </h3>
+              {profileStats && (
+                <span className="font-mono text-[10.5px] text-[#6B6560] tabular-nums dark:text-[#A1A1AA]">
+                  {profileStats.publicRepos} repos · {profileStats.followers}{" "}
+                  followers · {profileStats.following} following
+                </span>
+              )}
+            </div>
             <span className="font-mono text-[10.5px] text-[#6B6560] tabular-nums dark:text-[#A1A1AA]">
               {hovered
                 ? `${hovered.count} on ${hovered.date}`
@@ -389,7 +382,7 @@ export function GitHubLiveActivity() {
               </h4>
               <p className="text-[13.5px] leading-relaxed text-[#4A4642] dark:text-[#B4B4BC]">
                 Contributed to{" "}
-                {FALLBACK_STATS_2026.contributedRepos.map((repo, idx) => (
+                {contributedRepos.map((repo, idx) => (
                   <span key={repo}>
                     <a
                       href={`https://github.com/${repo}`}
@@ -399,12 +392,12 @@ export function GitHubLiveActivity() {
                     >
                       {repo}
                     </a>
-                    {idx < FALLBACK_STATS_2026.contributedRepos.length - 1
-                      ? ", "
-                      : " "}
+                    {idx < contributedRepos.length - 1 ? ", " : " "}
                   </span>
                 ))}
-                and {FALLBACK_STATS_2026.otherRepoCount} other repositories
+                {otherRepoCount > 0 && (
+                  <>and {otherRepoCount} other repositories</>
+                )}
               </p>
             </div>
 

@@ -44,15 +44,10 @@ const OPERATING_PRINCIPLES = [
 export function Principles() {
   return (
     <MotionConfig reducedMotion="user">
-      {/* Full-width moving skills divider (replaces the old solid horizontal line) */}
-      <div className="my-8 w-full py-2">
-        <TechMarquee />
-      </div>
-
       <section
         id="lab"
         aria-labelledby="principles-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] pb-16 pt-4 sm:px-10 sm:pb-20 lg:px-[72px] xl:px-[96px]"
+        className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] pb-8 pt-8 sm:px-10 sm:pt-10 lg:px-[72px] xl:px-[96px]"
       >
         <div className="mb-8">
           <p className="type-mono-label text-[var(--muted)]">
@@ -164,6 +159,11 @@ export function Principles() {
           </div>
         </div>
       </section>
+
+      {/* Moving Skills Banner — divider BELOW Operating Principles. */}
+      <div className="my-8 w-full py-2">
+        <TechMarquee />
+      </div>
     </MotionConfig>
   );
 }
