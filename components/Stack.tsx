@@ -30,7 +30,7 @@ export function Stack() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-tag border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.8125rem] text-fg"
+                  className="rounded-tag border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.8125rem] text-muted"
                 >
                   {item}
                 </li>
@@ -42,4 +42,3 @@ export function Stack() {
     </section>
   );
 }
-

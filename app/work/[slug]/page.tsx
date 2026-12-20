@@ -78,7 +78,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {prevProject && (
               <Link
                 href={`/work/${prevProject.slug}`}
-                className="flex items-center justify-between rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent/60"
+                className="flex items-center justify-between rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-hover"
               >
                 <div>
                   <div className="type-mono-label text-muted">Previous</div>
@@ -98,7 +98,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {nextProject && (
               <Link
                 href={`/work/${nextProject.slug}`}
-                className="flex items-center justify-between rounded-card border border-line bg-surface p-4 transition-colors hover:border-accent/60"
+                className="flex items-center justify-between rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-hover"
               >
                 <div>
                   <div className="type-mono-label text-muted">Next</div>

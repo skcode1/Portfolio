@@ -31,7 +31,7 @@ export function Experience() {
                   {item.period}
                 </span>
                 {item.current && (
-                  <span className="rounded-pill border border-accent/40 bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-accent">
+                  <span className="rounded-pill border border-accent/40 bg-accent-soft px-2 py-0.5 font-mono text-[11px] text-accent">
                     Active
                   </span>
                 )}
@@ -53,4 +53,3 @@ export function Experience() {
     </section>
   );
 }
-

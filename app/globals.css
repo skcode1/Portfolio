@@ -4,28 +4,50 @@
 
 :root,
 [data-theme="dark"] {
-  --bg: #0B0D10;
-  --surface: #12151A;
-  --surface-2: #181C22;
-  --line: #252A32;
-  --fg: #ECEEF1;
-  --muted: #98A1AE;
-  --accent: #6B8BFF;
-  --accent-ink: #0B0D10;
+  /* 60% Dominant Navy Ground & Surface Elevation */
+  --bg: #0F1B2D;
+  --surface: #15243B;
+  --surface-2: #1C2F4C;
+  --surface-hover: #223859;
+  --header-bg: rgba(15, 27, 45, 0.85);
+  --backdrop: rgba(15, 27, 45, 0.78);
+
+  /* 30% Cool Slate Structural Hierarchy & Typography */
+  --fg: #F1F5FA;
+  --muted: #B8C4D6;
+  --line: rgba(184, 196, 214, 0.18);
+  --line-strong: rgba(184, 196, 214, 0.34);
+
+  /* 10% Electric Teal Accent */
+  --accent: #37E0D0;
+  --accent-soft: rgba(55, 224, 208, 0.12);
+  --accent-ink: #0F1B2D;
+  --danger: #FCA5A5;
   --card-shadow: none;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #F6F7F9;
+  /* 60% Cool Slate-Tinted Paper Ground & Surfaces */
+  --bg: #F3F6FA;
   --surface: #FFFFFF;
-  --surface-2: #ECEEF2;
-  --line: #D9DCE3;
-  --fg: #0D1117;
-  --muted: #4B5563;
-  --accent: #2A47D6;
+  --surface-2: #E6ECF4;
+  --surface-hover: #DCE4F0;
+  --header-bg: rgba(243, 246, 250, 0.88);
+  --backdrop: rgba(15, 27, 45, 0.45);
+
+  /* 30% Deep Navy Ink & Structural Hierarchy */
+  --fg: #0F1B2D;
+  --muted: #475569;
+  --line: rgba(15, 27, 45, 0.12);
+  --line-strong: rgba(15, 27, 45, 0.25);
+
+  /* 10% WCAG AA Daylight Teal Accent */
+  --accent: #0E9F92;
+  --accent-soft: rgba(14, 159, 146, 0.10);
   --accent-ink: #FFFFFF;
-  --card-shadow: 0 1px 2px rgba(13, 17, 23, 0.06);
+  --danger: #B91C1C;
+  --card-shadow: 0 1px 2px rgba(15, 27, 45, 0.06);
   color-scheme: light;
 }
 
@@ -41,6 +63,8 @@
     scroll-behavior: smooth;
     background-color: var(--bg);
     color: var(--fg);
+    scrollbar-color: var(--line-strong) var(--bg);
+    scrollbar-width: thin;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -64,6 +88,25 @@
   ::selection {
     background-color: var(--accent);
     color: var(--accent-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--line-strong);
+    border-radius: 999px;
+    border: 2px solid var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted);
   }
 }
 
@@ -106,12 +149,8 @@
 
 /* Native <dialog> backdrop for CommandPalette */
 dialog.cmd-dialog::backdrop {
-  background-color: rgba(11, 13, 16, 0.72);
+  background-color: var(--backdrop);
   backdrop-filter: blur(4px);
-}
-
-[data-theme="light"] dialog.cmd-dialog::backdrop {
-  background-color: rgba(13, 17, 23, 0.45);
 }
 
 /* Signature notch-badge surface geometry */
@@ -134,7 +173,7 @@ dialog.cmd-dialog::backdrop {
   align-items: center;
   justify-content: center;
   background-color: var(--surface-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   color: var(--fg);
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   font-size: 0.8125rem;
@@ -157,4 +196,3 @@ dialog.cmd-dialog::backdrop {
     scroll-behavior: auto !important;
   }
 }
-

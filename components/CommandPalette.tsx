@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
@@ -23,12 +17,7 @@ interface CommandItem {
   action: () => void | Promise<void>;
 }
 
-const GROUP_ORDER: CommandItem["group"][] = [
-  "Go to",
-  "Copy",
-  "Open",
-  "Switch",
-];
+const GROUP_ORDER: CommandItem["group"][] = ["Go to", "Copy", "Open", "Switch"];
 
 function isEditableElement(el: Element | null): boolean {
   if (!el) return false;
@@ -88,7 +77,7 @@ export function CommandPalette() {
       }
       router.push(`/#${hash}`);
     },
-    [closeDialog, pathname, router]
+    [closeDialog, pathname, router],
   );
 
   const navigateToCaseStudy = useCallback(
@@ -96,7 +85,7 @@ export function CommandPalette() {
       closeDialog();
       router.push(`/work/${slug}`);
     },
-    [closeDialog, router]
+    [closeDialog, router],
   );
 
   const copyText = useCallback(
@@ -111,7 +100,7 @@ export function CommandPalette() {
         closeDialog();
       }, 450);
     },
-    [closeDialog]
+    [closeDialog],
   );
 
   const openExternal = useCallback(
@@ -119,7 +108,7 @@ export function CommandPalette() {
       closeDialog();
       window.open(url, "_blank", "noopener,noreferrer");
     },
-    [closeDialog]
+    [closeDialog],
   );
 
   const items = useMemo<CommandItem[]>(() => {
@@ -246,7 +235,7 @@ export function CommandPalette() {
         id: "theme-dark",
         group: "Switch",
         label: "Theme: Dark",
-        hint: "#0B0D10 ink ground",
+        hint: "#0F1B2D navy ground",
         shortcut: "T D",
         keywords: "theme dark night mode",
         action: () => {
@@ -258,7 +247,7 @@ export function CommandPalette() {
         id: "theme-light",
         group: "Switch",
         label: "Theme: Light",
-        hint: "#F6F7F9 paper ground",
+        hint: "#F3F6FA slate-paper ground",
         shortcut: "T L",
         keywords: "theme light day mode",
         action: () => {
@@ -303,7 +292,7 @@ export function CommandPalette() {
         item.label.toLowerCase().includes(q) ||
         item.group.toLowerCase().includes(q) ||
         (item.hint && item.hint.toLowerCase().includes(q)) ||
-        item.keywords.toLowerCase().includes(q)
+        item.keywords.toLowerCase().includes(q),
     );
   }, [items, query]);
 
@@ -323,7 +312,7 @@ export function CommandPalette() {
 
   const flatVisibleItems = useMemo(
     () => groupedItems.flatMap((g) => g.entries),
-    [groupedItems]
+    [groupedItems],
   );
 
   useEffect(() => {
@@ -369,7 +358,9 @@ export function CommandPalette() {
     };
   }, [closeDialog, open, openDialog]);
 
-  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
+  const handleDialogKeyDown = (
+    event: React.KeyboardEvent<HTMLDialogElement>,
+  ) => {
     if (flatVisibleItems.length === 0) return;
 
     if (event.key === "ArrowDown") {
@@ -378,7 +369,8 @@ export function CommandPalette() {
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActiveIndex(
-        (prev) => (prev - 1 + flatVisibleItems.length) % flatVisibleItems.length
+        (prev) =>
+          (prev - 1 + flatVisibleItems.length) % flatVisibleItems.length,
       );
     } else if (event.key === "Enter") {
       event.preventDefault();
@@ -391,7 +383,7 @@ export function CommandPalette() {
 
   useEffect(() => {
     const activeButton = listRef.current?.querySelector<HTMLElement>(
-      `[data-cmd-index="${activeIndex}"]`
+      `[data-cmd-index="${activeIndex}"]`,
     );
     activeButton?.scrollIntoView({ block: "nearest" });
   }, [activeIndex]);
@@ -472,8 +464,8 @@ export function CommandPalette() {
                       onClick={() => void item.action()}
                       className={`flex w-full items-center justify-between gap-4 rounded-tag px-3 py-2 text-left text-sm transition-colors duration-100 ${
                         isActive
-                          ? "bg-surface-2 text-fg"
-                          : "text-fg/90 hover:bg-surface-2/60"
+                          ? "bg-surface-hover text-fg"
+                          : "text-fg/90 hover:bg-surface-2"
                       }`}
                     >
                       <div className="min-w-0">
@@ -528,7 +520,7 @@ export function CommandPaletteTrigger({
       type="button"
       onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
       aria-label="Open command palette"
-      className={`inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:border-accent/60 hover:text-fg ${className}`}
+      className={`inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition-colors duration-150 hover:border-line-strong hover:bg-surface-hover hover:text-fg ${className}`}
     >
       <Search className="h-3.5 w-3.5" aria-hidden="true" />
       <kbd className="hidden font-mono text-[11px] text-fg/90 sm:inline">
@@ -537,4 +529,3 @@ export function CommandPaletteTrigger({
     </button>
   );
 }
-

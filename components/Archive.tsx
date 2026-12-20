@@ -27,7 +27,7 @@ export function Archive() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors duration-150 hover:bg-surface-2"
+              className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors duration-150 hover:bg-surface-hover"
             >
               <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
                 <span className="text-sm font-semibold text-fg transition-colors group-hover:text-accent">
@@ -48,4 +48,3 @@ export function Archive() {
     </section>
   );
 }
-

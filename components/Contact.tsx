@@ -83,7 +83,7 @@ export function Contact() {
           });
         }
         setServerError(
-          data.error || "Failed to send message. Please email directly."
+          data.error || "Failed to send message. Please email directly.",
         );
         setStatus("error");
         return;
@@ -222,7 +222,7 @@ export function Contact() {
                     className="mt-1.5 w-full rounded-tag border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
                   />
                   {errors.name && (
-                    <p className="mt-1 font-mono text-xs text-red-400">
+                    <p className="mt-1 font-mono text-xs text-danger">
                       {errors.name}
                     </p>
                   )}
@@ -249,7 +249,7 @@ export function Contact() {
                     className="mt-1.5 w-full rounded-tag border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1 font-mono text-xs text-red-400">
+                    <p className="mt-1 font-mono text-xs text-danger">
                       {errors.email}
                     </p>
                   )}
@@ -282,7 +282,7 @@ export function Contact() {
                   className="mt-1.5 w-full resize-y rounded-tag border border-line bg-surface-2 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
                 />
                 {errors.message && (
-                  <p className="mt-1 font-mono text-xs text-red-400">
+                  <p className="mt-1 font-mono text-xs text-danger">
                     {errors.message}
                   </p>
                 )}
@@ -308,9 +308,7 @@ export function Contact() {
                     </span>
                   )}
                   {status === "error" && serverError && (
-                    <span className="font-mono text-red-400">
-                      {serverError}
-                    </span>
+                    <span className="font-mono text-danger">{serverError}</span>
                   )}
                 </div>
               </div>
@@ -328,4 +326,3 @@ export function Contact() {
     </>
   );
 }
-

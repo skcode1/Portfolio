@@ -16,7 +16,7 @@ function getBoxEdgePoint(
   cx: number,
   cy: number,
   tx: number,
-  ty: number
+  ty: number,
 ): { x: number; y: number } {
   const dx = tx - cx;
   const dy = ty - cy;
@@ -41,7 +41,9 @@ export function ArchitectureDiagram({
 
   const nodeMap = new Map(nodes.map((node) => [node.id, node]));
   const selectedNode = nodeMap.get(selectedId) ?? nodes[0];
-  const markerId = `arrow-${projectTitle.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+  const slugKey = projectTitle.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const markerId = `arrow-${slugKey}`;
+  const activeMarkerId = `arrow-active-${slugKey}`;
 
   return (
     <div className="space-y-3">
@@ -64,6 +66,17 @@ export function ArchitectureDiagram({
             >
               <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--muted)" />
             </marker>
+            <marker
+              id={activeMarkerId}
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+            </marker>
           </defs>
 
           {edges.map((edge) => {
@@ -78,8 +91,8 @@ export function ArchitectureDiagram({
 
             const start = getBoxEdgePoint(fromCx, fromCy, toCx, toCy);
             const end = getBoxEdgePoint(toCx, toCy, fromCx, fromCy);
-            const isActive =
-              selectedId === edge.from || selectedId === edge.to;
+            const isActive = selectedId === edge.from || selectedId === edge.to;
+            const currentMarker = isActive ? activeMarkerId : markerId;
 
             return (
               <g key={`${edge.from}-${edge.to}`}>
@@ -88,18 +101,18 @@ export function ArchitectureDiagram({
                   y1={start.y}
                   x2={end.x}
                   y2={end.y}
-                  stroke={isActive ? "var(--accent)" : "var(--line)"}
+                  stroke={isActive ? "var(--accent)" : "var(--line-strong)"}
                   strokeWidth={isActive ? 1.5 : 1.25}
-                  markerEnd={`url(#${markerId})`}
+                  markerEnd={`url(#${currentMarker})`}
                   markerStart={
-                    edge.bidirectional ? `url(#${markerId})` : undefined
+                    edge.bidirectional ? `url(#${currentMarker})` : undefined
                   }
                 />
                 {edge.label && (
                   <text
                     x={(start.x + end.x) / 2 + 6}
                     y={(start.y + end.y) / 2 + 3}
-                    fill="var(--muted)"
+                    fill={isActive ? "var(--accent)" : "var(--muted)"}
                     fontSize="9"
                     fontFamily="var(--font-mono), monospace"
                   >
@@ -135,7 +148,7 @@ export function ArchitectureDiagram({
                   height={NODE_H}
                   rx={8}
                   fill="var(--surface)"
-                  stroke={selected ? "var(--accent)" : "var(--line)"}
+                  stroke={selected ? "var(--accent)" : "var(--line-strong)"}
                   strokeWidth={selected ? 1.75 : 1}
                 />
                 <text
@@ -182,4 +195,3 @@ export function ArchitectureDiagram({
     </div>
   );
 }
-

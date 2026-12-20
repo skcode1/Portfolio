@@ -15,9 +15,9 @@ export function Hero() {
         {/* Tile 1: Main Thesis (8 cols) */}
         <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-card sm:p-8 md:col-span-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface-2 px-3 py-1">
+            <div className="inline-flex items-center gap-2 rounded-pill border border-line-strong bg-surface-2 px-3 py-1">
               <span
-                className="h-2 w-2 rounded-full bg-emerald-500"
+                className="h-2 w-2 rounded-full bg-accent"
                 aria-hidden="true"
               />
               <span className="font-mono text-xs text-fg">
@@ -120,4 +120,3 @@ export function Hero() {
     </section>
   );
 }
-

@@ -103,8 +103,8 @@ export function CaseStudyCard({
               onClick={() => handleModeChange("overview")}
               className={`rounded-pill px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                 mode === "overview"
-                  ? "bg-surface text-fg"
-                  : "text-muted hover:text-fg"
+                  ? "bg-accent-soft font-medium text-accent"
+                  : "text-muted hover:bg-surface-hover hover:text-fg"
               }`}
             >
               Overview
@@ -116,8 +116,8 @@ export function CaseStudyCard({
               onClick={() => handleModeChange("architecture")}
               className={`rounded-pill px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                 mode === "architecture"
-                  ? "bg-surface text-accent"
-                  : "text-muted hover:text-fg"
+                  ? "bg-accent-soft font-medium text-accent"
+                  : "text-muted hover:bg-surface-hover hover:text-fg"
               }`}
             >
               Architecture
@@ -168,7 +168,7 @@ export function CaseStudyCard({
                 <div
                   className={
                     project.hasMeasuredOutcome
-                      ? "rounded-tag border border-accent/45 bg-surface-2 px-3.5 py-2.5"
+                      ? "rounded-tag border border-accent/45 bg-accent-soft px-3.5 py-2.5"
                       : "rounded-tag border border-line bg-surface-2 px-3.5 py-2.5"
                   }
                 >
@@ -252,4 +252,3 @@ export function CaseStudyCard({
     </MotionConfig>
   );
 }
-

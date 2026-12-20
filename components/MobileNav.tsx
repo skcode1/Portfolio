@@ -44,7 +44,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="absolute left-0 right-0 top-full border-b border-line bg-bg/95 px-5 py-4 backdrop-blur-md"
+          className="absolute left-0 right-0 top-full border-b border-line bg-[var(--header-bg)] px-5 py-4 backdrop-blur-md"
         >
           <ul className="flex flex-col gap-1">
             {links.map((item) => (
@@ -52,7 +52,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-tag px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-2 hover:text-accent"
+                  className="block rounded-tag px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-hover hover:text-accent"
                 >
                   {item.label}
                 </Link>

@@ -72,7 +72,7 @@ export function CopyButton({
       type="button"
       onClick={handleCopy}
       aria-label={copied ? `${copiedLabel}: ${value}` : `${label}: ${value}`}
-      className={`inline-flex items-center justify-center gap-2 rounded-tag border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-fg transition-colors duration-150 hover:border-accent/60 hover:text-accent ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-tag border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-fg transition-colors duration-150 hover:border-line-strong hover:bg-surface-hover hover:text-accent ${className}`}
     >
       {copied ? (
         <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
@@ -88,4 +88,3 @@ export function CopyButton({
     </button>
   );
 }
-

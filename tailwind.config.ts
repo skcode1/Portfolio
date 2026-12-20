@@ -12,15 +12,24 @@ const config: Config = {
         bg: "var(--bg)",
         surface: "var(--surface)",
         "surface-2": "var(--surface-2)",
+        "surface-hover": "var(--surface-hover)",
         line: "var(--line)",
+        "line-strong": "var(--line-strong)",
         fg: "var(--fg)",
         muted: "var(--muted)",
         accent: "var(--accent)",
+        "accent-soft": "var(--accent-soft)",
         "accent-ink": "var(--accent-ink)",
+        danger: "var(--danger)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
       },
       borderRadius: {
         tag: "6px",
@@ -39,4 +48,3 @@ const config: Config = {
 };
 
 export default config;
-

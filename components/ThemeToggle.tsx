@@ -25,8 +25,15 @@ export function applyThemePreference(pref: ThemePreference): void {
   }
   const resolved = resolveTheme(pref);
   document.documentElement.dataset.theme = resolved;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute(
+      "content",
+      resolved === "light" ? "#F3F6FA" : "#0F1B2D",
+    );
+  }
   window.dispatchEvent(
-    new CustomEvent<ThemePreference>("theme-change", { detail: pref })
+    new CustomEvent<ThemePreference>("theme-change", { detail: pref }),
   );
 }
 
@@ -109,8 +116,8 @@ export function ThemeToggle() {
             title={`${label} theme`}
             className={`inline-flex h-7 w-7 items-center justify-center rounded-pill transition-colors duration-150 ${
               active
-                ? "bg-surface-2 text-accent"
-                : "text-muted hover:text-fg"
+                ? "bg-accent-soft text-accent"
+                : "text-muted hover:bg-surface-hover hover:text-fg"
             }`}
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -120,4 +127,3 @@ export function ThemeToggle() {
     </div>
   );
 }
-
