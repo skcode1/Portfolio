@@ -181,21 +181,13 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         ? "#B34B24"
         : "#5E3224";
 
-  // Back wall stays 100% stationary; only the front metallic flap hinges forward
+  // Back wall stays 100% stationary; only the front metallic flap hinges straight forward
   const flapRotateX = shouldReduceMotion
     ? 0
     : isOpen
-      ? -28
+      ? -30
       : isHovered
-        ? -12
-        : 0;
-
-  const flapSkewX = shouldReduceMotion
-    ? 0
-    : isOpen
-      ? -10
-      : isHovered
-        ? -4
+        ? -14
         : 0;
 
   const flapTranslateY = shouldReduceMotion
@@ -207,7 +199,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         : 0;
 
   return (
-    <div className="relative pt-14">
+    <div className={`relative pt-14 ${isOpen ? "z-30" : "z-10"}`}>
       <button
         type="button"
         aria-expanded={isOpen}
@@ -283,12 +275,11 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           </AnimatePresence>
         </div>
 
-        {/* Layer 3 (z-20): Hinged Front Metallic Flap (Only y=18..162 body hinges; baked tab is clipped out) */}
+        {/* Layer 3 (z-20): Hinged Front Metallic Flap (Only y=18..162 body hinges straight forward) */}
         <motion.div
           initial={false}
           animate={{
             rotateX: flapRotateX,
-            skewX: flapSkewX,
             y: flapTranslateY,
           }}
           transition={
@@ -298,6 +289,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           }
           style={{
             transformOrigin: "bottom center",
+            transformPerspective: 900,
             transformStyle: "preserve-3d",
           }}
           className="absolute inset-x-0 bottom-0 top-[11%] z-20 select-none"
