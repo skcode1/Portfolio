@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
+  Github,
   Pause,
   Play,
   SkipBack,
@@ -23,6 +24,41 @@ interface TrackItem {
   durationSec: number;
   disc: string;
 }
+
+const SOCIALS = [
+  {
+    id: "linkedin",
+    label: "Linkedin",
+    handle: "SOUMIK",
+    href: PROFILE.links.linkedin.href,
+    badge: "in",
+    badgeClass: "bg-[#0A66C2] text-white",
+  },
+  {
+    id: "x",
+    label: "X.com",
+    handle: "SOUMIK",
+    href: "https://x.com",
+    badge: "𝕏",
+    badgeClass: "border border-[#1A1918]/30 bg-white/70 text-[#1A1918]",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    handle: "SKCODE1",
+    href: PROFILE.links.github.href,
+    badge: "gh",
+    badgeClass: "bg-[#1A1918] text-white",
+  },
+  {
+    id: "behance",
+    label: "Behance",
+    handle: "SOUMIK",
+    href: "https://www.behance.net",
+    badge: "Bē",
+    badgeClass: "bg-[#1769FF] text-white",
+  },
+] as const;
 
 const TRACKS: TrackItem[] = [
   {
@@ -143,265 +179,266 @@ export function AboutMediaWidget() {
         className="pointer-events-none absolute inset-0 bg-black/25 backdrop-blur-[4px]"
       />
 
-      {/* TIER 1: Unified Frosted Glass Top Panel */}
-      <div className="relative z-10 flex flex-col gap-2 rounded-[18px] border border-white/40 bg-[#E6DED3]/65 p-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_8px_20px_rgba(0,0,0,0.12)] backdrop-blur-md">
-        <div className="grid grid-cols-12 gap-2">
-          {/* Left Column: Full-Width Turntable + Stacked LinkedIn / X.com Pills */}
-          <div className="col-span-5 flex flex-col gap-1.5">
-            <div className="relative aspect-[172/156] w-full overflow-hidden rounded-[12px] border border-white/50 bg-[#F4F1EC] shadow-inner">
-              <Image
-                src="/images/Minimalist White Turntable with Vinyl Record 1.png"
-                alt="Minimalist white turntable"
-                fill
-                unoptimized
-                className="object-cover"
-              />
-              {/* Spinning CD centered over the measured vinyl platter (cx=81.0, cy=76.5, diam=117–118 in 172×156) */}
-              <div className="pointer-events-none absolute left-[12.8%] top-[11%] flex h-[76.3%] w-[69.2%] items-center justify-center">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={active.id}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      rotate: spinning ? 360 : 0,
-                    }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{
-                      opacity: { duration: 0.25 },
-                      scale: { duration: 0.25 },
-                      rotate: spinning
-                        ? { repeat: Infinity, duration: 8, ease: "linear" }
-                        : { duration: 0.3 },
-                    }}
-                    className="relative aspect-square w-full overflow-hidden rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
-                  >
-                    <Image
-                      src={active.disc}
-                      alt={`${active.title} disc artwork`}
-                      fill
-                      unoptimized
-                      className="object-cover"
-                    />
-                    <span className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80 bg-[#ECEBE6]" />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* LinkedIn Pill */}
-            <a
-              href={PROFILE.links.linkedin.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-full items-center gap-2 rounded-full border border-white/55 bg-white/35 px-1.5 backdrop-blur-md transition-colors hover:bg-white/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0A66C2] text-[13px] font-extrabold text-white shadow-sm">
-                in
-              </span>
-              <div className="min-w-0 leading-none">
-                <p className="truncate font-sans text-[12px] font-bold text-[#5A3A22]">
-                  Linkedin
-                </p>
-                <p className="truncate font-sans text-[9px] font-medium uppercase tracking-wider text-[#5A3A22]/75">
-                  SOUMIK
-                </p>
-              </div>
-            </a>
-
-            {/* X.com Pill */}
-            <a
-              href="https://x.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-full items-center gap-2 rounded-full border border-white/55 bg-white/35 px-1.5 backdrop-blur-md transition-colors hover:bg-white/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1A1918]/30 bg-white/60 text-[13px] font-bold text-[#1A1918] shadow-sm">
-                𝕏
-              </span>
-              <div className="min-w-0 leading-none">
-                <p className="truncate font-sans text-[12px] font-bold text-[#5A3A22]">
-                  X.com
-                </p>
-                <p className="truncate font-sans text-[9px] font-medium uppercase tracking-wider text-[#5A3A22]/75">
-                  SOUMIK
-                </p>
-              </div>
-            </a>
-          </div>
-
-          {/* Right Column: 5 Compact Full-Width Glass Track Pills + Amatic SC Clock */}
-          <div className="col-span-7 flex flex-col justify-between gap-1">
-            <div className="flex flex-col gap-1">
-              {TRACKS.map((track, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={track.id}
-                    type="button"
-                    onClick={() => selectTrack(idx)}
-                    className={`group flex h-[38px] w-full items-center justify-between gap-1.5 rounded-full border px-1.5 pr-2.5 text-left backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
-                      isSelected
-                        ? "border-white/75 bg-white/55 shadow-sm"
-                        : "border-white/45 bg-white/25 hover:bg-white/40"
-                    }`}
-                  >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-white/50 shadow-sm">
-                        <Image
-                          src={track.disc}
-                          alt={track.title}
-                          fill
-                          unoptimized
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="min-w-0 leading-none">
-                        <p className="truncate font-sans text-[12px] font-bold text-[#5A3A22]">
-                          {track.title}
-                        </p>
-                        <p className="mt-0.5 truncate font-sans text-[8.5px] font-medium uppercase tracking-wide text-[#5A3A22]/75">
-                          {track.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    {track.type === "youtube" ? (
-                      <Youtube
-                        aria-hidden="true"
-                        className="h-4 w-4 shrink-0 fill-red-600 text-white"
+      {/* Unified Zero-Gap Container: Top Panel + Soft Brown Play Bar */}
+      <div className="relative z-10 flex flex-1 flex-col overflow-hidden rounded-[18px] border border-white/40 shadow-[0_8px_22px_rgba(0,0,0,0.16)]">
+        {/* TIER 1: Top Frosted Glass Panel */}
+        <div className="bg-[#E6DED3]/55 p-2 backdrop-blur-md">
+          <div className="grid grid-cols-12 items-stretch gap-2">
+            {/* LEFT COLUMN (col-span-5): Turntable + Scrollable 4-Item Social Glass Grid */}
+            <div className="col-span-5 flex flex-col gap-1.5">
+              {/* Turntable + Full-Size Revolving CD */}
+              <div className="relative aspect-[172/156] w-full overflow-hidden rounded-[12px] border border-white/50 bg-[#F4F1EC] shadow-inner">
+                <Image
+                  src="/images/Minimalist White Turntable with Vinyl Record 1.png"
+                  alt="Minimalist white turntable"
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+                {/* Centered over measured black vinyl platter (cx=81.0, cy=76.5, diam=117–118 in 172×156) */}
+                <div className="pointer-events-none absolute left-[12.8%] top-[11%] flex h-[76.3%] w-[69.2%] items-center justify-center">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={active.id}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                        rotate: spinning ? 360 : 0,
+                      }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{
+                        opacity: { duration: 0.25 },
+                        scale: { duration: 0.25 },
+                        rotate: spinning
+                          ? { repeat: Infinity, duration: 8, ease: "linear" }
+                          : { duration: 0.3 },
+                      }}
+                      className="relative aspect-square w-full overflow-hidden rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
+                    >
+                      <Image
+                        src={active.disc}
+                        alt={`${active.title} disc artwork`}
+                        fill
+                        unoptimized
+                        className="object-cover"
                       />
-                    ) : (
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="h-3.5 w-3.5 shrink-0 text-[#1A1918]/80 transition-transform group-hover:translate-x-0.5"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                      <span className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80 bg-[#ECEBE6]" />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
 
-            {/* Borderless Amatic SC Live Time + Location (reuses app/layout.tsx --font-amatic) */}
-            <div
-              aria-label="Current time in Chennai, India (IST)"
-              className="mt-auto flex items-baseline justify-center gap-2 pt-1 font-amatic text-[22px] font-bold leading-none tracking-[0.06em] text-[#1A1918] tabular-nums"
-            >
-              <span suppressHydrationWarning>{chennaiTime}</span>
-              <span>CHENNAI</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* TIER 2: Soft Brown Glass Play Bar */}
-      <div className="relative z-10 flex flex-col gap-2 rounded-[18px] border border-white/25 bg-[#B89F84]/75 p-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_8px_20px_rgba(0,0,0,0.18)] backdrop-blur-md">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-white/35 shadow-sm">
-              <Image
-                src={active.disc}
-                alt={active.title}
-                fill
-                unoptimized
-                className="object-cover"
-              />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="truncate font-sans text-[19px] font-extrabold text-[#4A2E1B]">
-                {active.title}
-              </p>
-              <p className="truncate font-sans text-[11px] font-bold uppercase tracking-wider text-white/90">
-                {active.subtitle}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-1 pr-1">
-            {active.type === "youtube" && (
-              <Youtube
-                aria-hidden="true"
-                className="h-4 w-4 fill-red-600 text-white"
-              />
-            )}
-            <ArrowRight aria-hidden="true" className="h-4 w-4 text-[#1A1918]" />
-          </div>
-        </div>
-
-        {/* Interactive Scrubber + Amatic SC Timestamps */}
-        <div className="flex flex-col gap-0.5">
-          <div
-            role="slider"
-            tabIndex={0}
-            aria-label="Playback position"
-            aria-valuemin={0}
-            aria-valuemax={active.durationSec}
-            aria-valuenow={elapsed}
-            onClick={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const ratio = Math.max(
-                0,
-                Math.min(1, (e.clientX - rect.left) / rect.width)
-              );
-              setElapsed(Math.round(ratio * active.durationSec));
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") {
-                setElapsed((prev) => Math.min(active.durationSec, prev + 5));
-              } else if (e.key === "ArrowLeft") {
-                setElapsed((prev) => Math.max(0, prev - 5));
-              }
-            }}
-            className="relative flex h-3 w-full cursor-pointer items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-full"
-          >
-            <div className="h-[4px] w-full overflow-hidden rounded-full bg-[#5A3A22]/45">
+              {/* Scrollable Socials Glass Grid (LinkedIn, X.com, GitHub, Behance) */}
               <div
-                className="h-full rounded-full bg-white transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
+                aria-label="Social links"
+                className="flex max-h-[86px] flex-col gap-1.5 overflow-y-auto rounded-[12px] border border-white/40 bg-white/15 p-1 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] backdrop-blur-md [scrollbar-color:rgba(90,58,34,0.35)_transparent] [scrollbar-width:thin]"
+              >
+                {SOCIALS.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-[36px] w-full shrink-0 items-center gap-2 rounded-[9px] border border-white/50 bg-gradient-to-br from-white/40 via-white/20 to-white/10 px-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_2px_8px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all hover:from-white/55 hover:to-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  >
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold shadow-sm ${social.badgeClass}`}
+                    >
+                      {social.id === "github" ? (
+                        <Github aria-hidden="true" className="h-3.5 w-3.5" />
+                      ) : (
+                        social.badge
+                      )}
+                    </span>
+                    <div className="min-w-0 leading-none">
+                      <p className="truncate font-sans text-[11.5px] font-bold text-[#5A3A22]">
+                        {social.label}
+                      </p>
+                      <p className="mt-0.5 truncate font-sans text-[8px] font-medium uppercase tracking-wider text-[#5A3A22]/75">
+                        {social.handle}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
-            <span
-              className="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-white shadow-sm"
-              style={{ left: `${progressPct}%` }}
-            />
-          </div>
-          <div className="flex items-center justify-between font-amatic text-[17px] font-bold leading-none text-[#2A1B10] tabular-nums">
-            <span>{formatTime(elapsed)}</span>
-            <span>{formatTime(active.durationSec)}</span>
+
+            {/* RIGHT COLUMN (col-span-7): Transparent Glossy Glass Playlist Grid + Amatic SC Clock */}
+            <div className="col-span-7 flex flex-col justify-between gap-1.5">
+              <div className="flex flex-1 flex-col gap-1 rounded-[14px] border border-white/45 bg-gradient-to-br from-white/25 via-white/[0.12] to-white/5 p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md">
+                {TRACKS.map((track, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={track.id}
+                      type="button"
+                      onClick={() => selectTrack(idx)}
+                      className={`group flex h-[38px] w-full items-center justify-between gap-2 rounded-[10px] border px-2 text-left backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                        isSelected
+                          ? "border-white/75 bg-gradient-to-r from-white/55 via-white/35 to-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_3px_10px_rgba(0,0,0,0.12)]"
+                          : "border-white/40 bg-gradient-to-r from-white/30 via-white/15 to-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] hover:border-white/60 hover:from-white/45"
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-white/60 shadow-sm">
+                          <Image
+                            src={track.disc}
+                            alt={track.title}
+                            fill
+                            unoptimized
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 leading-none">
+                          <p className="truncate font-sans text-[12px] font-bold text-[#5A3A22]">
+                            {track.title}
+                          </p>
+                          <p className="mt-0.5 truncate font-sans text-[8.5px] font-medium uppercase tracking-wide text-[#5A3A22]/75">
+                            {track.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                      {track.type === "youtube" ? (
+                        <Youtube
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 fill-red-600 text-white"
+                        />
+                      ) : (
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 shrink-0 text-[#1A1918]/80 transition-transform group-hover:translate-x-0.5"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Borderless Amatic SC Live Time + Location */}
+              <div
+                aria-label="Current time in Chennai, India (IST)"
+                className="flex items-baseline justify-center gap-2 font-amatic text-[22px] font-bold leading-none tracking-[0.06em] text-[#1A1918] tabular-nums"
+              >
+                <span suppressHydrationWarning>{chennaiTime}</span>
+                <span>CHENNAI</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Centered Transport Controls */}
-        <div className="flex items-center justify-center gap-7">
-          <button
-            type="button"
-            aria-label="Previous track"
-            onClick={() =>
-              selectTrack((activeIndex - 1 + TRACKS.length) % TRACKS.length)
-            }
-            className="rounded-sm text-[#4A2E1B]/80 transition-transform hover:scale-110 hover:text-[#3A2212] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A2212]"
-          >
-            <SkipBack className="h-5 w-5 fill-current" />
-          </button>
-          <button
-            type="button"
-            aria-label={isPlaying ? "Pause" : "Play"}
-            onClick={() => setIsPlaying((p) => !p)}
-            className="rounded-sm text-[#4A2E1B] transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A2212]"
-          >
-            {isPlaying ? (
-              <Pause className="h-6 w-6 fill-current" />
-            ) : (
-              <Play className="h-6 w-6 fill-current" />
-            )}
-          </button>
-          <button
-            type="button"
-            aria-label="Next track"
-            onClick={() => selectTrack((activeIndex + 1) % TRACKS.length)}
-            className="rounded-sm text-[#4A2E1B]/80 transition-transform hover:scale-110 hover:text-[#3A2212] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A2212]"
-          >
-            <SkipForward className="h-5 w-5 fill-current" />
-          </button>
+        {/* TIER 2: Soft Brown Glass Play Bar — Flush Directly Under Top Panel (Zero Gap) */}
+        <div className="flex flex-1 flex-col justify-between gap-2 border-t border-white/30 bg-[#B89F84]/80 p-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)] backdrop-blur-md">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-white/35 shadow-sm">
+                <Image
+                  src={active.disc}
+                  alt={active.title}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+              </div>
+              <div className="min-w-0 leading-tight">
+                <p className="truncate font-sans text-[19px] font-extrabold text-[#4A2E1B]">
+                  {active.title}
+                </p>
+                <p className="truncate font-sans text-[11px] font-bold uppercase tracking-wider text-white/90">
+                  {active.subtitle}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1 pr-1">
+              {active.type === "youtube" && (
+                <Youtube
+                  aria-hidden="true"
+                  className="h-4 w-4 fill-red-600 text-white"
+                />
+              )}
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 text-[#1A1918]"
+              />
+            </div>
+          </div>
+
+          {/* Interactive Scrubber + Amatic SC Timestamps */}
+          <div className="flex flex-col gap-0.5">
+            <div
+              role="slider"
+              tabIndex={0}
+              aria-label="Playback position"
+              aria-valuemin={0}
+              aria-valuemax={active.durationSec}
+              aria-valuenow={elapsed}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const ratio = Math.max(
+                  0,
+                  Math.min(1, (e.clientX - rect.left) / rect.width)
+                );
+                setElapsed(Math.round(ratio * active.durationSec));
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight") {
+                  setElapsed((prev) => Math.min(active.durationSec, prev + 5));
+                } else if (e.key === "ArrowLeft") {
+                  setElapsed((prev) => Math.max(0, prev - 5));
+                }
+              }}
+              className="relative flex h-3 w-full cursor-pointer items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+            >
+              <div className="h-[4px] w-full overflow-hidden rounded-full bg-[#5A3A22]/45">
+                <div
+                  className="h-full rounded-full bg-white transition-all duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              <span
+                className="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-white shadow-sm"
+                style={{ left: `${progressPct}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between font-amatic text-[17px] font-bold leading-none text-[#2A1B10] tabular-nums">
+              <span>{formatTime(elapsed)}</span>
+              <span>{formatTime(active.durationSec)}</span>
+            </div>
+          </div>
+
+          {/* Centered Transport Controls */}
+          <div className="flex items-center justify-center gap-7">
+            <button
+              type="button"
+              aria-label="Previous track"
+              onClick={() =>
+                selectTrack((activeIndex - 1 + TRACKS.length) % TRACKS.length)
+              }
+              className="rounded-sm text-[#4A2E1B]/80 transition-transform hover:scale-110 hover:text-[#3A2212] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A2212]"
+            >
+              <SkipBack className="h-5 w-5 fill-current" />
+            </button>
+            <button
+              type="button"
+              aria-label={isPlaying ? "Pause" : "Play"}
+              onClick={() => setIsPlaying((p) => !p)}
+              className="rounded-sm text-[#4A2E1B] transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A2212]"
+            >
+              {isPlaying ? (
+                <Pause className="h-6 w-6 fill-current" />
+              ) : (
+                <Play className="h-6 w-6 fill-current" />
+              )}
+            </button>
+            <button
+              type="button"
+              aria-label="Next track"
+              onClick={() => selectTrack((activeIndex + 1) % TRACKS.length)}
+              className="rounded-sm text-[#4A2E1B]/80 transition-transform hover:scale-110 hover:text-[#3A2212] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A2212]"
+            >
+              <SkipForward className="h-5 w-5 fill-current" />
+            </button>
+          </div>
         </div>
       </div>
 
