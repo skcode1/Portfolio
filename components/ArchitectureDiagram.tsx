@@ -51,7 +51,7 @@ export function ArchitectureDiagram({
         <svg
           viewBox="0 0 686 204"
           className="h-auto w-full min-w-[540px]"
-          role="img"
+          role="group"
           aria-label={`${projectTitle} system architecture pipeline`}
         >
           <defs>

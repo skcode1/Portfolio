@@ -235,7 +235,7 @@ export function CommandPalette() {
         id: "theme-dark",
         group: "Switch",
         label: "Theme: Dark",
-        hint: "#0F1B2D navy ground",
+        hint: "Deep navy ground",
         shortcut: "T D",
         keywords: "theme dark night mode",
         action: () => {
@@ -247,7 +247,7 @@ export function CommandPalette() {
         id: "theme-light",
         group: "Switch",
         label: "Theme: Light",
-        hint: "#F3F6FA slate-paper ground",
+        hint: "Slate-paper ground",
         shortcut: "T L",
         keywords: "theme light day mode",
         action: () => {

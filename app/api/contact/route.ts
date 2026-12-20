@@ -47,6 +47,18 @@ function getClientIp(request: NextRequest): string {
   return "127.0.0.1";
 }
 
+function methodNotAllowed() {
+  return NextResponse.json(
+    { ok: false, error: "Method not allowed. Use POST." },
+    { status: 405, headers: { Allow: "POST" } },
+  );
+}
+
+export const GET = methodNotAllowed;
+export const PUT = methodNotAllowed;
+export const PATCH = methodNotAllowed;
+export const DELETE = methodNotAllowed;
+
 export async function POST(request: NextRequest) {
   let body: unknown;
   try {
