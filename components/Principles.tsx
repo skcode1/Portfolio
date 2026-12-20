@@ -2,15 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MotionConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import { FLAGSHIP_PROJECTS } from "@/data/projects";
-
-const MARQUEE_TRACKS = [
-  "LOCAL-FIRST ONNX INFERENCE",
-  "FASTMCP AGENT TOOLING",
-  "SENTINEL-1 SAR & METOCEAN AI",
-  "GEMINI RAG & AGENTIC WORKSHOPS",
-] as const;
+import { TechMarquee } from "@/components/TechMarquee";
 
 const OPERATING_PRINCIPLES = [
   {
@@ -48,8 +42,6 @@ const OPERATING_PRINCIPLES = [
 ] as const;
 
 export function Principles() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -57,54 +49,22 @@ export function Principles() {
         aria-labelledby="principles-heading"
         className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
       >
-        {/* Top Edge: Subtle Horizontal Telemetry Marquee Ribbon */}
-        <div className="marquee-wrapper mb-10 overflow-hidden border-y border-[var(--line)] bg-[var(--surface-2)]/50 py-2.5">
-          {shouldReduceMotion ? (
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              {MARQUEE_TRACKS.map((track) => (
-                <span key={track}>• {track}</span>
-              ))}
-            </div>
-          ) : (
-            <div className="animate-telemetry-marquee font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              {[0, 1].map((dup) => (
-                <div
-                  key={dup}
-                  aria-hidden={dup === 1}
-                  className="flex shrink-0 items-center gap-8 pr-8"
-                >
-                  {MARQUEE_TRACKS.map((track) => (
-                    <span
-                      key={`${dup}-${track}`}
-                      className="inline-flex items-center gap-8 whitespace-nowrap"
-                    >
-                      <span>{track}</span>
-                      <span aria-hidden="true" className="text-[var(--accent)]">
-                        •
-                      </span>
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        {/* simple-icons Tech Stack Marquee */}
+        <TechMarquee />
 
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <div>
-            <p className="type-mono-label text-[var(--muted)]">
-              Engineering Telemetry
-            </p>
-            <h2
-              id="principles-heading"
-              className="type-h2 mt-2 text-[var(--fg)]"
-            >
-              Operating Principles
-            </h2>
-          </div>
-          <p className="font-mono text-xs text-[var(--muted)]">
-            Four constraints enforced across shipped systems
+        <div className="mb-8">
+          <p className="type-mono-label text-[var(--muted)]">
+            Engineering Telemetry
           </p>
+          <h2
+            id="principles-heading"
+            className="type-h2 mt-2 text-[var(--fg)]"
+          >
+            Operating{" "}
+            <span className="text-[#5A3A22] dark:text-[#C89B74]">
+              Principles.
+            </span>
+          </h2>
         </div>
 
         {/* Operating Principles Cards with Rectangle 132–135 Metallic Gradient Backgrounds */}

@@ -121,7 +121,8 @@ export function AboutSection({
           id="about-heading"
           className="mb-8 font-sans text-[clamp(2.5rem,5vw,3.75rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
         >
-          About.
+          Ab
+          <span className="text-[#5A3A22] dark:text-[#C89B74]">out.</span>
         </h2>
       )}
 

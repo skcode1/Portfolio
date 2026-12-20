@@ -33,7 +33,10 @@ export function Archive() {
               Engineering Lab
             </p>
             <h2 id="archive-heading" className="type-h2 mt-2 text-[var(--fg)]">
-              Archive &amp; Utilities
+              Archive &amp;{" "}
+              <span className="text-[#5A3A22] dark:text-[#C89B74]">
+                Utilities
+              </span>
             </h2>
           </div>
           <p className="font-mono text-xs text-[var(--muted)]">

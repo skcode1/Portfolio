@@ -50,7 +50,10 @@ export function ProjectsSection() {
               id="folder-index-heading"
               className="type-h2 mt-2 text-[var(--fg)]"
             >
-              All projects.
+              All{" "}
+              <span className="text-[#5A3A22] dark:text-[#C89B74]">
+                projects.
+              </span>
             </h2>
           </div>
 
