@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PROFILE } from "@/data/profile";
 import { AboutSection } from "@/components/AboutSection";
+import { AboutCreativeTechnical } from "@/components/AboutCreativeTechnical";
 import { AboutExtendedSections } from "@/components/AboutExtendedSections";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function AboutPage() {
       </header>
 
       <AboutSection showHeading={false} />
+      <AboutCreativeTechnical />
       <AboutExtendedSections />
 
       <footer className="border-t border-[var(--line)] py-8">
