@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { TechnicalFlipbook } from "@/components/TechnicalFlipbook";
 
-const CREATIVE_POSTERS = [
+export const CREATIVE_POSTERS = [
   {
     src: "/images/Instagram story - 26.png",
     title: "Eid Al-Fitr",
@@ -150,7 +150,7 @@ export function AboutCreativeTechnical() {
           id="creative-heading"
           className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
         >
-          Creative.
+          Crea<span className="text-[var(--accent)]">tive.</span>
         </h2>
 
         <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
@@ -326,7 +326,7 @@ export function AboutCreativeTechnical() {
           id="technical-heading"
           className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
         >
-          Technical.
+          Tech<span className="text-[var(--accent)]">nical.</span>
         </h2>
         <TechnicalFlipbook />
       </section>
