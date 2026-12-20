@@ -117,15 +117,22 @@ export function Hero() {
                       },
                     }
               }
-              className="relative flex w-full max-w-[460px] select-none items-center justify-center dark:rounded-[20px] dark:border dark:border-white/10 dark:bg-[#111113] dark:p-3 dark:shadow-[0_20px_50px_rgba(0,0,0,0.65)] lg:mt-2 xl:max-w-[500px]"
+              className="relative flex w-full max-w-[430px] select-none items-center justify-center lg:mt-2 xl:max-w-[470px]"
             >
+              {/* Dark-mode warm maroon / light brown ambient backdrop glow (no box edges) */}
+              <div
+                aria-hidden="true"
+                className="hero-portrait-glow pointer-events-none absolute inset-[-12%] rounded-full opacity-90 blur-3xl"
+              />
+
+              {/* Portrait placed directly on the background with subtle warm tint in dark mode */}
               <Image
                 src="/images/hero-portrait.png"
                 alt="Charcoal pencil sketch portrait of Soumik Kar"
                 width={960}
                 height={1120}
                 priority
-                className="h-auto max-h-[72dvh] w-full object-contain mix-blend-multiply dark:rounded-[12px] dark:mix-blend-normal dark:contrast-[1.06]"
+                className="hero-portrait-img relative z-10 h-auto max-h-[76dvh] w-full object-contain mix-blend-multiply"
               />
             </motion.div>
           </div>

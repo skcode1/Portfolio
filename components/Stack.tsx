@@ -30,7 +30,11 @@ export function Stack() {
 
     const handlePointerDown = (event: MouseEvent | TouchEvent) => {
       const target = event.target as Node | null;
-      if (containerRef.current && target && !containerRef.current.contains(target)) {
+      if (
+        containerRef.current &&
+        target &&
+        !containerRef.current.contains(target)
+      ) {
         setOpenFolderId(null);
       }
     };
@@ -66,9 +70,10 @@ export function Stack() {
             <span className="text-[var(--fg)]">Technical stack.</span>{" "}
             <span className="text-[var(--accent)]">Interactive folders.</span>
           </h2>
-          <p className="font-mono text-[12px] text-[var(--muted)]">
+
+          {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
             Click any folder to inspect skills
-          </p>
+          </p> */}
         </div>
 
         {/* Outside-Click Scope for Folder Row & Detail Tray */}
@@ -94,15 +99,11 @@ export function Stack() {
                 role="region"
                 aria-label={`${activeFolder.title} skills breakdown`}
                 initial={
-                  shouldReduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 12 }
+                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }
                 }
                 animate={{ opacity: 1, y: 0 }}
                 exit={
-                  shouldReduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 8 }
+                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }
                 }
                 transition={{
                   duration: shouldReduceMotion ? 0.12 : 0.24,

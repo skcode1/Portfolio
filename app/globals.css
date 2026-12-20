@@ -5,34 +5,34 @@
 :root,
 [data-theme="light"] {
   /* Warm-Stone Tactile Palette (Light Mode Intact) */
-  --bg: #ECEBE6;
-  --surface: #F7F6F2;
-  --surface-2: #E2E0D8;
-  --grid-surface: #E2DFD6;
-  --grid-surface-hover: #D8D4C9;
-  --surface-recessed: #DFD7CE;
-  --surface-hover: #DBD6CC;
-  --fg: #1F2227;
-  --fg-body: #2A2D34;
+  --bg: #ecebe6;
+  --surface: #f7f6f2;
+  --surface-2: #e2e0d8;
+  --grid-surface: #e2dfd6;
+  --grid-surface-hover: #d8d4c9;
+  --surface-recessed: #dfd7ce;
+  --surface-hover: #dbd6cc;
+  --fg: #1f2227;
+  --fg-body: #2a2d34;
   --muted: #525763;
-  --earth-rim: #4A3525;
+  --earth-rim: #4a3525;
   --ink-pill: #222428;
   --line: rgba(42, 45, 52, 0.14);
   --line-strong: rgba(42, 45, 52, 0.28);
-  --accent: #5A3A22;
-  --accent-soft: rgba(90, 58, 34, 0.10);
-  --accent-ink: #F7F6F2;
-  --danger: #B91C1C;
+  --accent: #5a3a22;
+  --accent-soft: rgba(90, 58, 34, 0.1);
+  --accent-ink: #f7f6f2;
+  --danger: #b91c1c;
   --backdrop: rgba(17, 17, 17, 0.42);
   --card-shadow: none;
 
   /* Sculpted semantic controls (light mode) */
-  --nav-pill-bg: #ECEBE6;
+  --nav-pill-bg: #ecebe6;
   --nav-pill-border: transparent;
-  --nav-pill-shadow: inset 0 -4px 3px 0 #5A3A22;
+  --nav-pill-shadow: inset 0 -4px 3px 0 #5a3a22;
   --header-scrolled: rgba(236, 235, 230, 0.85);
-  --tab-active-bg: #25282F;
-  --tab-active-fg: #ECEBE6;
+  --tab-active-bg: #25282f;
+  --tab-active-fg: #ecebe6;
   --tab-active-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.65);
 
   /* Compatibility aliases */
@@ -46,43 +46,61 @@
   --nav-pill-active: var(--surface-recessed);
   --espresso: var(--earth-rim);
   --pill-bg: var(--bg);
+  --folder-glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 253, 249, 0.68) 52%,
+    rgba(248, 245, 239, 0.78) 100%
+  );
+  --folder-glass-notch-fill: rgba(255, 253, 249, 0.78);
+  --folder-glass-sheen: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  --folder-glass-border: rgba(255, 255, 255, 0.85);
+  --folder-glass-edge-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(90, 58, 34, 0.08),
+    0 -8px 24px rgba(0, 0, 0, 0.08);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
   /* Deep Obsidian Ground & Carbon Surface Elevation */
-  --bg: #09090B;
+  --bg: #09090b;
   --surface: #111113;
-  --surface-2: #18181B;
+  --surface-2: #18181b;
   --grid-surface: #131316;
-  --grid-surface-hover: #1E1E24;
-  --surface-recessed: #18181B;
+  --grid-surface-hover: #1e1e24;
+  --surface-recessed: #18181b;
   --surface-hover: #202024;
 
   /* Crisp Monochrome Typography & Hairline Borders */
-  --fg: #FAFAFA;
-  --fg-body: #D4D4D8;
-  --muted: #A1A1AA;
+  --fg: #fafafa;
+  --fg-body: #d4d4d8;
+  --muted: #a1a1aa;
   --earth-rim: rgba(255, 255, 255, 0.16);
-  --ink-pill: #FAFAFA;
+  --ink-pill: #fafafa;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
 
   /* Warm Bronze-Espresso Accent (AA+ on #09090B obsidian) */
-  --accent: #C08B63;
+  --accent: #c08b63;
   --accent-soft: rgba(192, 139, 99, 0.14);
-  --accent-ink: #09090B;
-  --danger: #FCA5A5;
+  --accent-ink: #09090b;
+  --danger: #fca5a5;
   --backdrop: rgba(9, 9, 11, 0.78);
   --card-shadow: none;
 
   /* Sculpted semantic controls (obsidian dark mode) */
-  --nav-pill-bg: #18181B;
+  --nav-pill-bg: #18181b;
   --nav-pill-border: rgba(255, 255, 255, 0.16);
   --nav-pill-shadow: none;
-  --header-scrolled: rgba(9, 9, 11, 0.80);
-  --tab-active-bg: #18181B;
-  --tab-active-fg: #FAFAFA;
+  --header-scrolled: rgba(9, 9, 11, 0.8);
+  --tab-active-bg: #18181b;
+  --tab-active-fg: #fafafa;
   --tab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   /* Compatibility aliases */
@@ -96,6 +114,24 @@
   --nav-pill-active: var(--surface-2);
   --espresso: rgba(255, 255, 255, 0.16);
   --pill-bg: var(--surface);
+  --folder-glass-bg: linear-gradient(
+    145deg,
+    rgba(30, 30, 36, 0.78) 0%,
+    rgba(17, 17, 20, 0.62) 55%,
+    rgba(24, 24, 29, 0.74) 100%
+  );
+  --folder-glass-notch-fill: rgba(22, 22, 27, 0.72);
+  --folder-glass-sheen: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  --folder-glass-border: rgba(255, 255, 255, 0.18);
+  --folder-glass-edge-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 -10px 28px rgba(0, 0, 0, 0.32);
   color-scheme: dark;
 }
 
@@ -122,7 +158,11 @@
     min-height: 100vh;
     background-color: var(--bg);
     color: var(--fg);
-    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    font-family:
+      var(--font-jakarta),
+      system-ui,
+      -apple-system,
+      sans-serif;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.6;
@@ -204,28 +244,30 @@
   height: 36px;
   padding: 0 0.85rem;
   border-radius: 100px;
-  background-color: #ECEBE6;
+  background-color: #ecebe6;
   border: none;
-  box-shadow: inset 0 -5px 4px 0 #5A3A22;
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  box-shadow: inset 0 -5px 4px 0 #5a3a22;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .tactile-amatic-pill:hover {
   transform: translateY(-1px);
-  box-shadow: inset 0 -6px 4px 0 #5A3A22;
+  box-shadow: inset 0 -6px 4px 0 #5a3a22;
 }
 
 .tactile-amatic-dot {
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background-color: #5A3A22;
+  background-color: #5a3a22;
   flex-shrink: 0;
 }
 
 [data-theme="dark"] .tactile-amatic-pill {
-  background: linear-gradient(180deg, #18181B 0%, #111113 100%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: linear-gradient(180deg, #18181b 0%, #111113 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 -4px 6px rgba(0, 0, 0, 0.65),
@@ -241,7 +283,7 @@
 }
 
 [data-theme="dark"] .tactile-amatic-dot {
-  background-color: #C08B63;
+  background-color: #c08b63;
   box-shadow: 0 0 8px rgba(192, 139, 99, 0.45);
 }
 
@@ -253,16 +295,19 @@
   height: 46px;
   padding: 0 1.65rem;
   border-radius: 100px;
-  background-color: #25282F;
-  color: #ECEBE6;
+  background-color: #25282f;
+  color: #ecebe6;
   box-shadow:
     inset 0 6px 5px 0 rgba(0, 0, 0, 0.72),
     0 2px 6px rgba(17, 17, 17, 0.14);
-  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .sculpted-cta-pill:hover {
-  background-color: #1C1E24;
+  background-color: #1c1e24;
   transform: translateY(-1px);
   box-shadow:
     inset 0 6px 5px 0 rgba(0, 0, 0, 0.8),
@@ -274,20 +319,20 @@
 }
 
 [data-theme="dark"] .sculpted-cta-pill {
-  background: linear-gradient(180deg, #FAFAFA 0%, #E4E4E7 100%);
-  color: #09090B;
+  background: linear-gradient(180deg, #fafafa 0%, #e4e4e7 100%);
+  color: #09090b;
   font-weight: 500;
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
+    inset 0 1px 0 #ffffff,
     0 4px 16px rgba(255, 255, 255, 0.12);
 }
 
 [data-theme="dark"] .sculpted-cta-pill:hover {
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 6px 22px rgba(255, 255, 255, 0.20);
+    inset 0 1px 0 #ffffff,
+    0 6px 22px rgba(255, 255, 255, 0.2);
 }
 
 @keyframes telemetry-marquee {
@@ -313,96 +358,103 @@
 /* Sculpted curved rectangular navbar pill */
 .nav-sculpted-pill {
   border-radius: 12px;
-  background-color: #ECEBE6;
-  box-shadow: inset 0 -4px 3px 0 #5A3A22;
+  background-color: #ecebe6;
+  box-shadow: inset 0 -4px 3px 0 #5a3a22;
 }
 
 [data-theme="dark"] .nav-sculpted-pill {
-  background-color: #18181B;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background-color: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 -3px 4px 0 rgba(192, 139, 99, 0.72),
     0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* Dynamic Notched-Folder Cover Palettes (Light: Warm Ember, Dark: Monochrome Obsidian) */
+/* =========================================================
+   LIGHT MODE — Warm Ember Spectrum (Lightest 01 → Darkest 06)
+   Palette: #FFF1DC, #FFC27A, #F78B3D, #E2541F, #9A2E10, #3D1308
+   ========================================================= */
 :root [data-folder="01"],
 [data-theme="light"] [data-folder="01"] {
-  --folder-from: #3D1308;
-  --folder-mid: #9A2E10;
-  --folder-to: #E2541F;
+  --folder-from: #FFF7EB;
+  --folder-mid: #FFF1DC;
+  --folder-to: #FDE2BD;
 }
 
 :root [data-folder="02"],
 [data-theme="light"] [data-folder="02"] {
-  --folder-from: #9A2E10;
-  --folder-mid: #E2541F;
-  --folder-to: #F78B3D;
+  --folder-from: #FFD8A6;
+  --folder-mid: #FFC27A;
+  --folder-to: #F5AA58;
 }
 
 :root [data-folder="03"],
 [data-theme="light"] [data-folder="03"] {
-  --folder-from: #E2541F;
+  --folder-from: #FFA663;
   --folder-mid: #F78B3D;
-  --folder-to: #FFC27A;
+  --folder-to: #DE6F24;
 }
 
 :root [data-folder="04"],
 [data-theme="light"] [data-folder="04"] {
-  --folder-from: #F78B3D;
-  --folder-mid: #FFC27A;
-  --folder-to: #FFF1DC;
+  --folder-from: #F06D3A;
+  --folder-mid: #E2541F;
+  --folder-to: #BD3E11;
 }
 
 :root [data-folder="05"],
 [data-theme="light"] [data-folder="05"] {
-  --folder-from: #9A2E10;
-  --folder-mid: #F78B3D;
-  --folder-to: #FFF1DC;
+  --folder-from: #BA3E1A;
+  --folder-mid: #9A2E10;
+  --folder-to: #731F08;
 }
 
 :root [data-folder="06"],
 [data-theme="light"] [data-folder="06"] {
-  --folder-from: #3D1308;
-  --folder-mid: #E2541F;
-  --folder-to: #FFC27A;
+  --folder-from: #5E2110;
+  --folder-mid: #3D1308;
+  --folder-to: #240903;
 }
 
+/* =========================================================
+   DARK MODE — Monochrome Spectrum (Lightest 01 → Darkest 06)
+   Palette: #F6F6F4, #D4D4D9, #9A9AA3, #5A5A63, #2E2E33, #111114
+   ========================================================= */
 [data-theme="dark"] [data-folder="01"] {
-  --folder-from: #111114;
-  --folder-mid: #2E2E33;
-  --folder-to: #5A5A63;
+  --folder-from: #FFFFFF;
+  --folder-mid: #F6F6F4;
+  --folder-to: #E3E3E0;
 }
 
 [data-theme="dark"] [data-folder="02"] {
-  --folder-from: #2E2E33;
-  --folder-mid: #5A5A63;
-  --folder-to: #9A9AA3;
+  --folder-from: #E5E5E9;
+  --folder-mid: #D4D4D9;
+  --folder-to: #B8B8C0;
 }
 
 [data-theme="dark"] [data-folder="03"] {
-  --folder-from: #5A5A63;
+  --folder-from: #B3B3BC;
   --folder-mid: #9A9AA3;
-  --folder-to: #D4D4D9;
+  --folder-to: #7C7C86;
 }
 
 [data-theme="dark"] [data-folder="04"] {
-  --folder-from: #9A9AA3;
-  --folder-mid: #D4D4D9;
-  --folder-to: #F6F6F4;
+  --folder-from: #73737E;
+  --folder-mid: #5A5A63;
+  --folder-to: #42424A;
 }
 
 [data-theme="dark"] [data-folder="05"] {
-  --folder-from: #2E2E33;
-  --folder-mid: #9A9AA3;
-  --folder-to: #F6F6F4;
+  --folder-from: #42424A;
+  --folder-mid: #2E2E33;
+  --folder-to: #1F1F24;
 }
 
 [data-theme="dark"] [data-folder="06"] {
-  --folder-from: #111114;
-  --folder-mid: #5A5A63;
-  --folder-to: #D4D4D9;
+  --folder-from: #222228;
+  --folder-mid: #111114;
+  --folder-to: #08080A;
 }
 
 .folder-gradient-cover {
@@ -442,6 +494,28 @@ dialog.cmd-dialog::backdrop {
 
 [data-theme="dark"] .brand-lockup-dark {
   display: block !important;
+}
+
+/* Hero portrait warm dark-mode backdrop glow (borderless) */
+.hero-portrait-glow {
+  display: none;
+}
+
+[data-theme="dark"] .hero-portrait-glow {
+  display: block;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(242, 224, 199, 0.28) 0%,
+    rgba(242, 224, 199, 0.14) 42%,
+    rgba(242, 224, 199, 0.05) 60%,
+    transparent 74%
+  );
+}
+
+[data-theme="dark"] .hero-portrait-img {
+  mix-blend-mode: normal;
+  filter: contrast(1.06) brightness(0.98)
+    drop-shadow(0 18px 42px rgba(242, 224, 199, 0.3));
 }
 
 @media (prefers-reduced-motion: reduce) {

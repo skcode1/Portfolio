@@ -197,10 +197,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         className="group relative block h-[215px] w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] rounded-[18px]"
       >
         {/* Layer 1 (z-0): Back Folder Wall + Raised Left Tab */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-0"
-        >
+        <div aria-hidden="true" className="absolute inset-0 z-0">
           {/* Top-left folder tab */}
           <div
             style={{ backgroundColor: folder.backPocketColor }}
@@ -221,7 +218,11 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           {/* Subtle peeking paper tabs inside closed folder lip */}
           <div
             className={`absolute inset-x-5 -bottom-4 flex items-end justify-center gap-2 transition-all duration-200 ${
-              isOpen ? "opacity-0" : isHovered ? "-translate-y-2 opacity-100" : "-translate-y-0.5 opacity-90"
+              isOpen
+                ? "opacity-0"
+                : isHovered
+                  ? "-translate-y-2 opacity-100"
+                  : "-translate-y-0.5 opacity-90"
             }`}
           >
             <span className="h-5 w-16 rounded-t-[8px] border border-[var(--line)] bg-[var(--surface)]/90 shadow-sm" />
@@ -351,31 +352,33 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           </div>
 
           {/* Bottom Row: Bold Folder Title + Toggle Hint Pill */}
-          <div>
-            <h3 className="font-sans text-[24px] font-bold leading-tight tracking-[-0.02em]">
+          <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+            <h3 className="font-sans text-[20px] sm:text-[22px] font-bold uppercase leading-none tracking-[0.02em] pb-1.5 text-white">
               {folder.title}
             </h3>
-            <div className="mt-3 flex items-center justify-between gap-2">
+
+            <span
+              style={{
+                backgroundColor:
+                  folder.id === "frontend"
+                    ? "rgba(255, 255, 255, 0.22)"
+                    : folder.id === "backend"
+                      ? "rgba(255, 255, 255, 0.22)"
+                      : "rgba(246, 242, 238, 0.16)",
+                color: "#FFFFFF",
+              }}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] font-bold uppercase leading-none tracking-[0.04em] transition-transform duration-200 group-hover:scale-[1.03]"
+            >
+              <span>{isOpen ? "close" : "open"}</span>
               <span
-                style={{
-                  backgroundColor:
-                    folder.id === "frontend"
-                      ? "rgba(31, 34, 39, 0.10)"
-                      : "rgba(255, 255, 255, 0.14)",
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-medium tracking-tight"
+                aria-hidden="true"
+                className={`inline-block transition-transform duration-200 ${
+                  isOpen ? "rotate-180" : "group-hover:translate-y-0.5"
+                }`}
               >
-                <span>{isOpen ? "Click to close" : "Click to open"}</span>
-                <span
-                  aria-hidden="true"
-                  className={`inline-block transition-transform duration-200 ${
-                    isOpen ? "rotate-180" : "group-hover:translate-y-0.5"
-                  }`}
-                >
-                  ↓
-                </span>
+                ↓
               </span>
-            </div>
+            </span>
           </div>
         </motion.div>
       </button>
