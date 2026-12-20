@@ -10,6 +10,7 @@ import { EXPERIENCE } from "@/data/experience";
 import { PROFILE } from "@/data/profile";
 import { AboutGitHubCard } from "@/components/AboutGitHubCard";
 import { AboutMiniClock } from "@/components/AboutMiniClock";
+import { VerticalTrainRail } from "@/components/ScrollTrainTrack";
 
 const INTERESTS = [
   {
@@ -41,8 +42,12 @@ const INTERESTS = [
 const ROLE_TAGS: Record<string, string[]> = {
   "Google Student Ambassador": ["Gemini", "RAG", "Agentic AI"],
   "Design Co-Head": ["DSA", "Figma", "Canva"],
-  "Contributor, then Campus Lead and Mentor": ["Git/GitHub", "PR Reviews", "Mentoring"],
-  "Member": ["DSA", "CP", "Contests"],
+  "Contributor, then Campus Lead and Mentor": [
+    "Git/GitHub",
+    "PR Reviews",
+    "Mentoring",
+  ],
+  Member: ["DSA", "CP", "Contests"],
   "Member, Design Team": ["Design", "Branding"],
   "Member, Research and Development Team": ["R&D", "Prototyping"],
   "Marketing Intern": ["Marketing", "Chennai"],
@@ -142,100 +147,90 @@ export function AboutExtendedSections() {
           </Link>
         </div>
 
-        <ol className="relative space-y-4 border-l border-[#5A3A22]/25 pl-6 dark:border-[#DFD7CE]/20 sm:pl-8">
-          {/* Education Anchor */}
-          <li className="relative rounded-[16px] border border-[#5A3A22]/20 bg-[#DFD7CE]/45 p-5 backdrop-blur-sm dark:border-[#C08B63]/25 dark:bg-[#1B1917]/80">
-            <span
-              aria-hidden="true"
-              className="absolute -left-[31px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[var(--bg)] bg-[#5A3A22] dark:bg-[#C08B63] sm:-left-[39px]"
-            />
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A3A22]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3A22] dark:bg-[#C08B63]/20 dark:text-[#F2E0C7]">
-                    <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{educationPrimary.period}</span>
-                  </span>
-                  <span className="rounded-full bg-white/70 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1A1918] tabular-nums dark:bg-white/10 dark:text-[#F6F6F4]">
-                    {educationPrimary.grade}
-                  </span>
-                </div>
-                <h3 className="mt-2 font-sans text-[16.5px] font-semibold text-[#1A1918] dark:text-[#F6F6F4]">
-                  {educationPrimary.degree} · {educationPrimary.institution}
-                </h3>
-                <p className="mt-1 text-[13px] text-[var(--muted)]">
-                  Core coursework spanning data structures, algorithms, DBMS,
-                  operating systems, cloud, and applied machine learning.
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-wrap gap-1.5 sm:max-w-[200px] sm:justify-end">
-                {["CSE", "9.94 CGPA", "SRMIST"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-[#5A3A22]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#5A3A22] dark:bg-[#C08B63]/15 dark:text-[#F2E0C7]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </li>
-
-          {/* Experience & Leadership Roles */}
-          {EXPERIENCE.map((item) => {
-            const tags = ROLE_TAGS[item.role] ?? [];
-            return (
-              <li
-                key={`${item.period}-${item.role}`}
-                className="relative rounded-[16px] border border-[#5A3A22]/12 bg-white/65 p-5 transition-colors hover:border-[#5A3A22]/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20"
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[30px] top-6 h-3 w-3 rounded-full border-2 border-[var(--bg)] sm:-left-[38px] ${
-                    item.current
-                      ? "bg-[#5A3A22] ring-4 ring-[#5A3A22]/15 dark:bg-[#C08B63] dark:ring-[#C08B63]/20"
-                      : "bg-[#5A3A22]/45 dark:bg-[#DFD7CE]/45"
-                  }`}
-                />
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11.5px] text-[var(--muted)] tabular-nums">
-                        {item.period}
-                      </span>
-                      {item.current && (
-                        <span className="rounded-full bg-[#5A3A22]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[#5A3A22] dark:bg-[#C08B63]/20 dark:text-[#F2E0C7]">
-                          Present
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="mt-1.5 font-sans text-[15.5px] font-semibold text-[#1A1918] dark:text-[#F6F6F4]">
-                      {item.role}
-                    </h3>
-                    <p className="text-[12.5px] font-medium text-[#5A3A22] dark:text-[#C08B63]">
-                      {item.organization}
-                    </p>
-                    <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-[var(--muted)]">
-                      {item.description}
-                    </p>
+        <VerticalTrainRail>
+          <ol className="flex flex-col gap-4">
+            {/* Education Anchor */}
+            <li className="relative rounded-[16px] border border-[#5A3A22]/20 bg-[#DFD7CE]/45 p-5 backdrop-blur-sm dark:border-[#C08B63]/25 dark:bg-[#1B1917]/80">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A3A22]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3A22] dark:bg-[#C08B63]/20 dark:text-[#F2E0C7]">
+                      <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{educationPrimary.period}</span>
+                    </span>
+                    <span className="rounded-full bg-white/70 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1A1918] tabular-nums dark:bg-white/10 dark:text-[#F6F6F4]">
+                      {educationPrimary.grade}
+                    </span>
                   </div>
-                  {tags.length > 0 && (
-                    <div className="flex shrink-0 flex-wrap gap-1.5 sm:max-w-[200px] sm:justify-end">
-                      {tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-[#5A3A22]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#5A3A22] dark:bg-[#C08B63]/15 dark:text-[#F2E0C7]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  <h3 className="mt-2 font-sans text-[16.5px] font-semibold text-[#1A1918] dark:text-[#F6F6F4]">
+                    {educationPrimary.degree} · {educationPrimary.institution}
+                  </h3>
+                  <p className="mt-1 text-[13px] text-[var(--muted)]">
+                    Core coursework spanning data structures, algorithms, DBMS,
+                    operating systems, cloud, and applied machine learning.
+                  </p>
                 </div>
-              </li>
-            );
-          })}
-        </ol>
+                <div className="flex shrink-0 flex-wrap gap-1.5 sm:max-w-[200px] sm:justify-end">
+                  {["CSE", "9.94 CGPA", "SRMIST"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-[#5A3A22]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#5A3A22] dark:bg-[#C08B63]/15 dark:text-[#F2E0C7]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </li>
+
+            {/* Experience & Leadership Roles */}
+            {EXPERIENCE.map((item) => {
+              const tags = ROLE_TAGS[item.role] ?? [];
+              return (
+                <li
+                  key={`${item.period}-${item.role}`}
+                  className="relative rounded-[16px] border border-[#5A3A22]/12 bg-white/65 p-5 transition-colors hover:border-[#5A3A22]/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/20"
+                >
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[11.5px] text-[var(--muted)] tabular-nums">
+                          {item.period}
+                        </span>
+                        {item.current && (
+                          <span className="rounded-full bg-[#5A3A22]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[#5A3A22] dark:bg-[#C08B63]/20 dark:text-[#F2E0C7]">
+                            Present
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-1.5 font-sans text-[15.5px] font-semibold text-[#1A1918] dark:text-[#F6F6F4]">
+                        {item.role}
+                      </h3>
+                      <p className="text-[12.5px] font-medium text-[#5A3A22] dark:text-[#C08B63]">
+                        {item.organization}
+                      </p>
+                      <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-[var(--muted)]">
+                        {item.description}
+                      </p>
+                    </div>
+                    {tags.length > 0 && (
+                      <div className="flex shrink-0 flex-wrap gap-1.5 sm:max-w-[200px] sm:justify-end">
+                        {tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full bg-[#5A3A22]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#5A3A22] dark:bg-[#C08B63]/15 dark:text-[#F2E0C7]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </VerticalTrainRail>
       </section>
 
       {/* 3. GitHub & Open Source (@skcode1) */}

@@ -67,4 +67,3 @@ export const EXPERIENCE: ExperienceRole[] = [
     source: "Verified experience record — Corizo Edutech Private Limited",
   },
 ];
-
