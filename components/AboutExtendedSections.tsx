@@ -1,43 +1,10 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Cpu,
-  GraduationCap,
-  Palette,
-  PenTool,
-} from "lucide-react";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { EXPERIENCE } from "@/data/experience";
 import { PROFILE } from "@/data/profile";
 import { AboutGitHubCard } from "@/components/AboutGitHubCard";
 import { AboutMiniClock } from "@/components/AboutMiniClock";
 import { VerticalTrainRail } from "@/components/ScrollTrainTrack";
-
-const INTERESTS = [
-  {
-    title: "Engineering",
-    subtitle: "Systems & Applied AI",
-    caption:
-      "Building practical, low-footprint tools across Python, Java, React, and FastAPI — from <50 MB ONNX runtimes to guarded SQL engines.",
-    tags: ["ONNX Runtime", "FastAPI", "Spring Boot"],
-    icon: "engineering" as const,
-  },
-  {
-    title: "Painting & Design",
-    subtitle: "Visual Craft",
-    caption:
-      "Painting trains how I see color, space, and balance. I bring that same instinct to Figma, Photoshop, and Canva — and run peer workshops.",
-    tags: ["Figma", "Canva", "UI Systems"],
-    icon: "design" as const,
-  },
-  {
-    title: "Writing & Rap",
-    subtitle: "Creative Rhythm",
-    caption:
-      "Writing lyrics and rapping away from the terminal. Projects like Dastan and Khat sit right beside the code on the turntable above.",
-    tags: ["Lyricism", "Storytelling", "Audio"],
-    icon: "writing" as const,
-  },
-] as const;
 
 const ROLE_TAGS: Record<string, string[]> = {
   "ML Engineer": ["ML", "Infiltrix"],
@@ -58,73 +25,8 @@ export function AboutExtendedSections() {
   const educationPrimary = PROFILE.education[0];
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-20 px-[5%] pb-20 sm:px-10 lg:px-[72px] xl:px-[96px]">
-      {/* 1. Interests Trio */}
-      <section
-        aria-labelledby="interests-heading"
-        className="border-t border-[var(--line)] pt-16"
-      >
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2
-            id="interests-heading"
-            className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#1A1918] dark:text-[#F6F6F4]"
-          >
-            Beyond the{" "}
-            <span className="font-amatic text-[1.22em] font-bold tracking-[0.04em] text-[#5A3A22] dark:text-[#C08B63]">
-              terminal.
-            </span>
-          </h2>
-          <p className="font-mono text-xs text-[var(--muted)]">
-            Three lanes that feed each other
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {INTERESTS.map((item) => (
-            <article
-              key={item.title}
-              className="group flex flex-col justify-between rounded-[18px] border border-[#5A3A22]/15 bg-gradient-to-br from-white/75 via-[#F7F3EC]/70 to-[#DFD7CE]/45 p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_8px_22px_rgba(0,0,0,0.05)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-1 hover:border-[#5A3A22]/35 dark:border-white/15 dark:from-[#1B1917]/85 dark:via-[#151412]/80 dark:to-[#11100F]/85 dark:hover:border-white/25"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] bg-[#DFD7CE]/80 text-[#5A3A22] dark:bg-[#F2E0C7]/90 dark:text-[#5A3A22]">
-                    {item.icon === "engineering" ? (
-                      <Cpu className="h-5 w-5" aria-hidden="true" />
-                    ) : item.icon === "design" ? (
-                      <Palette className="h-5 w-5" aria-hidden="true" />
-                    ) : (
-                      <PenTool className="h-5 w-5" aria-hidden="true" />
-                    )}
-                  </span>
-                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#5A3A22]/85 dark:text-[#C08B63]">
-                    {item.subtitle}
-                  </span>
-                </div>
-
-                <h3 className="mt-4 font-sans text-[19px] font-semibold text-[#1A1918] dark:text-[#F6F6F4]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--muted)]">
-                  {item.caption}
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-[#5A3A22]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#5A3A22] dark:bg-[#C08B63]/15 dark:text-[#F2E0C7]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 2. Experience & Education Timeline */}
+    <div className="mx-auto mt-16 max-w-[1440px] space-y-20 px-[5%] pb-20 sm:px-10 lg:px-[72px] xl:px-[96px]">
+      {/* Experience & Education Timeline */}
       <section
         aria-labelledby="about-timeline-heading"
         className="border-t border-[var(--line)] pt-16"
