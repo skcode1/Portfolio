@@ -19,13 +19,13 @@ export function About() {
         {/* Narrative + Secondary Portrait */}
         <div className="rounded-card border border-line bg-surface p-6 shadow-card lg:col-span-7">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-[10px] border border-line bg-surface-2 sm:w-32">
+            <div className="relative aspect-square w-full max-w-[280px] shrink-0 overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--surface-2)]">
               <Image
                 src="/soumik-about.webp"
                 alt="Soumik Kar secondary portrait"
                 fill
-                sizes="128px"
-                className="object-cover"
+                sizes="280px"
+                className="h-full w-full object-cover"
               />
             </div>
 

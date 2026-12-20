@@ -39,6 +39,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Allow LAN dev access (e.g. 10.245.103.252:3000) so Next.js dev CSS/HMR
+  // chunks are never blocked as cross-origin requests in development.
+  allowedDevOrigins: ["10.245.103.252", "localhost", "127.0.0.1"],
   async redirects() {
     return [
       {

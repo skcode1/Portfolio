@@ -17,16 +17,16 @@ export function Principles() {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         <div className="rounded-card border border-line bg-surface p-6 shadow-card lg:col-span-5">
           <h3 className="type-mono-label text-muted">Current focus</h3>
-          <ul className="mt-5 divide-y divide-line">
+          <ul className="mt-5 flex flex-col gap-2">
             {PROFILE.currentFocus.map((item) => (
               <li
                 key={item.title}
-                className="flex flex-col gap-0.5 py-3.5 first:pt-0 last:pb-0"
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5"
               >
                 <span className="text-sm font-semibold text-fg">
                   {item.title}
                 </span>
-                <span className="font-mono text-xs text-muted">
+                <span className="shrink-0 rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
                   {item.detail}
                 </span>
               </li>
@@ -40,15 +40,17 @@ export function Principles() {
             {PROFILE.principles.map((principle) => (
               <li
                 key={principle.number}
-                className="rounded-tag border border-line bg-surface-2 p-4"
+                className="grid grid-cols-[2rem_1fr] gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-4"
               >
-                <div className="font-mono text-xs text-accent">
+                <div className="font-mono text-xs font-medium text-accent">
                   {principle.number}
                 </div>
-                <h4 className="mt-2 text-sm font-semibold text-fg">
-                  {principle.title}
-                </h4>
-                <p className="mt-1 text-sm text-muted">{principle.detail}</p>
+                <div>
+                  <h4 className="text-sm font-semibold text-fg">
+                    {principle.title}
+                  </h4>
+                  <p className="mt-1 text-sm text-muted">{principle.detail}</p>
+                </div>
               </li>
             ))}
           </ol>

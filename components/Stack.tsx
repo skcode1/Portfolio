@@ -26,11 +26,11 @@ export function Stack() {
             className="rounded-card border border-line bg-surface p-6 shadow-card"
           >
             <h3 className="type-mono-label text-muted">{group.domain}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap gap-1.5 list-none p-0">
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-tag border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.8125rem] text-muted"
+                  className="rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]"
                 >
                   {item}
                 </li>

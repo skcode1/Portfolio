@@ -54,30 +54,11 @@ export function CaseStudyCard({
       <article
         id={project.slug}
         aria-labelledby={`${project.slug}-title`}
-        className={`notch-card scroll-mt-24 p-6 ${className}`}
+        className={`relative scroll-mt-24 rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--line-strong)] ${className}`}
       >
-        {/* G1-continuous concave corner cutout matching the 44px circular notch badge */}
-        <svg
-          aria-hidden="true"
-          width="72"
-          height="72"
-          viewBox="0 0 72 72"
-          className="pointer-events-none absolute -right-px -top-px z-[1]"
-        >
-          <path
-            d="M 13.1 0 L 72 0 L 72 58.9 L 71.5 58.9 A 10 10 0 0 0 58.2 49.4 A 28 28 0 0 1 22.6 13.8 A 10 10 0 0 0 13.1 0.5 Z"
-            fill="var(--bg)"
-          />
-          <path
-            d="M 13.1 0.5 A 10 10 0 0 1 22.6 13.8 A 28 28 0 0 0 58.2 49.4 A 10 10 0 0 1 71.5 58.9"
-            fill="none"
-            stroke="var(--line)"
-            strokeWidth="1"
-          />
-        </svg>
-
+        {/* Solid 44px circular index badge, inset from the card corner */}
         <span
-          className="notch-badge"
+          className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] font-mono text-xs font-medium text-[var(--muted)]"
           aria-label={`Case study ${project.number}`}
         >
           {project.number}
@@ -94,16 +75,16 @@ export function CaseStudyCard({
           <div
             role="tablist"
             aria-label={`${project.title} view switcher`}
-            className="inline-flex rounded-pill border border-line bg-surface-2 p-0.5"
+            className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={mode === "overview"}
               onClick={() => handleModeChange("overview")}
-              className={`rounded-pill px-3 py-1 font-mono text-xs transition-colors duration-150 ${
+              className={`rounded-lg px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                 mode === "overview"
-                  ? "bg-accent-soft font-medium text-accent"
+                  ? "bg-[var(--accent)] font-medium text-[var(--accent-ink)]"
                   : "text-muted hover:bg-surface-hover hover:text-fg"
               }`}
             >
@@ -114,9 +95,9 @@ export function CaseStudyCard({
               role="tab"
               aria-selected={mode === "architecture"}
               onClick={() => handleModeChange("architecture")}
-              className={`rounded-pill px-3 py-1 font-mono text-xs transition-colors duration-150 ${
+              className={`rounded-lg px-3 py-1 font-mono text-xs transition-colors duration-150 ${
                 mode === "architecture"
-                  ? "bg-accent-soft font-medium text-accent"
+                  ? "bg-[var(--accent)] font-medium text-[var(--accent-ink)]"
                   : "text-muted hover:bg-surface-hover hover:text-fg"
               }`}
             >
@@ -215,7 +196,7 @@ export function CaseStudyCard({
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-tag border border-line bg-surface-2 px-2 py-0.5 font-mono text-xs text-muted"
+              className="rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]"
             >
               {tag}
             </li>
@@ -233,7 +214,12 @@ export function CaseStudyCard({
                 className="inline-flex items-center gap-1 font-mono text-fg transition-colors hover:text-accent"
               >
                 <span>{link.label}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight
+                  width={14}
+                  height={14}
+                  className="h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
               </a>
             ))}
           </div>
@@ -244,7 +230,12 @@ export function CaseStudyCard({
               className="inline-flex items-center gap-1 font-mono text-accent transition-opacity hover:opacity-80"
             >
               <span>Deep dive</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight
+                width={14}
+                height={14}
+                className="h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
             </Link>
           )}
         </footer>

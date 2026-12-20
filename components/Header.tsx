@@ -20,7 +20,7 @@ export function Header() {
         <Link
           href="/#top"
           aria-label={`${PROFILE.name} — Back to top`}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-tag border border-line bg-surface font-mono text-xs font-medium tracking-wider text-fg transition-colors hover:border-line-strong hover:text-accent"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--line-strong)] bg-[var(--surface-2)] font-mono text-sm font-semibold tracking-tight text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
         >
           {PROFILE.monogram}
         </Link>

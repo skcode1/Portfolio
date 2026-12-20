@@ -11,9 +11,9 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="mx-auto max-w-container px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14"
     >
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         {/* Tile 1: Main Thesis (8 cols) */}
-        <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-card sm:p-8 md:col-span-8">
+        <div className="flex flex-col justify-between rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-card sm:p-8 lg:col-span-8">
           <div>
             <div className="inline-flex items-center gap-2 rounded-pill border border-line-strong bg-surface-2 px-3 py-1">
               <span
@@ -60,15 +60,15 @@ export function Hero() {
         </div>
 
         {/* Tile 2: Portrait (4 cols, spans 2 rows on desktop) */}
-        <div className="flex flex-col justify-between overflow-hidden rounded-card border border-line bg-surface p-3 shadow-card md:col-span-4 md:row-span-2">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-line bg-surface-2">
+        <div className="flex flex-col justify-between overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-3 shadow-card lg:col-span-4 lg:row-span-2">
+          <div className="relative aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-[14px] border border-[var(--line)] bg-[var(--surface-2)] mx-auto">
             <Image
               src="/soumik-hero.webp"
               alt="Portrait of Soumik Kar, AI and Full-Stack Engineer"
               fill
               priority
               sizes="(max-width: 768px) 100vw, 360px"
-              className="object-cover"
+              className="h-full w-full object-cover"
             />
           </div>
           <div className="mt-3 flex items-center justify-between px-1.5 pb-1 font-mono text-xs text-muted">
@@ -78,7 +78,7 @@ export function Hero() {
         </div>
 
         {/* Tile 3: Live IST Clock (4 cols) */}
-        <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-card md:col-span-4">
+        <div className="flex flex-col justify-between rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-card lg:col-span-4">
           <div className="flex items-center justify-between gap-2">
             <span className="type-mono-label text-muted">
               {PROFILE.location}
@@ -93,7 +93,7 @@ export function Hero() {
         </div>
 
         {/* Tile 4: Quick Install Snippet (4 cols) */}
-        <div className="flex flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-card md:col-span-4">
+        <div className="flex flex-col justify-between rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-card lg:col-span-4">
           <div className="flex items-center justify-between gap-2">
             <span className="type-mono-label inline-flex items-center gap-1.5 text-muted">
               <Terminal className="h-3.5 w-3.5" aria-hidden="true" />

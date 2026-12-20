@@ -75,9 +75,19 @@ export function CopyButton({
       className={`inline-flex items-center justify-center gap-2 rounded-tag border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-fg transition-colors duration-150 hover:border-line-strong hover:bg-surface-hover hover:text-accent ${className}`}
     >
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+        <Check
+          width={14}
+          height={14}
+          className="h-3.5 w-3.5 shrink-0 text-accent"
+          aria-hidden="true"
+        />
       ) : (
-        <Copy className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+        <Copy
+          width={14}
+          height={14}
+          className="h-3.5 w-3.5 shrink-0 text-muted"
+          aria-hidden="true"
+        />
       )}
       {!iconOnly && (
         <span className="font-mono">{copied ? copiedLabel : label}</span>

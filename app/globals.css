@@ -153,35 +153,6 @@ dialog.cmd-dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
-/* Signature notch-badge surface geometry */
-.notch-card {
-  position: relative;
-  border-radius: 14px;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--card-shadow);
-}
-
-.notch-badge {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--surface-2);
-  border: 1px solid var(--line-strong);
-  color: var(--fg);
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  z-index: 2;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
