@@ -35,7 +35,7 @@ export function Hero() {
     <MotionConfig reducedMotion="user">
       <section
         aria-labelledby="hero-heading"
-        className="flex min-h-[calc(100vh-72px)] min-h-[calc(100dvh-72px)] w-full items-center py-4 dark:bg-[radial-gradient(ellipse_60%_50%_at_70%_40%,rgba(59,130,246,0.08),transparent_70%)]"
+        className="flex min-h-[calc(100vh-72px)] min-h-[calc(100dvh-72px)] w-full items-center py-4 dark:bg-[radial-gradient(ellipse_60%_50%_at_70%_40%,rgba(192,139,99,0.08),transparent_70%)]"
       >
         <div className="mx-auto grid w-full max-w-[1340px] grid-cols-1 items-center gap-8 px-8 lg:grid-cols-12 lg:gap-6 lg:px-14">
           {/* Left Column — Staggered Editorial Entrance */}

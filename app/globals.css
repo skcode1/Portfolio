@@ -17,9 +17,9 @@
   --ink-pill: #222428;
   --line: rgba(42, 45, 52, 0.14);
   --line-strong: rgba(42, 45, 52, 0.28);
-  --accent: #2F5BFF;
-  --accent-soft: rgba(47, 91, 255, 0.10);
-  --accent-ink: #FFFFFF;
+  --accent: #5A3A22;
+  --accent-soft: rgba(90, 58, 34, 0.10);
+  --accent-ink: #F7F6F2;
   --danger: #B91C1C;
   --backdrop: rgba(17, 17, 17, 0.42);
   --card-shadow: none;
@@ -64,10 +64,10 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
 
-  /* Focused Electric Cobalt / Cyan-Indigo Accent */
-  --accent: #3B82F6;
-  --accent-soft: rgba(59, 130, 246, 0.12);
-  --accent-ink: #FFFFFF;
+  /* Warm Bronze-Espresso Accent (AA+ on #09090B obsidian) */
+  --accent: #C08B63;
+  --accent-soft: rgba(192, 139, 99, 0.14);
+  --accent-ink: #09090B;
   --danger: #FCA5A5;
   --backdrop: rgba(9, 9, 11, 0.78);
   --card-shadow: none;
@@ -237,8 +237,8 @@
 }
 
 [data-theme="dark"] .tactile-amatic-dot {
-  background-color: #3B82F6;
-  box-shadow: 0 0 8px rgba(59, 130, 246, 0.65);
+  background-color: #C08B63;
+  box-shadow: 0 0 8px rgba(192, 139, 99, 0.45);
 }
 
 .sculpted-cta-pill {

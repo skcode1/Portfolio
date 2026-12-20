@@ -75,7 +75,7 @@ export function CopyButton({
         type="button"
         onClick={handleCopy}
         aria-label={copied ? `${copiedLabel}: ${value}` : `Copy ${value}`}
-        className={`tactile-amatic-pill group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5BFF] focus-visible:ring-offset-2 ${className}`}
+        className={`tactile-amatic-pill group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 ${className}`}
       >
         <span aria-hidden="true" className="tactile-amatic-dot" />
         <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[var(--fg)]">
