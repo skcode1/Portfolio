@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
+import { AboutSection } from "@/components/AboutSection";
 import { Principles } from "@/components/Principles";
 import { ProofSection } from "@/components/ProofSection";
 import { Stack } from "@/components/Stack";
@@ -14,7 +14,7 @@ export default function HomePage() {
       <Hero />
 
       {/* 2. ABOUT (#about) */}
-      <About />
+      <AboutSection />
       <Principles />
 
       {/* 3. PROJECTS (#work) */}
