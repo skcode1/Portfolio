@@ -278,8 +278,8 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
         style={{ transformOrigin: "bottom center" }}
         initial={false}
         animate={{
-          scale: shouldReduceMotion ? 1 : isOpen ? 1.03 : 1,
-          y: shouldReduceMotion ? 0 : isOpen ? 6 : 0,
+          scale: shouldReduceMotion ? 1 : isOpen ? 1.02 : 1,
+          y: shouldReduceMotion ? 0 : isOpen ? 4 : 0,
         }}
         whileHover={
           isOpen || shouldReduceMotion ? undefined : { y: -4, scale: 1.015 }
@@ -301,17 +301,17 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           className="block h-auto w-full object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_16px_30px_rgba(0,0,0,0.52)]"
         />
 
-        {/* Compact Smoky Off-White Glossy Glass OPEN + / CLOSE × Morph Pill (aligned flush with label y-center) */}
+        {/* Compact Smoky Off-White Glossy Glass OPEN + / CLOSE × Morph Pill */}
         <motion.span
           aria-hidden="true"
           initial={false}
           animate={{
-            scale: shouldReduceMotion ? 1 : isOpen ? 1.03 : 1,
+            scale: shouldReduceMotion ? 1 : isOpen ? 1.02 : 1,
             backgroundColor: isOpen
-              ? "rgba(235, 232, 226, 0.30)"
-              : "rgba(235, 232, 226, 0.24)",
+              ? "rgba(235, 232, 226, 0.28)"
+              : "rgba(235, 232, 226, 0.22)",
           }}
-          whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
           transition={
             shouldReduceMotion
               ? { duration: 0.1 }
@@ -319,23 +319,23 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
           }
           style={{
             backgroundImage:
-              "linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(226, 224, 219, 0.22) 48%, rgba(196, 193, 187, 0.16) 100%)",
+              "linear-gradient(145deg, rgba(255, 255, 255, 0.40) 0%, rgba(226, 224, 219, 0.20) 48%, rgba(196, 193, 187, 0.14) 100%)",
             boxShadow:
-              "inset 0 1px 1px rgba(255, 255, 255, 0.65), inset 0 -1px 1px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.18)",
+              "inset 0 1px 1px rgba(255, 255, 255, 0.62), inset 0 -1px 1px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.16)",
           }}
-          className="pointer-events-none absolute bottom-[17.5%] right-[5%] z-30 inline-flex h-[16%] min-w-[23%] items-center justify-center gap-1 rounded-full border border-white/45 px-2.5 font-sans text-[clamp(9px,0.88vw,11.5px)] font-bold uppercase leading-none tracking-[0.04em] text-white backdrop-blur-md backdrop-saturate-150"
+          className="pointer-events-none absolute bottom-[19%] right-[5%] z-30 inline-flex h-[13.5%] min-w-[16.5%] items-center justify-center gap-1 rounded-full border border-white/40 px-2 font-sans text-[clamp(8px,0.72vw,10px)] font-semibold uppercase leading-none tracking-[0.06em] text-white backdrop-blur-md backdrop-saturate-150"
         >
           <AnimatePresence initial={false} mode="wait">
             <motion.span
               key={isOpen ? "close" : "open"}
               initial={
-                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 3 }
+                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 2.5 }
               }
               animate={{ opacity: 1, y: 0 }}
               exit={
-                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -3 }
+                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -2.5 }
               }
-              transition={{ duration: 0.15, ease: "easeOut" }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
               className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
             >
               {isOpen ? "CLOSE" : "OPEN"}
@@ -351,7 +351,7 @@ export function SkillFolder({ folder, isOpen, onToggle }: SkillFolderProps) {
                 ? { duration: 0.1 }
                 : { type: "spring", stiffness: 460, damping: 24 }
             }
-            className="inline-block text-[1.15em] font-semibold leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
+            className="inline-block text-[1.1em] font-medium leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]"
           >
             +
           </motion.span>

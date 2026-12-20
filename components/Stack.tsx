@@ -90,8 +90,8 @@ export function Stack() {
             ))}
           </div>
 
-          {/* Expandable Tonal Detail Tray Below Folder Row */}
-          <AnimatePresence initial={false}>
+          {/* Expanding Folder Content Grid — Unfolds directly below the 3 folders on click */}
+          <AnimatePresence mode="wait">
             {activeFolder && (
               <motion.div
                 key={activeFolder.id}
@@ -99,68 +99,91 @@ export function Stack() {
                 role="region"
                 aria-label={`${activeFolder.title} skills breakdown`}
                 initial={
-                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0, y: -12 }
                 }
-                animate={{ opacity: 1, y: 0 }}
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, height: "auto", y: 0 }
+                }
                 exit={
-                  shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0, y: -10 }
                 }
                 transition={{
-                  duration: shouldReduceMotion ? 0.12 : 0.24,
+                  duration: shouldReduceMotion ? 0.12 : 0.32,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-8 rounded-[16px] border border-[var(--line)] bg-[var(--grid-surface)] p-6 sm:p-7"
+                className="overflow-hidden"
               >
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
-                  <div className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      style={{ backgroundColor: activeFolder.primaryColor }}
-                      className="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20"
-                    />
-                    <h3 className="font-sans text-lg font-semibold text-[var(--fg)]">
-                      {activeFolder.index} · {activeFolder.title}
-                    </h3>
-                    <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)] tabular-nums">
-                      {activeFolder.countLabel}
-                    </span>
+                <div className="mt-6 rounded-[18px] border border-[var(--line)] bg-[var(--grid-surface)] p-6 shadow-[0_12px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_16px_38px_rgba(0,0,0,0.36)]">
+                  {/* Drawer Header */}
+                  <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+                    <div className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: activeFolder.primaryColor }}
+                      />
+                      <h3 className="font-sans text-[17px] font-semibold text-[var(--fg)]">
+                        {activeFolder.index} · {activeFolder.title}
+                      </h3>
+                      <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)] tabular-nums">
+                        {activeFolder.countLabel}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setOpenFolderId(null)}
+                      aria-label={`Close ${activeFolder.title} folder`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--muted)] transition-colors hover:border-[var(--line-strong)] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    >
+                      <span>Close (Esc)</span>
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setOpenFolderId(null)}
-                    aria-label={`Close ${activeFolder.title} folder`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                  >
-                    <span>Close (Esc)</span>
-                    <X className="h-3 w-3" aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                  {activeFolder.items.map((skill) => (
-                    <article
-                      key={skill.name}
-                      className="group flex items-start gap-3.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors duration-150 hover:border-[var(--accent)]/50 hover:bg-[var(--surface-hover)]"
-                    >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)]">
-                        <SkillDomainGlyph category={skill.category} />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h4 className="font-sans text-[15px] font-medium text-[var(--fg)]">
-                            {skill.name}
-                          </h4>
-                          <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--muted)]">
-                            {skill.domain}
-                          </span>
+                  {/* Staggered Skill Cards Grid */}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {activeFolder.items.map((skill, index) => (
+                      <motion.article
+                        key={skill.name}
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: 12, scale: 0.98 }
+                        }
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{
+                          duration: shouldReduceMotion ? 0.12 : 0.24,
+                          delay: shouldReduceMotion ? 0 : index * 0.03,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="group flex items-start gap-3.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--line-strong)]"
+                      >
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)]">
+                          <SkillDomainGlyph category={skill.category} />
                         </div>
-                        <p className="mt-1 text-[13px] leading-snug text-[var(--muted)]">
-                          {skill.usageNote}
-                        </p>
-                      </div>
-                    </article>
-                  ))}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="font-sans text-[14px] font-semibold text-[var(--fg)]">
+                              {skill.name}
+                            </h4>
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                              {skill.domain}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
+                            {skill.usageNote}
+                          </p>
+                        </div>
+                      </motion.article>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             )}
