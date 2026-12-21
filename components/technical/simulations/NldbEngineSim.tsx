@@ -1,99 +1,122 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { MetricCard, ToggleGroup } from "./SimulationShell";
 import {
-  MetricCard,
-  SimulationShell,
-  ToggleGroup,
-  type SimLogEntry,
-  type SimNode,
-} from "./SimulationShell";
-
-const NODES: SimNode[] = [
-  { id: "llm", label: "LLM Proposal", sublabel: "Untrusted SQL", layer: "ai" },
-  { id: "regex", label: "Regex Guardrail", sublabel: "Deny keywords", layer: "security" },
-  { id: "ast", label: "AST Validator", sublabel: "Structural check", layer: "security" },
-  { id: "snapshot", label: "Snapshot + SHA-256", sublabel: "hash_v1 (lock-free)", layer: "data" },
-  { id: "hitl", label: "Human Approval", sublabel: "Out-of-band review", layer: "client" },
-  { id: "rehash", label: "Re-read & Re-hash", sublabel: "Compare hash_v2", layer: "security" },
-  { id: "outcome", label: "Commit / Reject", sublabel: "Match or 409 Stale", layer: "application" },
-];
+  IsoSlab,
+  IsometricStage,
+  type InspectorItem,
+  type IsoLogEntry,
+  type SimSpeed,
+} from "./IsometricStage";
 
 export function NldbEngineSim() {
   const [sqlSafety, setSqlSafety] = useState<"safe" | "destructive">("safe");
   const [concurrentWrite, setConcurrentWrite] = useState<"clean" | "stale">("clean");
   const [stepIndex, setStepIndex] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [speed, setSpeed] = useState<SimSpeed>(1);
+  const [selectedId, setSelectedId] = useState<string>("shields");
 
-  const steps = useMemo<SimLogEntry[]>(() => {
+  const inspectorMap = useMemo<Record<string, InspectorItem>>(
+    () => ({
+      llm: {
+        id: "llm",
+        label: "LLM SQL Proposer Slab",
+        layer: "ai",
+        payload:
+          sqlSafety === "destructive"
+            ? `"DROP TABLE shipments; --"`
+            : `"SELECT id, status FROM orders WHERE sla_risk > 0.7;"`,
+        latency: "310 ms",
+        stateChange: "Emitted untrusted SQL candidate",
+        invariant: "All LLM output is untrusted until cleared by Regex + AST",
+      },
+      shields: {
+        id: "shields",
+        label: "Stacked Regex + AST Shield Planes",
+        layer: "security",
+        payload:
+          sqlSafety === "destructive"
+            ? `{ blocked: true, rule: "FORBIDDEN_DDL_DROP" }`
+            : `{ regex: "PASS", ast: "READ_ONLY_SELECT" }`,
+        latency: "3 ms",
+        stateChange: sqlSafety === "destructive" ? "SHATTERED on AST/Regex shield" : "Cleared structural allowlist",
+        invariant: "Destructive statements never reach the database driver",
+        tone: sqlSafety === "destructive" ? "error" : "ok",
+      },
+      crystal: {
+        id: "crystal",
+        label: "SHA-256 Fingerprint Crystal (HITL)",
+        layer: "data",
+        payload:
+          concurrentWrite === "stale"
+            ? `{ hash_v1: "9f84c2…e10b", hash_v2: "31a0d7…88c4", match: false }`
+            : `{ hash_v1: "9f84c2…e10b", hash_v2: "9f84c2…e10b", match: true }`,
+        latency: "6 ms",
+        stateChange:
+          concurrentWrite === "stale"
+            ? "409 STALE_SNAPSHOT — approval rejected"
+            : "200 OK — snapshot unchanged, executed",
+        invariant:
+          "TOCTOU Note: micro-window exists between re-read & write without DB CAS version predicate",
+        tone: concurrentWrite === "stale" ? "error" : "ok",
+      },
+    }),
+    [sqlSafety, concurrentWrite]
+  );
+
+  const logs = useMemo<IsoLogEntry[]>(() => {
     if (sqlSafety === "destructive") {
       return [
         {
           step: 1,
           label: "LLM Proposal",
+          layer: "ai",
           status: "warn",
-          detail: 'Generated candidate: "DROP TABLE shipments; --"',
+          detail: 'Candidate SQL: "DROP TABLE shipments; --"',
         },
         {
           step: 2,
-          label: "Regex Guardrail",
+          label: "Regex + AST Shield",
+          layer: "security",
           status: "error",
-          detail: "BLOCKED before DB touch: matched forbidden DDL pattern (DROP TABLE).",
+          detail: "BLOCKED & shattered at red shield before touching database.",
         },
       ];
     }
-
     return [
       {
         step: 1,
         label: "LLM Proposal",
+        layer: "ai",
         status: "info",
-        detail: 'Generated candidate: "SELECT id, status FROM orders WHERE sla_risk > 0.7;"',
+        detail: "Emitted candidate SELECT query for review.",
       },
       {
         step: 2,
-        label: "Regex Guardrail",
+        label: "Regex + AST Shield",
+        layer: "security",
         status: "ok",
-        detail: "Passed deny-keyword scan (no DROP, TRUNCATE, ALTER, or stacked queries).",
+        detail: "Passed deny-keyword regex + structural AST allowlist.",
       },
       {
         step: 3,
-        label: "AST Validator",
+        label: "SHA-256 Crystal v1",
+        layer: "data",
         status: "ok",
-        detail: "Parsed SQL AST; confirmed allowlisted read-only SELECT on permitted table.",
+        detail: "Captured lock-free snapshot v1 (hash_v1 = 9f84c2…e10b). Sent for HITL approval.",
       },
       {
         step: 4,
-        label: "Snapshot + SHA-256",
-        status: "ok",
-        detail: "Captured snapshot v1 (no DB lock held). hash_v1 = 9f84c2…e10b.",
-      },
-      {
-        step: 5,
-        label: "Human Approval",
-        status: "info",
-        detail:
-          concurrentWrite === "stale"
-            ? "Reviewer approved after 42s. (Note: concurrent writer mutated row during review!)"
-            : "Reviewer approved plan with hash_v1 = 9f84c2…e10b.",
-      },
-      {
-        step: 6,
-        label: "Re-read & Re-hash",
+        label: "Re-read & Verify v2",
+        layer: "security",
         status: concurrentWrite === "stale" ? "error" : "ok",
         detail:
           concurrentWrite === "stale"
-            ? "hash_v2 = 31a0d7…88c4 != hash_v1! Snapshot changed while waiting for HITL approval."
-            : "hash_v2 = 9f84c2…e10b == hash_v1. Snapshot unchanged.",
-      },
-      {
-        step: 7,
-        label: "Commit / Reject",
-        status: concurrentWrite === "stale" ? "error" : "ok",
-        detail:
-          concurrentWrite === "stale"
-            ? "409 STALE_SNAPSHOT: Aborted execution cleanly and forced fresh re-review."
-            : "200 OK: Executed approved query cleanly.",
+            ? "Concurrent write mutated row -> hash_v2 mismatch! 409 STALE_SNAPSHOT rejected."
+            : "hash_v2 == hash_v1 -> 200 OK executed cleanly.",
       },
     ];
   }, [sqlSafety, concurrentWrite]);
@@ -105,26 +128,26 @@ export function NldbEngineSim() {
 
   const stepForward = useCallback(() => {
     setStepIndex((prev) => {
-      if (prev >= steps.length - 1) {
+      if (prev >= logs.length - 1) {
         setIsPlaying(false);
         return prev;
       }
       return prev + 1;
     });
-  }, [steps.length]);
+  }, [logs.length]);
 
   useEffect(() => {
     if (!isPlaying) return;
-    if (stepIndex >= steps.length - 1) {
+    if (stepIndex >= logs.length - 1) {
       setIsPlaying(false);
       return;
     }
-    const timer = setTimeout(stepForward, 820);
+    const timer = setTimeout(stepForward, Math.round(980 / speed));
     return () => clearTimeout(timer);
-  }, [isPlaying, stepIndex, steps.length, stepForward]);
+  }, [isPlaying, stepIndex, logs.length, speed, stepForward]);
 
   const togglePlay = () => {
-    if (stepIndex >= steps.length - 1) {
+    if (stepIndex >= logs.length - 1) {
       setStepIndex(0);
       setIsPlaying(true);
     } else {
@@ -132,10 +155,19 @@ export function NldbEngineSim() {
     }
   };
 
+  const activeKey =
+    stepIndex === 0
+      ? "llm"
+      : stepIndex === 1
+        ? "shields"
+        : stepIndex >= 2
+          ? "crystal"
+          : selectedId;
+
   return (
-    <SimulationShell
-      title="NLDB Engine Guardrails & Optimistic HITL Simulator"
-      subtitle="Test destructive SQL blocking and concurrent writes arriving before human approval."
+    <IsometricStage
+      title="06 · NLDB Engine — Cryptographic State-Lock Vault"
+      subtitle="Stacked Regex + AST shield planes and a glowing SHA-256 crystal verifying lock-free HITL approvals."
       controls={
         <>
           <ToggleGroup
@@ -158,67 +190,104 @@ export function NldbEngineSim() {
               reset();
             }}
             options={[
-              { value: "clean", label: "Clean" },
+              { value: "clean", label: "Clean State" },
               { value: "stale", label: "Stale Hash Mismatch" },
             ]}
           />
         </>
       }
-      banner={
-        <div className="rounded-[8px] border border-[#D97706]/40 bg-[#D97706]/10 px-3 py-2 font-mono text-[11px] text-[#D97706] dark:border-[#FBBF24]/40 dark:bg-[#FBBF24]/10 dark:text-[#FBBF24]">
-          TOCTOU Correctness Note: Re-read + re-hash removes long DB locks during human think time, but a narrow TOCTOU race window remains between re-read and write unless guarded by a DB-level CAS version predicate.
-        </div>
-      }
       metrics={
         <>
           <MetricCard
-            label="Guardrail Result"
-            value={sqlSafety === "safe" ? "PASS" : "BLOCKED"}
+            label="Shield Gate"
+            value={sqlSafety === "safe" ? "PASS" : "SHATTERED"}
             tone={sqlSafety === "safe" ? "good" : "bad"}
           />
           <MetricCard label="hash_v1" value={sqlSafety === "safe" ? "9f84c2…e10b" : "—"} />
           <MetricCard
             label="hash_v2"
-            value={
-              sqlSafety === "destructive"
-                ? "—"
-                : concurrentWrite === "stale"
-                  ? "31a0d7…88c4"
-                  : "9f84c2…e10b"
-            }
+            value={sqlSafety === "destructive" ? "—" : concurrentWrite === "stale" ? "31a0d7…88c4" : "9f84c2…e10b"}
             tone={concurrentWrite === "stale" && sqlSafety === "safe" ? "bad" : "neutral"}
           />
           <MetricCard
-            label="HITL Outcome"
-            value={
-              sqlSafety === "destructive"
-                ? "ABORTED"
-                : concurrentWrite === "stale"
-                  ? "409 STALE"
-                  : "200 OK"
-            }
+            label="Outcome"
+            value={sqlSafety === "destructive" ? "BLOCKED" : concurrentWrite === "stale" ? "409 STALE" : "200 OK"}
             tone={sqlSafety === "safe" && concurrentWrite === "clean" ? "good" : "bad"}
           />
         </>
       }
-      nodes={NODES}
-      activeNodeId={stepIndex >= 0 ? NODES[stepIndex]?.id ?? null : null}
-      visitedIds={stepIndex >= 0 ? NODES.slice(0, stepIndex + 1).map((n) => n.id) : []}
-      errorNodeId={
-        sqlSafety === "destructive"
-          ? "regex"
-          : concurrentWrite === "stale"
-            ? "rehash"
-            : null
-      }
+      stepIndex={stepIndex}
+      totalSteps={logs.length}
       isPlaying={isPlaying}
+      speed={speed}
+      onSpeedChange={setSpeed}
       onTogglePlay={togglePlay}
       onStep={stepForward}
       onReset={reset}
-      canStep={stepIndex < steps.length - 1}
-      logs={stepIndex >= 0 ? steps.slice(0, stepIndex + 1) : []}
-      stepIndex={stepIndex}
-      totalSteps={steps.length}
-    />
+      canStep={stepIndex < logs.length - 1}
+      inspectedItem={inspectorMap[activeKey] ?? inspectorMap.crystal}
+      logs={stepIndex >= 0 ? logs.slice(0, stepIndex + 1) : []}
+    >
+      {({ zOffset, reducedMotion }) => (
+        <div className="flex flex-col gap-3.5" style={{ transformStyle: "preserve-3d" }}>
+          <IsoSlab
+            label="LLM SQL Proposer"
+            sublabel={sqlSafety === "destructive" ? "DROP TABLE" : "SELECT"}
+            layer="ai"
+            z={zOffset(54)}
+            active={stepIndex === 0}
+            onInspect={() => setSelectedId("llm")}
+          />
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" style={{ transformStyle: "preserve-3d" }}>
+            <IsoSlab
+              label="Regex Shield Plane"
+              sublabel={sqlSafety === "destructive" ? "BLOCKED" : "PASS"}
+              layer="security"
+              z={zOffset(34)}
+              active={stepIndex === 1}
+              tone={sqlSafety === "destructive" && stepIndex >= 1 ? "error" : "ok"}
+              onInspect={() => setSelectedId("shields")}
+            />
+            <IsoSlab
+              label="SQL AST Shield Plane"
+              sublabel={sqlSafety === "destructive" ? "REJECTED" : "ALLOWLIST"}
+              layer="security"
+              z={zOffset(28)}
+              active={stepIndex === 1}
+              tone={sqlSafety === "destructive" && stepIndex >= 1 ? "error" : "ok"}
+              onInspect={() => setSelectedId("shields")}
+            />
+          </div>
+
+          <IsoSlab
+            label="Database Vault & SHA-256 Fingerprint Crystal"
+            sublabel={concurrentWrite === "stale" ? "MUTATED MID-FLIGHT" : "SNAPSHOT LOCK-FREE"}
+            layer="data"
+            z={zOffset(8)}
+            active={stepIndex >= 2}
+            tone={concurrentWrite === "stale" && stepIndex >= 3 ? "error" : stepIndex >= 3 ? "ok" : undefined}
+            onInspect={() => setSelectedId("crystal")}
+          >
+            <div className="mt-2.5 flex items-center gap-3">
+              <motion.div
+                animate={!reducedMotion && stepIndex >= 2 ? { rotate: 45, scale: [1, 1.08, 1] } : { rotate: 45 }}
+                transition={{ duration: 0.6 }}
+                className={`h-6 w-6 rounded-[4px] border-2 ${
+                  concurrentWrite === "stale" && stepIndex >= 3
+                    ? "border-[#DC2626] bg-[#DC2626]/25"
+                    : "border-[#0D9488] bg-[#0D9488]/25"
+                }`}
+              />
+              <span className="font-mono text-[10px] text-[var(--muted)]">
+                {concurrentWrite === "stale"
+                  ? "v1 (9f84c2) ≠ v2 (31a0d7) — TOCTOU race caught before commit"
+                  : "v1 (9f84c2) == v2 (9f84c2) — safe to execute"}
+              </span>
+            </div>
+          </IsoSlab>
+        </div>
+      )}
+    </IsometricStage>
   );
 }

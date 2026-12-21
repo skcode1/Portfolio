@@ -28,6 +28,7 @@ import { VoxPaySim } from "@/components/technical/simulations/VoxPaySim";
 import { EquiScaleSim } from "@/components/technical/simulations/EquiScaleSim";
 import { NldbEngineSim } from "@/components/technical/simulations/NldbEngineSim";
 import { MaritimeSim } from "@/components/technical/simulations/MaritimeSim";
+import { VirexLogiHardenedSim } from "@/components/technical/simulations/VirexLogiHardenedSim";
 
 type ViewTab = "overview" | "architecture" | "simulation";
 
@@ -47,6 +48,8 @@ function renderSimulation(id: ArchitectureProject["id"]) {
       return <NldbEngineSim />;
     case "maritime-oil-spill":
       return <MaritimeSim />;
+    case "virex-logi-v2":
+      return <VirexLogiHardenedSim />;
   }
 }
 
@@ -86,7 +89,7 @@ export function TechnicalSection() {
         ))}
       </div>
 
-      {/* Project Selector Strip (01–07) */}
+      {/* Project Selector Strip (01–08) */}
       <div
         role="tablist"
         aria-label="Technical architecture projects"

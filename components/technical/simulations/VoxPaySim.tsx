@@ -1,95 +1,112 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { MetricCard, ToggleGroup } from "./SimulationShell";
 import {
-  MetricCard,
-  SimulationShell,
-  ToggleGroup,
-  type SimLogEntry,
-  type SimNode,
-} from "./SimulationShell";
-
-const NODES: SimNode[] = [
-  { id: "voice", label: "Voice Intent", sublabel: "Prepare only", layer: "client" },
-  { id: "prepare", label: "Prepare Draft", sublabel: "Expiring intent_id", layer: "application" },
-  { id: "mfa", label: "PIN / MFA Gate", sublabel: "Non-voice factor", layer: "security" },
-  { id: "idem", label: "Idempotency Key", sublabel: "Replay guard", layer: "data" },
-  { id: "execute", label: "Execute Transfer", sublabel: "Mock / Sandbox", layer: "external" },
-  { id: "webhook", label: "Signed Webhook", sublabel: "HMAC reconcile", layer: "security" },
-  { id: "ledger", label: "Audit Ledger", sublabel: "Terminal state", layer: "data" },
-];
+  IsoSlab,
+  IsometricStage,
+  type InspectorItem,
+  type IsoLogEntry,
+  type SimSpeed,
+} from "./IsometricStage";
 
 export function VoxPaySim() {
   const [providerMode, setProviderMode] = useState<"mock" | "sandbox">("sandbox");
   const [authMode, setAuthMode] = useState<"mfa" | "voice-only">("mfa");
   const [stepIndex, setStepIndex] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [speed, setSpeed] = useState<SimSpeed>(1);
+  const [selectedId, setSelectedId] = useState<string>("airlock");
 
-  const steps = useMemo<SimLogEntry[]>(() => {
-    const start: SimLogEntry[] = [
+  const blocked = authMode === "voice-only";
+
+  const inspectorMap = useMemo<Record<string, InspectorItem>>(
+    () => ({
+      voice: {
+        id: "voice",
+        label: "Browser Web Speech Plane",
+        layer: "client",
+        payload: `{ transcript: "Send $25 to Alex", phase: "PREPARE" }`,
+        latency: "42 ms",
+        stateChange: "Parsed -> DRAFT intent_id=vx_9042",
+        invariant: "Voice input can ONLY prepare drafts, never execute",
+      },
+      airlock: {
+        id: "airlock",
+        label: "Red PIN / MFA Security Airlock",
+        layer: "security",
+        payload: blocked
+          ? `{ error: "403 AUTH_FACTOR_REQUIRED", reason: "voice_only" }`
+          : `{ factor: "PIN+MFA", token: "verified_step_up", idempotency: "idem_7a1c" }`,
+        latency: blocked ? "2 ms (REJECTED)" : "180 ms",
+        stateChange: blocked ? "AIRLOCK SEALED — execution halted" : "AIRLOCK OPENED",
+        invariant: "Non-voice factor is structurally mandatory",
+        tone: blocked ? "error" : "ok",
+      },
+      provider: {
+        id: "provider",
+        label: providerMode === "mock" ? "Local Mock Provider" : "PayPal Sandbox (External)",
+        layer: "external",
+        payload: `{ mode: "${providerMode}", webhook: "PAYMENT.COMPLETED", sig: "VALID" }`,
+        latency: providerMode === "mock" ? "10 ms" : "340 ms",
+        stateChange: "Signed webhook returned for reconciliation",
+        invariant: "Webhook HMAC signature verified before ledger update",
+      },
+      ledger: {
+        id: "ledger",
+        label: "SQLite Payment & Audit Ledger",
+        layer: "data",
+        payload: `{ intent: "vx_9042", status: "SETTLED", idempotencyKey: "idem_7a1c" }`,
+        latency: "8 ms",
+        stateChange: "DRAFT -> SETTLED (append-only audit)",
+        invariant: "Idempotency key guarantees zero double-charge",
+      },
+    }),
+    [blocked, providerMode]
+  );
+
+  const logs = useMemo<IsoLogEntry[]>(() => {
+    const start: IsoLogEntry[] = [
       {
         step: 1,
-        label: "Voice Intent",
+        label: "Web Speech",
+        layer: "client",
         status: "info",
-        detail: 'Captured transcript: "Send 25 USD to Alex." (untrusted trigger).',
+        detail: 'Transcript captured: "Send $25 to Alex." Created expiring DRAFT intent.',
       },
       {
         step: 2,
-        label: "Prepare Draft",
-        status: "ok",
-        detail: "Created expiring DRAFT intent_id=vx_9042; balances untouched.",
+        label: "PIN / MFA Airlock",
+        layer: "security",
+        status: blocked ? "error" : "ok",
+        detail: blocked
+          ? "BLOCKED (403): Voice-only packet halted at red security airlock."
+          : "PIN/MFA verified -> airlock opened with unique idempotency key.",
       },
     ];
-
-    if (authMode === "voice-only") {
-      return [
-        ...start,
-        {
-          step: 3,
-          label: "PIN / MFA Gate",
-          status: "error",
-          detail: "BLOCKED (403 AUTH_FACTOR_REQUIRED): Voice alone cannot authorize payment execution.",
-        },
-      ];
-    }
-
+    if (blocked) return start;
     return [
       ...start,
       {
         step: 3,
-        label: "PIN / MFA Gate",
-        status: "ok",
-        detail: "Verified out-of-band PIN/MFA step-up token on trusted device.",
-      },
-      {
-        step: 4,
-        label: "Idempotency Key",
-        status: "ok",
-        detail: "Recorded unique Idempotency-Key=idem_7a1c3f to prevent double-charge on retry.",
-      },
-      {
-        step: 5,
-        label: "Execute Transfer",
+        label: providerMode === "mock" ? "Mock Execute" : "PayPal Sandbox",
+        layer: "external",
         status: "info",
         detail:
           providerMode === "mock"
-            ? "Simulated transfer in isolated Mock Mode (no external funds)."
-            : "Submitted transfer to PayPal Sandbox API (non-production).",
+            ? "Simulated settlement in isolated Mock Mode."
+            : "Dispatched to PayPal Sandbox; signed webhook returned.",
       },
       {
-        step: 6,
-        label: "Signed Webhook",
+        step: 4,
+        label: "SQLite Ledger",
+        layer: "data",
         status: "ok",
-        detail: "Verified provider webhook signature for PAYMENT.COMPLETED.",
-      },
-      {
-        step: 7,
-        label: "Audit Ledger",
-        status: "ok",
-        detail: "Reconciled status DRAFT -> SETTLED with immutable factor audit trail.",
+        detail: "Webhook signature verified; ledger reconciled DRAFT -> SETTLED.",
       },
     ];
-  }, [authMode, providerMode]);
+  }, [blocked, providerMode]);
 
   const reset = useCallback(() => {
     setIsPlaying(false);
@@ -98,26 +115,26 @@ export function VoxPaySim() {
 
   const stepForward = useCallback(() => {
     setStepIndex((prev) => {
-      if (prev >= steps.length - 1) {
+      if (prev >= logs.length - 1) {
         setIsPlaying(false);
         return prev;
       }
       return prev + 1;
     });
-  }, [steps.length]);
+  }, [logs.length]);
 
   useEffect(() => {
     if (!isPlaying) return;
-    if (stepIndex >= steps.length - 1) {
+    if (stepIndex >= logs.length - 1) {
       setIsPlaying(false);
       return;
     }
-    const timer = setTimeout(stepForward, 820);
+    const timer = setTimeout(stepForward, Math.round(980 / speed));
     return () => clearTimeout(timer);
-  }, [isPlaying, stepIndex, steps.length, stepForward]);
+  }, [isPlaying, stepIndex, logs.length, speed, stepForward]);
 
   const togglePlay = () => {
-    if (stepIndex >= steps.length - 1) {
+    if (stepIndex >= logs.length - 1) {
       setStepIndex(0);
       setIsPlaying(true);
     } else {
@@ -125,24 +142,23 @@ export function VoxPaySim() {
     }
   };
 
+  const activeKey =
+    stepIndex === 0
+      ? "voice"
+      : stepIndex === 1
+        ? "airlock"
+        : stepIndex === 2
+          ? "provider"
+          : stepIndex === 3
+            ? "ledger"
+            : selectedId;
+
   return (
-    <SimulationShell
-      title="VoxPay Safe Payment Boundary Simulator"
-      subtitle="Verify that voice can prepare a draft intent but is structurally blocked from executing without PIN/MFA."
+    <IsometricStage
+      title="04 · VoxPay — 3D Multi-Gate Security Airlock"
+      subtitle="Voice transcript packets physically stop at the red PIN/MFA airlock before reaching execution."
       controls={
         <>
-          <ToggleGroup
-            label="Mode"
-            value={providerMode}
-            onChange={(v) => {
-              setProviderMode(v);
-              reset();
-            }}
-            options={[
-              { value: "mock", label: "Mock Mode" },
-              { value: "sandbox", label: "PayPal Sandbox" },
-            ]}
-          />
           <ToggleGroup
             label="Authorization"
             value={authMode}
@@ -155,46 +171,130 @@ export function VoxPaySim() {
               { value: "voice-only", label: "Voice-Only Blocked" },
             ]}
           />
+          <ToggleGroup
+            label="Mode"
+            value={providerMode}
+            onChange={(v) => {
+              setProviderMode(v);
+              reset();
+            }}
+            options={[
+              { value: "mock", label: "Mock Mode" },
+              { value: "sandbox", label: "PayPal Sandbox" },
+            ]}
+          />
         </>
       }
       banner={
-        authMode === "voice-only" ? (
+        blocked ? (
           <div className="rounded-[8px] border border-[#DC2626]/40 bg-[#DC2626]/10 px-3 py-2 font-mono text-[11px] text-[#DC2626] dark:border-[#F87171]/40 dark:bg-[#F87171]/10 dark:text-[#F87171]">
-            Security Gate Active: Voice alone cannot authorize execution. Phase 2 requires PIN/MFA proof.
+            Airlock Sealed: Voice alone cannot trigger fund transfers. Provide PIN/MFA to open execution gate.
           </div>
         ) : undefined
       }
       metrics={
         <>
           <MetricCard
-            label="Environment"
+            label="Airlock State"
+            value={blocked ? "SEALED" : "OPEN"}
+            tone={blocked ? "bad" : "good"}
+          />
+          <MetricCard
+            label="Provider"
             value={providerMode === "mock" ? "Mock Mode" : "PayPal Sandbox"}
           />
+          <MetricCard label="Idempotency" value="idem_7a1c" />
           <MetricCard
-            label="Auth Outcome"
-            value={authMode === "mfa" ? "ALLOWED" : "403 BLOCKED"}
-            tone={authMode === "mfa" ? "good" : "bad"}
-          />
-          <MetricCard label="Idempotency" value="idem_7a1c3f" />
-          <MetricCard
-            label="Webhook"
-            value={authMode === "mfa" ? "Signature Valid" : "Not Triggered"}
-            tone={authMode === "mfa" ? "good" : "neutral"}
+            label="Ledger"
+            value={stepIndex === 3 && !blocked ? "SETTLED" : "DRAFT"}
+            tone={stepIndex === 3 && !blocked ? "good" : "neutral"}
           />
         </>
       }
-      nodes={NODES}
-      activeNodeId={stepIndex >= 0 ? NODES[stepIndex]?.id ?? null : null}
-      visitedIds={stepIndex >= 0 ? NODES.slice(0, stepIndex + 1).map((n) => n.id) : []}
-      errorNodeId={authMode === "voice-only" ? "mfa" : null}
+      stepIndex={stepIndex}
+      totalSteps={logs.length}
       isPlaying={isPlaying}
+      speed={speed}
+      onSpeedChange={setSpeed}
       onTogglePlay={togglePlay}
       onStep={stepForward}
       onReset={reset}
-      canStep={stepIndex < steps.length - 1}
-      logs={stepIndex >= 0 ? steps.slice(0, stepIndex + 1) : []}
-      stepIndex={stepIndex}
-      totalSteps={steps.length}
-    />
+      canStep={stepIndex < logs.length - 1}
+      inspectedItem={inspectorMap[activeKey] ?? inspectorMap.airlock}
+      logs={stepIndex >= 0 ? logs.slice(0, stepIndex + 1) : []}
+    >
+      {({ zOffset, reducedMotion }) => (
+        <div
+          className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr]"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          {/* Left: Voice / Prepare Plane */}
+          <IsoSlab
+            label="Web Speech -> Flask Prepare"
+            sublabel="DRAFT ONLY"
+            layer="client"
+            z={zOffset(30)}
+            active={stepIndex === 0}
+            onInspect={() => setSelectedId("voice")}
+          >
+            <div className="mt-2 font-mono text-[9.5px] text-[var(--muted)]">
+              &quot;Send $25 to Alex&quot;
+            </div>
+            {stepIndex >= 0 && !reducedMotion && (
+              <motion.div
+                initial={{ x: 0, opacity: 0.9 }}
+                animate={{ x: blocked && stepIndex >= 1 ? 38 : 68 }}
+                transition={{ duration: 0.45 }}
+                className="mt-2 inline-block rounded-full bg-[#2563EB] px-2 py-0.5 font-mono text-[9px] text-white"
+              >
+                intent vx_9042
+              </motion.div>
+            )}
+          </IsoSlab>
+
+          {/* Center: Red 3D Airlock Wall */}
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelectedId("airlock")}
+            onMouseEnter={() => setSelectedId("airlock")}
+            className={`flex min-w-[116px] cursor-pointer flex-col items-center justify-center rounded-[10px] border-2 px-3 py-3 text-center transition-all ${
+              blocked
+                ? "border-[#DC2626] bg-[#DC2626]/15 text-[#DC2626] dark:border-[#F87171] dark:text-[#F87171]"
+                : "border-[#0D9488] bg-[#0D9488]/15 text-[#0D9488] dark:border-[#2DD4BF] dark:text-[#2DD4BF]"
+            }`}
+            style={{ transform: `translateZ(${zOffset(48)}px)` }}
+          >
+            <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.1em]">
+              {blocked ? "GATE LOCKED" : "GATE OPEN"}
+            </span>
+            <span className="mt-1 font-sans text-xs font-semibold">
+              PIN / MFA Airlock
+            </span>
+          </div>
+
+          {/* Right: External Provider + SQLite Ledger */}
+          <div className="flex flex-col gap-2.5" style={{ transformStyle: "preserve-3d" }}>
+            <IsoSlab
+              label={providerMode === "mock" ? "Mock Payment Engine" : "PayPal Sandbox"}
+              sublabel={stepIndex >= 2 && !blocked ? "WEBHOOK SENT" : "STANDBY"}
+              layer="external"
+              z={zOffset(32)}
+              active={stepIndex === 2 && !blocked}
+              onInspect={() => setSelectedId("provider")}
+            />
+            <IsoSlab
+              label="SQLite Audit Ledger"
+              sublabel={stepIndex === 3 && !blocked ? "SETTLED" : "DRAFT"}
+              layer="data"
+              z={zOffset(10)}
+              active={stepIndex === 3 && !blocked}
+              tone={stepIndex === 3 && !blocked ? "ok" : undefined}
+              onInspect={() => setSelectedId("ledger")}
+            />
+          </div>
+        </div>
+      )}
+    </IsometricStage>
   );
 }
