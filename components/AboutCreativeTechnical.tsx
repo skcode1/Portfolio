@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { TechnicalFlipbook } from "@/components/TechnicalFlipbook";
+import { TechnicalSection } from "@/components/technical/TechnicalSection";
 import {
   CREATIVE_POSTERS,
   INFILTRIX_GRID_SRC,
@@ -25,7 +25,7 @@ export function AboutCreativeTechnical() {
   const [infiltrixSlot2Slide, setInfiltrixSlot2Slide] = useState(0);
   const [isInfiltrixPaused, setIsInfiltrixPaused] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(
-    null
+    null,
   );
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export function AboutCreativeTechnical() {
     const timer = setInterval(() => {
       setInfiltrixSlide((prev) => (prev + 1) % INFILTRIX_SLIDES.length);
       setInfiltrixSlot2Slide(
-        (prev) => (prev + 1) % INFILTRIX_SLOT2_SLIDES.length
+        (prev) => (prev + 1) % INFILTRIX_SLOT2_SLIDES.length,
       );
     }, 1800);
     return () => clearInterval(timer);
@@ -77,7 +77,7 @@ export function AboutCreativeTechnical() {
   const prevPoster = () => {
     setDirection(-1);
     setPosterIndex(
-      (i) => (i - 1 + CREATIVE_POSTERS.length) % CREATIVE_POSTERS.length
+      (i) => (i - 1 + CREATIVE_POSTERS.length) % CREATIVE_POSTERS.length,
     );
   };
 
@@ -100,7 +100,7 @@ export function AboutCreativeTechnical() {
           setInfiltrixSlide((i) => (i + 1) % INFILTRIX_SLIDES.length);
         } else if (e.key === "ArrowLeft") {
           setInfiltrixSlide(
-            (i) => (i - 1 + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length
+            (i) => (i - 1 + INFILTRIX_SLIDES.length) % INFILTRIX_SLIDES.length,
           );
         }
       }
@@ -116,18 +116,24 @@ export function AboutCreativeTechnical() {
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-20 px-[5%] pb-8 pt-6 sm:px-10 lg:px-[72px] xl:px-[96px]">
       {/* 1. TECHNICAL. SECTION (FIRST) */}
-      <section aria-labelledby="technical-heading" className="flex flex-col gap-6">
+      <section
+        aria-labelledby="technical-heading"
+        className="flex flex-col gap-6"
+      >
         <h2
           id="technical-heading"
           className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
         >
           Tech<span className="text-[var(--accent)]">nical.</span>
         </h2>
-        <TechnicalFlipbook />
+        <TechnicalSection />
       </section>
 
       {/* 2. CREATIVE. SECTION (SECOND) */}
-      <section aria-labelledby="creative-heading" className="flex flex-col gap-6">
+      <section
+        aria-labelledby="creative-heading"
+        className="flex flex-col gap-6"
+      >
         <h2
           id="creative-heading"
           className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
