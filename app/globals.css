@@ -462,6 +462,31 @@ dialog.cmd-dialog::backdrop {
   }
 }
 
+@keyframes clock-pendulum {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.animate-clock-pendulum {
+  transform-origin: top center;
+  animation: clock-pendulum 4.6s ease-in-out infinite;
+}
+
+.animate-clock-pendulum:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-clock-pendulum {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

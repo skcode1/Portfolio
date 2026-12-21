@@ -2,17 +2,9 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Cpu, GitBranch, Layers } from "lucide-react";
 import {
-  ChevronDown,
-  Cpu,
-  GitBranch,
-  Layers,
-} from "lucide-react";
-import {
-  ACCURACY_CHECKLIST,
-  ADDITIONAL_NOTEBOOK_PROJECTS,
   ARCHITECTURE_PROJECTS,
-  SHARED_PRESENTATION_PATTERN,
   type ArchitectureProject,
 } from "@/data/architecturePortfolio";
 import { PROJECT_DETAILS_EXTRA } from "@/data/projectDetailsExtra";
@@ -54,7 +46,6 @@ export function TechnicalSection() {
   const shouldReduceMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<ArchitectureProject["id"]>("clarify-ai");
   const [activeTab, setActiveTab] = useState<ViewTab>("stack");
-  const [footerOpen, setFooterOpen] = useState(false);
 
   const project =
     ARCHITECTURE_PROJECTS.find((p) => p.id === selectedId) ??
@@ -234,81 +225,6 @@ export function TechnicalSection() {
           </AnimatePresence>
         </motion.div>
       </AnimatePresence>
-
-      {/* Collapsible Reference Footer */}
-      <div className="overflow-hidden rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
-        <button
-          type="button"
-          onClick={() => setFooterOpen((v) => !v)}
-          aria-expanded={footerOpen}
-          className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-[var(--surface-hover)]"
-        >
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
-            Reference · Shared Pattern, Additional Notebook Projects &amp; Accuracy Checklist
-          </span>
-          <ChevronDown
-            className={`h-4 w-4 text-[var(--muted)] transition-transform ${
-              footerOpen ? "rotate-180" : ""
-            }`}
-          />
-        </button>
-
-        <AnimatePresence initial={false}>
-          {footerOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0.1 : 0.22 }}
-              className="overflow-hidden border-t border-[var(--line)]"
-            >
-              <div className="grid grid-cols-1 gap-6 p-5 lg:grid-cols-3">
-                <div>
-                  <h4 className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
-                    Shared Presentation Pattern
-                  </h4>
-                  <ul className="mt-2.5 flex flex-col gap-2 text-xs text-[var(--muted)]">
-                    {SHARED_PRESENTATION_PATTERN.map((line) => (
-                      <li key={line} className="leading-relaxed">
-                        • {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
-                    Additional Notebook Projects
-                  </h4>
-                  <ul className="mt-2.5 flex flex-col gap-2 text-xs text-[var(--muted)]">
-                    {ADDITIONAL_NOTEBOOK_PROJECTS.map((item) => (
-                      <li key={item.title} className="leading-relaxed">
-                        <span className="font-semibold text-[var(--fg)]">
-                          {item.title}:
-                        </span>{" "}
-                        {item.detail}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
-                    Accuracy Checklist
-                  </h4>
-                  <ul className="mt-2.5 flex flex-col gap-2 text-xs text-[var(--muted)]">
-                    {ACCURACY_CHECKLIST.map((line) => (
-                      <li key={line} className="leading-relaxed">
-                        ✓ {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
     </div>
   );
 }
