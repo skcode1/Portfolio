@@ -114,8 +114,7 @@ export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
       >
         {!hideHeading && (
           <div className="mb-10">
-            <p className="type-mono-label text-[var(--muted)]">Get in Touch</p>
-            <h2 id="contact-heading" className="type-h2 mt-2 text-[var(--fg)]">
+            <h2 id="contact-heading" className="type-h2 text-[var(--fg)]">
               Con
               <span className="text-[#5A3A22] dark:text-[#C89B74]">tact.</span>
             </h2>

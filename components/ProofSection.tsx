@@ -73,7 +73,7 @@ export function ProofSection() {
       className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-20 sm:px-10 lg:px-[72px] xl:px-[96px]"
     >
       {/* 1. Two-Tone Header Row */}
-      <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+      <div className="mb-8">
         <h2
           id="work-heading"
           className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
@@ -81,10 +81,6 @@ export function ProofSection() {
           <span className="text-[var(--fg)]">Clean architecture.</span>{" "}
           <span className="text-[var(--accent)]">Real systems.</span>
         </h2>
-        <p className="font-mono text-[12.5px] text-[var(--muted)]">
-          <strong className="font-semibold text-[var(--fg)]">9.94 CGPA</strong>{" "}
-          · B.Tech CSE @ SRMIST
-        </p>
       </div>
 
       {/* 2. Top 2-Column Flat Grid Cards */}

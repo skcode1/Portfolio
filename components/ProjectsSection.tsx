@@ -43,12 +43,9 @@ export function ProjectsSection() {
       >
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="type-mono-label text-[var(--muted)]">
-              Interactive Catalog · 01–08
-            </p>
             <h2
               id="folder-index-heading"
-              className="type-h2 mt-2 text-[var(--fg)]"
+              className="type-h2 text-[var(--fg)]"
             >
               All{" "}
               <span className="text-[#5A3A22] dark:text-[#C89B74]">

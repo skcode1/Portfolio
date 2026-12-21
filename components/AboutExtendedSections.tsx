@@ -31,7 +31,7 @@ export function AboutExtendedSections() {
         aria-labelledby="about-timeline-heading"
         className="border-t border-[var(--line)] pt-16"
       >
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+        <div className="mb-8">
           <h2
             id="about-timeline-heading"
             className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#1A1918] dark:text-[#F6F6F4]"
@@ -41,13 +41,6 @@ export function AboutExtendedSections() {
               education.
             </span>
           </h2>
-          <Link
-            href="/experience"
-            className="inline-flex w-fit items-center gap-1 border-b border-[var(--fg)]/35 pb-0.5 font-mono text-xs text-[var(--fg)] transition-colors hover:border-[#5A3A22] hover:text-[#5A3A22] dark:hover:border-[#C08B63] dark:hover:text-[#C08B63]"
-          >
-            <span>Full timeline page</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
         </div>
 
         <VerticalTrainRail>
@@ -147,7 +140,7 @@ export function AboutExtendedSections() {
         aria-labelledby="notes-heading"
         className="border-t border-[var(--line)] pt-16"
       >
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+        <div className="mb-8">
           <h2
             id="notes-heading"
             className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#1A1918] dark:text-[#F6F6F4]"
@@ -157,9 +150,6 @@ export function AboutExtendedSections() {
               notes.
             </span>
           </h2>
-          <p className="font-mono text-xs text-[var(--muted)]">
-            Now, focus &amp; shortcuts
-          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">

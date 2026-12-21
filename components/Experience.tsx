@@ -24,22 +24,16 @@ export function Experience({
         }`}
       >
         {!hideHeading && (
-          <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="type-mono-label text-[var(--muted)]">Timeline</p>
-              <h2
-                id="experience-heading"
-                className="type-h2 mt-2 text-[var(--fg)]"
-              >
-                Exper
-                <span className="text-[#5A3A22] dark:text-[#C89B74]">
-                  ience.
-                </span>
-              </h2>
-            </div>
-            <p className="font-mono text-xs text-[var(--muted)]">
-              Chronological · Newest first
-            </p>
+          <div className="mb-10">
+            <h2
+              id="experience-heading"
+              className="type-h2 text-[var(--fg)]"
+            >
+              Exper
+              <span className="text-[#5A3A22] dark:text-[#C89B74]">
+                ience.
+              </span>
+            </h2>
           </div>
         )}
 

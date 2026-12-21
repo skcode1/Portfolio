@@ -44,45 +44,17 @@ export function Principles() {
         onMouseLeave={() => setIsPaused(false)}
         className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] pb-8 pt-8 sm:px-10 sm:pt-10 lg:px-[72px] xl:px-[96px]"
       >
-        {/* Header + subtle project indicator dots */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#5A3A22] dark:text-[#C89B74]">
-              Engineering Telemetry · {activeSet.project}
-            </p>
-            <h2
-              id="principles-heading"
-              className="type-h2 mt-2 text-[var(--fg)]"
-            >
-              Operating{" "}
-              <span className="text-[#5A3A22] dark:text-[#C89B74]">
-                Principles.
-              </span>
-            </h2>
-          </div>
-
-          {/* Minimal clickable indicators to jump between project sets */}
-          <div
-            role="tablist"
-            aria-label="Project operating principle sets"
-            className="flex items-center gap-2 pb-1"
+        {/* Header */}
+        <div className="mb-8">
+          <h2
+            id="principles-heading"
+            className="type-h2 text-[var(--fg)]"
           >
-            {PRINCIPLE_SETS.map((item, i) => (
-              <button
-                key={item.project}
-                type="button"
-                role="tab"
-                aria-selected={i === setIndex}
-                onClick={() => setSetIndex(i)}
-                aria-label={`Show ${item.project} principles`}
-                className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
-                  i === setIndex
-                    ? "w-6 bg-[#5A3A22] dark:bg-[#C89B74]"
-                    : "w-1.5 bg-[#5A3A22]/25 hover:bg-[#5A3A22]/50 dark:bg-white/20 dark:hover:bg-white/40"
-                }`}
-              />
-            ))}
-          </div>
+            Operating{" "}
+            <span className="text-[#5A3A22] dark:text-[#C89B74]">
+              Principles.
+            </span>
+          </h2>
         </div>
 
         {/* 4 Metallic Gradient Cards (Rectangle 132–135 backgrounds kept constant) */}

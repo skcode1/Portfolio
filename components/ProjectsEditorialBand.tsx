@@ -94,10 +94,7 @@ export function ProjectsEditorialBand() {
         className="mx-auto max-w-[1440px] px-[5%] pb-16 pt-12 sm:px-10 lg:px-[72px] xl:px-[96px]"
       >
         {/* Part A — Two-Tone Editorial Header Row */}
-        <motion.div
-          {...motionProps(0)}
-          className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between"
-        >
+        <motion.div {...motionProps(0)}>
           <h1
             id="projects-editorial-heading"
             className="font-sans text-[clamp(2.25rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fg)]"
@@ -105,12 +102,6 @@ export function ProjectsEditorialBand() {
             Clean architecture.{" "}
             <span className="text-[var(--accent)]">Real systems.</span>
           </h1>
-          <p className="font-mono text-[12.5px] text-[var(--muted)] sm:text-right">
-            <strong className="font-semibold text-[var(--fg)]">
-              9.94 CGPA
-            </strong>{" "}
-            · 2 PyPI packages · 5 flagships
-          </p>
         </motion.div>
 
         {/* Part B — Equal 2-Grid Outcome Comparison */}

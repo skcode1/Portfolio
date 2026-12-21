@@ -27,22 +27,13 @@ export function Archive() {
         aria-labelledby="archive-heading"
         className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
       >
-        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="type-mono-label text-[var(--muted)]">
-              Engineering Lab
-            </p>
-            <h2 id="archive-heading" className="type-h2 mt-2 text-[var(--fg)]">
-              Archive &amp;{" "}
-              <span className="text-[#5A3A22] dark:text-[#C89B74]">
-                Utilities
-              </span>
-            </h2>
-          </div>
-          <p className="font-mono text-xs text-[var(--muted)]">
-            {ARCHIVE_PROJECTS.length} repositories &amp; guides · Select to
-            inspect
-          </p>
+        <div className="mb-8">
+          <h2 id="archive-heading" className="type-h2 text-[var(--fg)]">
+            Archive &amp;{" "}
+            <span className="text-[#5A3A22] dark:text-[#C89B74]">
+              Utilities
+            </span>
+          </h2>
         </div>
 
         <ul className="divide-y divide-[var(--line)] rounded-[14px] border border-[var(--line)] bg-[var(--surface)]">
@@ -71,10 +62,7 @@ export function Archive() {
                     </span>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-3">
-                    <span className="hidden rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)] sm:inline-block">
-                      {item.domain}
-                    </span>
+                  <div className="flex shrink-0 items-center">
                     <ChevronDown
                       aria-hidden="true"
                       className={`h-4 w-4 transition-transform duration-200 ${
