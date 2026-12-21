@@ -19,26 +19,18 @@ export const EXPERIENCE: ExperienceRole[] = [
   {
     period: "May 2026 – Dec 2026",
     role: "Google Student Ambassador",
-    organization: "Google SRM Ramapuram",
+    organization: "Google (COMMUNIQUE INDIA)",
     description:
-      "Delivered workshops, tutorials and product trials on Gemini, Veo and Gemini Nano for building RAG and agentic AI apps. Curated monthly highlights on AI market trends.",
+      "Delivered workshops, tutorials and product trials on Gemini, Veo and Nano Banana for building RAG and agentic AI apps. Curated monthly highlights on AI market trends.",
     source: "Verified experience record — Google SRM Ramapuram",
   },
   {
-    period: "Jan 2026 – Dec 2026",
+    period: "Jun 2026 – Dec 2026",
     role: "Design Co-Head",
-    organization: "GFG Campus Body, SRM Ramapuram",
+    organization: "GeeksforGeeks SRM RMP",
     description:
       "Led peer-learning tracks on data structures, algorithms and competitive programming. Co-managed the creative division and ran Figma and Canva workshops.",
     source: "Verified experience record — GFG Campus Body, SRM Ramapuram",
-  },
-  {
-    period: "Feb – Apr 2026",
-    role: "Contributor, then Campus Lead and Mentor",
-    organization: "Open Source Connect Global",
-    description:
-      "Promoted from Contributor to Campus Lead and Mentor by authoring optimized pull requests and leading workshops for new contributors.",
-    source: "Verified experience record — Open Source Connect Global",
   },
   {
     period: "Dec 2025 – Dec 2026",
@@ -48,6 +40,16 @@ export const EXPERIENCE: ExperienceRole[] = [
       "Practised data structures, algorithms and competitive programming; supported organising coding contests and workshops.",
     source: "Verified experience record — GeeksforGeeks SRM RMP",
   },
+
+  {
+    period: "Feb – Apr 2026",
+    role: "Contributor, then Campus Lead and Mentor",
+    organization: "Open Source Connect Global",
+    description:
+      "Promoted from Contributor to Campus Lead and Mentor by authoring optimized pull requests and leading workshops for new contributors.",
+    source: "Verified experience record — Open Source Connect Global",
+  },
+
   {
     period: "Dec 2025 – Dec 2026",
     role: "Member, Design Team",

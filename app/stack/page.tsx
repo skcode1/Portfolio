@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PROFILE } from "@/data/profile";
 import { Stack } from "@/components/Stack";
+import { Principles } from "@/components/Principles";
 
 export const metadata: Metadata = {
   title: "Stack",
@@ -26,6 +27,9 @@ export default function StackPage() {
       </header>
 
       <Stack hideHeading />
+      <div className="mt-4 w-full">
+        <Principles />
+      </div>
 
       <footer className="border-t border-[var(--line)] py-8">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
