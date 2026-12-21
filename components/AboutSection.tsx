@@ -5,7 +5,6 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AboutMediaWidget } from "@/components/AboutMediaWidget";
-import { AboutFolders } from "@/components/AboutFolders";
 import {
   CREATIVE_POSTERS,
   INFILTRIX_GRID_SRC,
@@ -402,9 +401,6 @@ export function AboutSection({
           />
         </div>
       </div>
-
-      {/* Bottom 3-Column Notebook Folders */}
-      <AboutFolders />
     </section>
   );
 }
