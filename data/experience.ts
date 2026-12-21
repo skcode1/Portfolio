@@ -11,7 +11,7 @@ export const EXPERIENCE: ExperienceRole[] = [
   {
     period: "Aug 2026 – Present",
     role: "ML Engineer",
-    organization: "Infiltrix",
+    organization: "INFILTRIX",
     description: "Machine learning engineering at Infiltrix.",
     current: true,
     source: "Verified experience record — Infiltrix",
