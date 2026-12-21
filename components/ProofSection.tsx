@@ -74,13 +74,13 @@ export function ProofSection() {
     >
       {/* 1. Two-Tone Header Row */}
       <div className="mb-8">
-        <h2
+        <h1
           id="work-heading"
           className="section-heading"
         >
           <span className="text-[var(--fg)]">Clean architecture.</span>{" "}
           <span className="text-[var(--accent)]">Real systems.</span>
-        </h2>
+        </h1>
       </div>
 
       {/* 2. Top 2-Column Flat Grid Cards */}

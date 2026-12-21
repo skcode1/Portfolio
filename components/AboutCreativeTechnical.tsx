@@ -120,12 +120,12 @@ export function AboutCreativeTechnical() {
         aria-labelledby="technical-heading"
         className="flex flex-col gap-6"
       >
-        <h2
+        <h1
           id="technical-heading"
           className="section-heading text-[var(--fg)]"
         >
           Tech<span className="text-[var(--accent)]">nical.</span>
-        </h2>
+        </h1>
         <TechnicalSection />
       </section>
 
@@ -134,12 +134,12 @@ export function AboutCreativeTechnical() {
         aria-labelledby="creative-heading"
         className="flex flex-col gap-6"
       >
-        <h2
+        <h1
           id="creative-heading"
           className="section-heading text-[var(--fg)]"
         >
           Crea<span className="text-[var(--accent)]">tive.</span>
-        </h2>
+        </h1>
 
         <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
           {/* Slot 1: Infiltrix Grid with Live Dual Auto-Carousel Over Top-Left & Top-Middle Slots */}

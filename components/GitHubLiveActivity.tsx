@@ -244,7 +244,7 @@ export function GitHubLiveActivity() {
     >
       {/* Header matching site-wide split-brown style */}
       <div>
-        <h2
+        <h1
           id="oss-heading"
           className="section-heading text-[var(--fg)]"
         >
@@ -252,7 +252,7 @@ export function GitHubLiveActivity() {
           <span className="text-[#5A3A22] dark:text-[#C89B74]">
             open source.
           </span>
-        </h2>
+        </h1>
       </div>
 
       {/* Main Grid: Calendar + Activity Overview (Left) | Year Switcher (Right) */}

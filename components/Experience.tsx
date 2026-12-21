@@ -25,7 +25,7 @@ export function Experience({
       >
         {!hideHeading && (
           <div className="mb-10">
-            <h2
+            <h1
               id="experience-heading"
               className="section-heading text-[var(--fg)]"
             >
@@ -33,7 +33,7 @@ export function Experience({
               <span className="text-[#5A3A22] dark:text-[#C89B74]">
                 ience.
               </span>
-            </h2>
+            </h1>
           </div>
         )}
 

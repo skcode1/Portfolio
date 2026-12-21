@@ -46,7 +46,7 @@ export function Principles() {
       >
         {/* Header */}
         <div className="mb-8">
-          <h2
+          <h1
             id="principles-heading"
             className="section-heading text-[var(--fg)]"
           >
@@ -54,7 +54,7 @@ export function Principles() {
             <span className="text-[#5A3A22] dark:text-[#C89B74]">
               Principles.
             </span>
-          </h2>
+          </h1>
         </div>
 
         {/* 4 Metallic Gradient Cards (Rectangle 132–135 backgrounds kept constant) */}

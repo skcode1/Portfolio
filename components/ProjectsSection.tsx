@@ -43,7 +43,7 @@ export function ProjectsSection() {
       >
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2
+            <h1
               id="folder-index-heading"
               className="section-heading text-[var(--fg)]"
             >
@@ -51,7 +51,7 @@ export function ProjectsSection() {
               <span className="text-[#5A3A22] dark:text-[#C89B74]">
                 projects.
               </span>
-            </h2>
+            </h1>
           </div>
 
           <div className="flex justify-start overflow-x-auto pb-1">

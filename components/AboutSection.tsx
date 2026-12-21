@@ -97,13 +97,13 @@ export function AboutSection({
       className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
     >
       {showHeading && (
-        <h2
+        <h1
           id="about-heading"
           className="section-heading mb-8 text-[var(--fg)]"
         >
           Ab
           <span className="text-[#5A3A22] dark:text-[#C89B74]">out.</span>
-        </h2>
+        </h1>
       )}
 
       {/* Top 2-Column Bento: Bio Asset (8 cols) | Music Player (4 cols) */}

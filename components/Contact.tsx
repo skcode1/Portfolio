@@ -114,10 +114,10 @@ export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
       >
         {!hideHeading && (
           <div className="mb-10">
-            <h2 id="contact-heading" className="section-heading text-[var(--fg)]">
+            <h1 id="contact-heading" className="section-heading text-[var(--fg)]">
               Con
               <span className="text-[#5A3A22] dark:text-[#C89B74]">tact.</span>
-            </h2>
+            </h1>
           </div>
         )}
 

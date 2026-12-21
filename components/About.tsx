@@ -26,9 +26,9 @@ export function About() {
             <p className="type-mono-label text-[var(--muted)]">
               Background &amp; Credentials
             </p>
-            <h2 id="about-heading" className="section-heading mt-2 text-[var(--fg)]">
+            <h1 id="about-heading" className="section-heading mt-2 text-[var(--fg)]">
               About
-            </h2>
+            </h1>
           </div>
           <p className="font-mono text-xs text-[var(--muted)]">
             {PROFILE.domains.join(" · ")}

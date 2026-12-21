@@ -32,7 +32,7 @@ export function AboutExtendedSections() {
         className="pt-16"
       >
         <div className="mb-8">
-          <h2
+          <h1
             id="about-timeline-heading"
             className="section-heading text-[#1A1918] dark:text-[#F6F6F4]"
           >
@@ -40,7 +40,7 @@ export function AboutExtendedSections() {
             <span className="text-[#5A3A22] dark:text-[#C08B63]">
               education.
             </span>
-          </h2>
+          </h1>
         </div>
 
         <VerticalTrainRail>
@@ -141,7 +141,7 @@ export function AboutExtendedSections() {
         className="pt-16"
       >
         <div className="mb-8">
-          <h2
+          <h1
             id="notes-heading"
             className="section-heading text-[#1A1918] dark:text-[#F6F6F4]"
           >
@@ -149,7 +149,7 @@ export function AboutExtendedSections() {
             <span className="font-amatic text-[1.22em] font-bold tracking-[0.04em] text-[#5A3A22] dark:text-[#C08B63]">
               notes.
             </span>
-          </h2>
+          </h1>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
