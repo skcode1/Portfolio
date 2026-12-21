@@ -142,7 +142,7 @@ export function AboutCreativeTechnical() {
     const timer = setInterval(() => {
       setDirection(1);
       setPosterIndex((prev) => (prev + 1) % CREATIVE_POSTERS.length);
-    }, 3000);
+    }, 1800);
     return () => clearInterval(timer);
   }, [isPosterPaused, lightbox]);
 
@@ -318,12 +318,13 @@ export function AboutCreativeTechnical() {
             />
           </button>
 
-          {/* Slot 3: Auto-Cycling 10-Poster Carousel (Edge-to-Edge Blurred Backdrop + Crisp Uncropped Poster) */}
+          {/* Slot 3: Auto-Cycling 10-Poster Carousel (Clean Card-Flip, Minimal Chevrons Only) */}
           <div
             id="creative-posters-carousel"
             onMouseEnter={() => setIsPosterPaused(true)}
             onMouseLeave={() => setIsPosterPaused(false)}
-            className="relative aspect-square w-full scroll-mt-24 overflow-hidden rounded-[12px] border border-black/10 bg-[#1A1918]/10 shadow-[0_10px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 dark:border-white/15 dark:bg-black/30"
+            style={{ perspective: "1200px" }}
+            className="relative aspect-square w-full scroll-mt-24 overflow-hidden rounded-[12px] bg-transparent transition-shadow duration-300"
           >
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
@@ -332,18 +333,19 @@ export function AboutCreativeTechnical() {
                 initial={
                   shouldReduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, x: direction * 24 }
+                    : { opacity: 0, rotateY: direction * 18, scale: 0.98 }
                 }
-                animate={{ opacity: 1, x: 0 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
                 exit={
                   shouldReduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, x: direction * -24 }
+                    : { opacity: 0, rotateY: direction * -18, scale: 0.98 }
                 }
                 transition={{
-                  duration: shouldReduceMotion ? 0.15 : 0.45,
+                  duration: shouldReduceMotion ? 0.15 : 0.35,
                   ease: [0.22, 1, 0.36, 1],
                 }}
+                style={{ transformStyle: "preserve-3d" }}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.22}
@@ -407,9 +409,9 @@ export function AboutCreativeTechnical() {
                 e.stopPropagation();
                 prevPoster();
               }}
-              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 p-1 text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] transition-all hover:scale-110 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 p-1 text-white/75 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] transition-all hover:scale-110 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <ChevronLeft className="h-5 w-5" strokeWidth={2} />
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
             </button>
             {/* Minimal Next Button (no heavy circle) */}
             <button
@@ -419,36 +421,10 @@ export function AboutCreativeTechnical() {
                 e.stopPropagation();
                 nextPoster();
               }}
-              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 p-1 text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] transition-all hover:scale-110 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 p-1 text-white/75 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] transition-all hover:scale-110 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <ChevronRight className="h-5 w-5" strokeWidth={2} />
+              <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
             </button>
-
-            {/* Counter Pill */}
-            <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-white tabular-nums">
-              {posterIndex + 1} / {CREATIVE_POSTERS.length}
-            </span>
-
-            {/* Dot Indicators */}
-            <div className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 backdrop-blur-sm">
-              {CREATIVE_POSTERS.map((poster, idx) => (
-                <button
-                  key={poster.src}
-                  type="button"
-                  aria-label={`View poster ${idx + 1}: ${poster.title}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setDirection(idx >= posterIndex ? 1 : -1);
-                    setPosterIndex(idx);
-                  }}
-                  className={`h-1.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                    idx === posterIndex
-                      ? "w-4 bg-white"
-                      : "w-1.5 bg-white/50 hover:bg-white/80"
-                  }`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </section>

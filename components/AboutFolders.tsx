@@ -114,7 +114,7 @@ export function AboutFolders() {
     <>
       <div
         ref={rowRef}
-        className="mt-12 grid grid-cols-1 gap-10 pt-24 md:grid-cols-3 md:gap-7 lg:gap-9"
+        className="mt-12 grid grid-cols-1 gap-10 border-0 bg-transparent p-0 pt-24 shadow-none md:grid-cols-3 md:gap-7 lg:gap-9"
       >
         {ABOUT_FOLDERS.map((folder) => {
           const isOpen = openId === folder.id;
@@ -140,17 +140,10 @@ export function AboutFolders() {
               onMouseEnter={() => setHoveredId(folder.id)}
               onMouseLeave={() => setHoveredId(null)}
               style={{ perspective: 1100 }}
-              className={`relative mx-auto aspect-[385/188] w-full max-w-[385px] ${
+              className={`relative mx-auto aspect-[385/188] w-full max-w-[385px] border-0 bg-transparent p-0 shadow-none ${
                 isOpen ? "z-30" : "z-10"
               }`}
             >
-              {/* Stationary Back Folder Wall (inset bottom slightly to match PNG's transparent margin) */}
-              <div
-                aria-hidden="true"
-                style={{ backgroundColor: folder.backColor }}
-                className="pointer-events-none absolute inset-x-0 bottom-[7%] top-0 z-0 rounded-[18px] shadow-[0_12px_26px_rgba(0,0,0,0.12)] dark:border dark:border-white/[0.1] dark:shadow-[0_16px_32px_rgba(0,0,0,0.48)]"
-              />
-
               {/* Popping-Out Handwritten Notebook Paper(s) — sibling buttons so clicking opens Lightbox validly */}
               <AnimatePresence>
                 {isOpen &&
