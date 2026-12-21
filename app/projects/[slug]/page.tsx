@@ -133,8 +133,8 @@ const PROJECT_BANNER_CONTRAST: Record<
     commandBox: "border-white/20 bg-black/40 text-white",
     divider: "border-white/15",
   },
-  // 08 VIREX LOGI Hardened — Deep Espresso Umber #431E12 → crisp white ink
-  "virex-logi-v2": {
+  // 08 Plagiarism Checker (LCS) — Deep Espresso Umber #431E12 → crisp white ink
+  "plagiarism-checker": {
     isLight: false,
     title: "text-[#FFFFFF]",
     subtitle: "text-[#F0E3DC]",

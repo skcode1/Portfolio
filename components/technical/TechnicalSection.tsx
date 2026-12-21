@@ -20,12 +20,12 @@ import { MermaidDiagram } from "@/components/technical/MermaidDiagram";
 import { TechLogoBadge } from "@/components/technical/TechLogoBadge";
 import { ClarifyAiSim } from "@/components/technical/simulations/ClarifyAiSim";
 import { ClarifyMcpSim } from "@/components/technical/simulations/ClarifyMcpSim";
-import { VirexLogiSim } from "@/components/technical/simulations/VirexLogiSim";
+import { VirexLogiHardenedSim } from "@/components/technical/simulations/VirexLogiHardenedSim";
 import { VoxPaySim } from "@/components/technical/simulations/VoxPaySim";
 import { EquiScaleSim } from "@/components/technical/simulations/EquiScaleSim";
 import { NldbEngineSim } from "@/components/technical/simulations/NldbEngineSim";
 import { MaritimeSim } from "@/components/technical/simulations/MaritimeSim";
-import { VirexLogiHardenedSim } from "@/components/technical/simulations/VirexLogiHardenedSim";
+import { PlagiarismCheckerSim } from "@/components/technical/simulations/PlagiarismCheckerSim";
 
 type ViewTab = "stack" | "architecture" | "simulation";
 
@@ -36,7 +36,7 @@ function renderSimulation(id: ArchitectureProject["id"]) {
     case "clarify-ai-mcp":
       return <ClarifyMcpSim />;
     case "virex-logi":
-      return <VirexLogiSim />;
+      return <VirexLogiHardenedSim />;
     case "voxpay":
       return <VoxPaySim />;
     case "equiscale":
@@ -45,8 +45,8 @@ function renderSimulation(id: ArchitectureProject["id"]) {
       return <NldbEngineSim />;
     case "maritime-oil-spill":
       return <MaritimeSim />;
-    case "virex-logi-v2":
-      return <VirexLogiHardenedSim />;
+    case "plagiarism-checker":
+      return <PlagiarismCheckerSim />;
   }
 }
 

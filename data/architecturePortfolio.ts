@@ -129,7 +129,7 @@ export interface ArchitectureProject {
     | "equiscale"
     | "nldb-engine"
     | "maritime-oil-spill"
-    | "virex-logi-v2";
+    | "plagiarism-checker";
   number: "01" | "02" | "03" | "04" | "05" | "06" | "07" | "08";
   title: string;
   shortTitle: string;
@@ -453,222 +453,310 @@ export const ARCHITECTURE_PROJECTS: ArchitectureProject[] = [
     number: "03",
     title: "VIREX LOGI",
     shortTitle: "VIREX LOGI",
-    subtitle: "Unified supply-chain telemetry, geospatial dispatch & Monte Carlo ETA platform",
-    category: "Full-Stack / Logistics",
-    badge: "SPRING BOOT · OSRM · REDIS STREAMS · MONTE CARLO ETA",
-    stack: ["Java", "Spring Boot", "React", "Leaflet", "OSRM", "Redis Streams", "MySQL", "WebSocket / STOMP"],
+    subtitle: "Security-first, multi-tenant logistics operations with immutable audit trails, OAuth2 hardening, and zero-PII receiver tracking",
+    category: "Security / Multi-Tenant Logistics",
+    badge: "ZERO-PII TRACKING · TOTP MFA · HMAC AUDIT · @VERSION LOCK",
+    stack: [
+      "Java 21",
+      "Spring Boot 3.2.5",
+      "React 19",
+      "Vite 7",
+      "Tailwind CSS 4",
+      "MySQL 8",
+      "Redis 7",
+      "Flyway",
+      "Resilience4j",
+      "OSRM",
+      "Leaflet",
+      "STOMP",
+      "Prometheus",
+      "Grafana",
+      "Loki",
+      "Tempo",
+    ],
     links: [{ label: "GitHub", href: "https://github.com/skcode1/LMS" }],
     problem:
-      "Supply-chain telemetry, order dispatch, geospatial routing, and multi-category inventory ledgers were fragmented across separate views with brittle single-point ETA estimates.",
+      "Supply-chain telemetry, warehouse reservations, fleet dispatch, and receiver tracking are fragmented—and weak auth or mutable audit logs expose stock reductions, dispatches, and tenant data to tampering or BOLA/IDOR risks.",
     decision:
-      "Consolidate dispatch and inventory on Spring Boot + MySQL, isolate live telemetry ingestion over Redis Streams into STOMP WebSockets, route roads via OSRM with circuit-breaker fallback, and simulate ETA percentiles via Monte Carlo sampling.",
+      "Build a stateless, tenant-scoped (organizationId + ownerUserId) Spring Boot + React platform with 15-min HS256 JWTs (kid, jti, tokenVersion), rotating SHA-256 HttpOnly SameSite=Strict refresh cookies, mandatory TOTP MFA for ADMIN/OPERATOR, OperationalAuditHistory HMAC/SHA-256 append-only ledgers, JPA @Version optimistic locking, Resilience4j around OSRM, deterministic seeded Monte Carlo ETAs, and 128-bit UUID zero-PII public tracking (/track/:trackingToken).",
     tradeoff:
-      "Running probabilistic ETA simulations and stream fan-out adds compute and operational moving parts compared to static distance estimates, in exchange for resilient SLA-risk planning.",
+      "Enforcing TOTP MFA, strict RBAC/BOLA filtering, optimistic locking, and probabilistic Monte Carlo simulation adds operational overhead and compute cost, but guarantees tamper-evident handoffs and realistic SLA planning windows.",
     outcome:
-      "Single operational platform uniting shipment lifecycle, real-time fleet positions, inventory reservations, and p50/p85/p95 arrival distributions.",
+      "Production-hardened multi-portal logistics platform (ADMIN, OPERATOR, CUSTOMER, PUBLIC_RECEIVER) with CI pipelines, TLS Docker Compose deployment, and full Prometheus/Grafana/Loki/Tempo observability.",
     diagrams: [
       {
-        id: "virex-high",
-        title: "High-Level Architecture",
-        caption: "Spring Boot orchestration connecting MySQL ledgers, Redis Streams telemetry, OSRM routing, and React/Leaflet.",
+        id: "vl2-high",
+        title: "High-Level Multi-Portal Architecture",
+        caption: "Four-portal architecture with hardened JWT/MFA boundary, Resilience4j routing, immutable HMAC audits, and full observability.",
         kind: "flowchart",
-        code: `flowchart LR
-  subgraph Client["Client / Interface"]
-    UI["React + Leaflet Console<br/>(Live Map & SLA Dashboards)"]
-    FLEET["Fleet GPS / Telemetry<br/>(Device Updates)"]
-  end
+        code: `flowchart TB
+    subgraph CLIENT["Presentation layer — Multi-Portal"]
+      ADM["ADMIN Portal: Provisioning · Master Data · Audits"]
+      OPR["OPERATOR Portal: Inventory · Dispatch · POD · RTO"]
+      CUS["CUSTOMER Portal: Catalog · Orders · Receipt Confirm"]
+      PUB["PUBLIC_RECEIVER: /track/:trackingToken zero-PII"]
+    end
+    subgraph SEC["Security & Auth Boundary"]
+      JWT["15-min HS256 JWT + kid + jti + tokenVersion"]
+      REF["SHA-256 HttpOnly SameSite=Strict Refresh Rotation"]
+      OAUTH["Google OAuth2: CUSTOMER only · email_verified"]
+      MFA["TOTP MFA + Recovery Codes · RBAC / BOLA / CSRF"]
+    end
+    subgraph APP["Spring Boot 3.2.5 Application"]
+      GW["REST API + STOMP over SockJS"]
+      DOM["Orders · Shipments · Inventory · @Version Lock"]
+      RTE["OSRM Routing + Resilience4j Circuit Breaker"]
+      ETA["Seeded Monte Carlo ETA: p50 / p85 / p95"]
+      TEL["Telemetry Ingestion & Fan-out"]
+      AUD["Immutable OperationalAuditHistory HMAC/SHA-256"]
+    end
+    subgraph DATA["Data & Infrastructure"]
+      DB[("MySQL 8 prod / H2 dev · Flyway")]
+      RED[("Redis 7 Streams / Pub-Sub / OAuth2 JSON")]
+    end
+    OSRM["External OSRM Provider"]
+    OBS["Prometheus · Grafana · Loki · Tempo"]
+    ADM & OPR & CUS --> SEC --> GW
+    PUB --> GW
+    GW --> DOM & RTE & TEL & AUD
+    RTE --> OSRM
+    RTE --> ETA --> DOM
+    TEL --> RED --> GW
+    DOM & AUD --> DB
+    GW --> OBS
 
-  subgraph Sec["Security / Validation Boundary"]
-    AUTH["Auth & Request Validation<br/>(Order / Inventory Rules)"]
-    CB["Circuit Breaker<br/>(OSRM Fallback Guard)"]
-  end
+    classDef client fill:#2563EB20,stroke:#2563EB,stroke-width:1.5px;
+    classDef sec fill:#DC262620,stroke:#DC2626,stroke-width:1.5px;
+    classDef app fill:#7C3AED20,stroke:#7C3AED,stroke-width:1.5px;
+    classDef ai fill:#0D948820,stroke:#0D9488,stroke-width:1.5px;
+    classDef data fill:#D9770620,stroke:#D97706,stroke-width:1.5px;
+    classDef ext fill:#52525B20,stroke:#52525B,stroke-width:1.5px;
 
-  subgraph App["Application / Orchestration"]
-    API["Spring Boot Core API<br/>(Dispatch & Ledger Services)"]
-    ING["Telemetry Consumer<br/>(Stream Worker)"]
-    WS["STOMP WebSocket Broker<br/>(Live Push Fan-Out)"]
-  end
-
-  subgraph AI["AI / Decision Engine"]
-    MC["Monte Carlo ETA Engine<br/>(p50 / p85 / p95 Percentiles)"]
-  end
-
-  subgraph Data["Data / Persistence"]
-    MYSQL[("MySQL Ledger<br/>(Orders · Inventory · Trips)")]
-    STREAMS[("Redis Streams<br/>(Event Backbone)")]
-  end
-
-  subgraph Ext["External Provider"]
-    OSRM["OSRM Routing Engine<br/>(Road Graph & Legs)"]
-  end
-
-  UI <--> |"REST"| AUTH --> API
-  WS --> UI
-  FLEET --> STREAMS
-  STREAMS --> ING --> MYSQL
-  ING --> WS
-  API --> MYSQL
-  API --> CB --> OSRM
-  CB --> MC --> API
-  OSRM --> MC
-
-  classDef client fill:#2563EB20,stroke:#2563EB,stroke-width:1.5px;
-  classDef app fill:#7C3AED20,stroke:#7C3AED,stroke-width:1.5px;
-  classDef ai fill:#0D948820,stroke:#0D9488,stroke-width:1.5px;
-  classDef data fill:#D9770620,stroke:#D97706,stroke-width:1.5px;
-  classDef sec fill:#DC262620,stroke:#DC2626,stroke-width:1.5px;
-  classDef ext fill:#52525B20,stroke:#52525B,stroke-width:1.5px;
-
-  class UI,FLEET client;
-  class AUTH,CB sec;
-  class API,ING,WS app;
-  class MC ai;
-  class MYSQL,STREAMS data;
-  class OSRM ext;`,
+    class ADM,OPR,CUS,PUB client;
+    class JWT,REF,OAUTH,MFA sec;
+    class GW,DOM,RTE,TEL,AUD app;
+    class ETA ai;
+    class DB,RED data;
+    class OSRM,OBS ext;`,
       },
       {
-        id: "virex-life",
-        title: "Shipment Lifecycle",
-        caption: "Order creation, inventory reservation, routing, probabilistic ETA estimation, and dispatch.",
+        id: "vl2-fsm",
+        title: "Verified Dispatch & RTO State Machine",
+        caption: "Optimistically locked fulfillment states from stock reservation through POD delivery or post-dispatch RTO reconciliation.",
+        kind: "flowchart",
+        code: `flowchart LR
+    P["PENDING"] -->|"Reserve Stock @Version"| IT["IN_TRANSIT"]
+    IT -->|"Hub Handoff"| OFD["OUT_FOR_DELIVERY"]
+    OFD -->|"Customer Confirm / Operator POD"| DEL["DELIVERED"]
+    P -->|"Pre-dispatch Cancel"| CAN["CANCELLED"]
+    IT & OFD -->|"Post-dispatch Request"| RTOR["RTO_REQUESTED"]
+    RTOR -->|"Warehouse Stock Reconciliation"| RTOC["RTO_COMPLETED"]
+
+    classDef client fill:#2563EB20,stroke:#2563EB,stroke-width:1.5px;
+    classDef app fill:#7C3AED20,stroke:#7C3AED,stroke-width:1.5px;
+    classDef ai fill:#0D948820,stroke:#0D9488,stroke-width:1.5px;
+    classDef sec fill:#DC262620,stroke:#DC2626,stroke-width:1.5px;
+    classDef data fill:#D9770620,stroke:#D97706,stroke-width:1.5px;
+
+    class P client;
+    class IT,OFD app;
+    class DEL ai;
+    class CAN,RTOR sec;
+    class RTOC data;`,
+      },
+      {
+        id: "vl2-auth",
+        title: "Auth, Token Rotation & Customer OAuth2 Flow",
+        caption: "Blocks Google OAuth2 auto-linking for privileged roles, enforces TOTP MFA for ADMIN/OPERATOR, and rotates refresh families.",
         kind: "sequenceDiagram",
         code: `sequenceDiagram
-  autonumber
-  actor Ops as Dispatcher
-  participant API as Spring Boot API
-  participant DB as MySQL Ledger
-  participant CB as OSRM Circuit Breaker
-  participant OSRM as OSRM Engine
-  participant MC as Monte Carlo ETA
-
-  Ops->>API: POST /orders (items, destination)
-  API->>DB: Validate & reserve stock (tx)
-  alt Insufficient stock
-    DB-->>API: Backorder state
-    API-->>Ops: 202 BACKORDER queued
-  else Stock reserved
-    DB-->>API: Reservation committed
-    API->>CB: Request road route
-    alt OSRM Healthy
-      CB->>OSRM: /route/v1/driving
-      OSRM-->>CB: Distance + baseline duration
-    else Circuit Breaker Open
-      CB-->>API: Fallback haversine + historical speed
+    participant U as User (Admin/Operator/Customer)
+    participant B as React Portal
+    participant A as Spring Security / Auth
+    participant R as Redis (OAuth2 JSON / Rate Limit)
+    participant D as MySQL
+    U->>B: Login / Google OAuth2
+    B->>A: Credentials or OAuth2 callback
+    A->>R: Check rate limit & OAuth2 state
+    alt ADMIN or OPERATOR
+        A->>A: Block Google auto-link · Require TOTP MFA
+        A-->>B: MFA challenge (mustChangePassword if new)
+        B->>A: Verify TOTP code
+    else CUSTOMER (OAuth2)
+        A->>A: Require email_verified == true
     end
-    API->>MC: Sample transit variance (N runs)
-    MC-->>API: ETA p50 / p85 / p95
-    API->>DB: Persist shipment & SLA window
-    API-->>Ops: 201 DISPATCHED with ETA band
-  end`,
+    A->>D: Store SHA-256 refresh token family
+    A-->>B: 15m in-memory HS256 JWT + HttpOnly SameSite=Strict cookie`,
       },
       {
-        id: "virex-tel",
-        title: "Telemetry Event Path",
-        caption: "Asynchronous fleet telemetry decoupled through Redis Streams before persistence and WebSocket push.",
-        kind: "flowchart",
-        code: `flowchart LR
-  DEV["GPS Telemetry Ping"] --> VAL["Payload Sanity Check"]
-  VAL --> RS["Redis Streams (XADD)"]
-  RS --> WORK["Consumer Group Worker"]
-  WORK --> DB["MySQL Position History"]
-  WORK --> STOMP["STOMP Broker (/topic/fleet)"]
-  STOMP --> MAP["React + Leaflet Marker Update"]
-
-  classDef client fill:#2563EB20,stroke:#2563EB,stroke-width:1.5px;
-  classDef app fill:#7C3AED20,stroke:#7C3AED,stroke-width:1.5px;
-  classDef data fill:#D9770620,stroke:#D97706,stroke-width:1.5px;
-  classDef sec fill:#DC262620,stroke:#DC2626,stroke-width:1.5px;
-
-  class DEV,MAP client;
-  class VAL sec;
-  class RS,DB data;
-  class WORK,STOMP app;`,
+        id: "vl2-tel",
+        title: "Telemetry Event Path (Redis Streams → STOMP)",
+        caption: "End-to-end correlated telemetry pipeline persisted with HMAC audit trails and pushed to tenant-scoped dashboards.",
+        kind: "sequenceDiagram",
+        code: `sequenceDiagram
+    participant V as Vehicle / Telemetry Producer
+    participant API as Spring Boot API
+    participant RS as Redis 7 Streams
+    participant S as Consumer Service
+    participant DB as MySQL 8
+    participant WS as STOMP /topic/telemetry
+    participant UI as Role-Scoped Dashboard
+    V->>API: Telemetry event (X-Correlation-ID)
+    API->>RS: Append typed event
+    RS-->>S: Deliver stream event
+    S->>DB: Persist event + HMAC audit trail
+    S->>WS: Publish tenant-scoped update
+    WS-->>UI: Live map, KPIs & shipment status`,
       },
       {
-        id: "virex-er",
-        title: "Domain Model (ER Diagram)",
-        caption: "Core relational entities spanning inventory, orders, shipments, routes, and telemetry pings.",
+        id: "vl2-er",
+        title: "Domain ER Model",
+        caption: "Relational schema linking tenant-scoped orders, versioned shipments, warehouses, telemetry events, and immutable HMAC audits.",
         kind: "erDiagram",
         code: `erDiagram
-  INVENTORY_ITEM ||--o{ ORDER_LINE : reserves
-  ORDER ||--|{ ORDER_LINE : contains
-  ORDER ||--o| SHIPMENT : fulfills
-  SHIPMENT ||--|| ROUTE_PLAN : follows
-  SHIPMENT ||--o{ TELEMETRY_EVENT : emits
-  SHIPMENT ||--o{ ETA_ESTIMATE : predicts
+    USER ||--o{ OPERATIONAL_AUDIT_HISTORY : creates
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--o| SHIPMENT : fulfills
+    WAREHOUSE ||--o{ INVENTORY_ITEM : stores
+    VEHICLE ||--o{ SHIPMENT : assigned_to
+    LOCATION ||--o{ SHIPMENT : origin_or_destination
+    SHIPMENT ||--o{ TELEMETRY_EVENT : receives
 
-  INVENTORY_ITEM {
-    uuid id PK
-    string sku
-    string category
-    int available_qty
-    int reserved_qty
-  }
-  ORDER {
-    uuid id PK
-    string status
-    datetime created_at
-    string destination_geo
-  }
-  ORDER_LINE {
-    uuid id PK
-    uuid order_id FK
-    uuid item_id FK
-    int quantity
-  }
-  SHIPMENT {
-    uuid id PK
-    uuid order_id FK
-    string vehicle_id
-    string state
-  }
-  ROUTE_PLAN {
-    uuid id PK
-    uuid shipment_id FK
-    float distance_km
-    float baseline_mins
-    string source
-  }
-  ETA_ESTIMATE {
-    uuid id PK
-    uuid shipment_id FK
-    int p50_mins
-    int p85_mins
-    int p95_mins
-  }
-  TELEMETRY_EVENT {
-    uuid id PK
-    uuid shipment_id FK
-    float lat
-    float lng
-    datetime recorded_at
-  }`,
+    USER {
+        long id PK
+        string role
+        string email
+        boolean mfaEnabled
+        boolean mustChangePassword
+    }
+    ORDER {
+        long id PK
+        string orderRef
+        string status
+        long organizationId
+    }
+    SHIPMENT {
+        long id PK
+        string status
+        float progress
+        string trackingToken
+        int version
+    }
+    INVENTORY_ITEM {
+        long id PK
+        string sku
+        int stockLevel
+        string zone
+    }
+    VEHICLE {
+        long id PK
+        string status
+        string driver
+    }
+    LOCATION {
+        long id PK
+        string city
+        float latitude
+        float longitude
+    }
+    TELEMETRY_EVENT {
+        long id PK
+        string eventType
+        datetime occurredAt
+    }
+    OPERATIONAL_AUDIT_HISTORY {
+        long id PK
+        string action
+        string actorEmail
+        string hmacSignature
+        datetime createdAt
+    }`,
+      },
+    ],
+    commandDomains: [
+      {
+        domain: "Auth & Sessions",
+        endpoints: "/api/auth/*",
+        notes: "15m HS256 JWT (kid, jti, tokenVersion), TOTP MFA challenge, rotating SHA-256 refresh cookies, Customer-only OAuth2.",
+      },
+      {
+        domain: "Orders & Inventory",
+        endpoints: "/api/orders · /api/inventory",
+        notes: "Tenant-scoped (organizationId + ownerUserId) reservations protected by JPA @Version optimistic locking.",
+      },
+      {
+        domain: "Shipments & Tracking",
+        endpoints: "/api/shipments · /track/:trackingToken",
+        notes: "POD & RTO transitions plus 128-bit UUID zero-PII public receiver tracking route.",
+      },
+      {
+        domain: "Routing & ETA",
+        endpoints: "/api/locations · /api/routes · /api/eta/simulate",
+        notes: "OSRM road routing wrapped in Resilience4j circuit breaker + deterministic seeded Monte Carlo p50/p85/p95.",
+      },
+      {
+        domain: "Telemetry & Admin",
+        endpoints: "/api/telemetry · /api/dashboard/* · /api/admin/*",
+        notes: "Redis 7 Streams ingestion, STOMP /topic/telemetry fan-out, provisioning, master data, and immutable HMAC audit reads.",
       },
     ],
     keyDetails: {
-      title: "Security & Reliability",
+      title: "Security & Multi-Portal Engineering Controls",
       items: [
         {
-          heading: "Transactional Stock Reservation",
-          detail: "Inventory decrements and order creation execute atomically inside MySQL transactions to prevent overselling under concurrent dispatch.",
-          layer: "data",
-        },
-        {
-          heading: "OSRM Circuit Breaker",
-          detail: "Detects routing timeouts or outages and degrades cleanly to fallback distance/speed priors without halting dispatch.",
+          heading: "Stateless JWT + Refresh Family Rotation",
+          detail: "15-min in-memory HS256 JWT carries kid, jti, and tokenVersion. Refresh cookies are SHA-256 hashed HttpOnly SameSite=Strict; reuse revokes the entire token family.",
           layer: "security",
         },
         {
-          heading: "Buffered Stream Ingestion",
-          detail: "Redis Streams absorbs bursty GPS telemetry spikes before workers persist records and broadcast updates over STOMP.",
+          heading: "Privileged TOTP MFA & OAuth2 Split",
+          detail: "ADMIN and OPERATOR require TOTP MFA + recovery codes and block Google OAuth2 auto-linking. CUSTOMER OAuth2 strictly verifies email_verified == true.",
+          layer: "security",
+        },
+        {
+          heading: "Tenant Isolation (RBAC / BOLA)",
+          detail: "Every query enforces organizationId + ownerUserId scoping alongside CSRF protection, preventing cross-tenant BOLA/IDOR access.",
           layer: "application",
         },
         {
-          heading: "Probabilistic SLA Framing",
-          detail: "Exposes p50, p85, and p95 ETA percentiles so operations plan around tail delays rather than optimistic averages.",
+          heading: "Immutable HMAC Audit Ledger",
+          detail: "OperationalAuditHistory records actor, action, timestamp, and HMAC/SHA-256 signatures for tamper-evident dispatch, stock, and RTO handoffs.",
+          layer: "data",
+        },
+        {
+          heading: "Resilience4j + Seeded Monte Carlo ETA",
+          detail: "OSRM calls degrade cleanly to straight-line fallback when the breaker opens. Seeded RNG ensures reproducible p50/p85/p95 SLA windows.",
           layer: "ai",
+        },
+        {
+          heading: "Zero-PII Public Tracking",
+          detail: "/track/:trackingToken uses a 128-bit UUID token exposing status, route progress, and ETA band with zero customer names, addresses, or contact PII.",
+          layer: "client",
         },
       ],
     },
+    secondaryDetails: {
+      title: "Frontend Routes & Runtime Profiles",
+      items: [
+        {
+          heading: "Multi-Portal Routes",
+          detail: "ADMIN (provisioning, master data, audits) · OPERATOR (inventory, dispatch, POD, RTO) · CUSTOMER (catalog, orders, receipt confirm) · PUBLIC_RECEIVER (/track/:trackingToken).",
+          layer: "client",
+        },
+        {
+          heading: "Profiles: dev / test / prod",
+          detail: "dev uses H2 + local defaults for rapid iteration; test runs isolated CI suites with Flyway migrations; prod enforces MySQL 8, Redis 7, TLS Docker Compose, and Prometheus/Grafana/Loki/Tempo.",
+          layer: "external",
+        },
+      ],
+    },
+    callouts: [
+      {
+        tone: "info",
+        title: "Observability & Correlation",
+        body: "Every REST request, Redis Streams event, and audit row propagates X-Correlation-ID across Prometheus metrics, Grafana dashboards, Loki logs, and Tempo distributed traces.",
+      },
+    ],
   },
   {
     id: "voxpay",
@@ -1306,314 +1394,125 @@ export const ARCHITECTURE_PROJECTS: ArchitectureProject[] = [
     },
   },
   {
-    id: "virex-logi-v2",
+    id: "plagiarism-checker",
     number: "08",
-    title: "VIREX LOGI — Hardened Multi-Portal",
-    shortTitle: "VIREX LOGI (Hardened)",
-    subtitle: "Security-first, multi-tenant logistics operations with immutable audit trails, OAuth2 hardening, and zero-PII receiver tracking",
-    category: "Security / Multi-Tenant Logistics",
-    badge: "ZERO-PII TRACKING · TOTP MFA · HMAC AUDIT · @VERSION LOCK",
+    title: "Plagiarism Checker (LCS)",
+    shortTitle: "Plagiarism (LCS)",
+    subtitle: "JavaFX desktop forensic plagiarism detection using Longest Common Subsequence (LCS) Dynamic Programming and Sørensen–Dice similarity",
+    category: "Algorithms / Desktop",
+    badge: "JAVA 21 · JAVAFX 21 · LCS DP · OPENPDF",
     stack: [
       "Java 21",
-      "Spring Boot 3.2.5",
-      "React 19",
-      "Vite 7",
-      "Tailwind CSS 4",
-      "MySQL 8",
-      "Redis 7",
-      "Flyway",
-      "Resilience4j",
-      "OSRM",
-      "Leaflet",
-      "STOMP",
-      "Prometheus",
-      "Grafana",
-      "Loki",
-      "Tempo",
+      "JavaFX 21",
+      "Maven",
+      "Apache PDFBox 3.0.1",
+      "Apache POI 5.2.5",
+      "OpenPDF 1.3.30",
+      "JUnit 5.10.2",
     ],
-    links: [{ label: "GitHub", href: "https://github.com/skcode1/LMS" }],
+    links: [{ label: "GitHub", href: "https://github.com/skcode1" }],
     problem:
-      "Supply-chain telemetry, warehouse reservations, fleet dispatch, and receiver tracking are fragmented—and weak auth or mutable audit logs expose stock reductions, dispatches, and tenant data to tampering or BOLA/IDOR risks.",
+      "Comparing multi-format academic or technical documents (.txt, .pdf, .docx) for ordered word-level overlap without relying on cloud APIs or external SaaS checkers.",
     decision:
-      "Build a stateless, tenant-scoped (organizationId + ownerUserId) Spring Boot + React platform with 15-min HS256 JWTs (kid, jti, tokenVersion), rotating SHA-256 HttpOnly SameSite=Strict refresh cookies, mandatory TOTP MFA for ADMIN/OPERATOR, OperationalAuditHistory HMAC/SHA-256 append-only ledgers, JPA @Version optimistic locking, Resilience4j around OSRM, deterministic seeded Monte Carlo ETAs, and 128-bit UUID zero-PII public tracking (/track/:trackingToken).",
+      "Build a local-first JavaFX 21 desktop application using Apache PDFBox/POI for ingestion, stopword-aware tokenization, a full LCS Dynamic Programming matrix, Sørensen–Dice similarity scoring (2 × LCS / (|A| + |B|) × 100), sentence-level highlighting, and OpenPDF report export.",
     tradeoff:
-      "Enforcing TOTP MFA, strict RBAC/BOLA filtering, optimistic locking, and probabilistic Monte Carlo simulation adds operational overhead and compute cost, but guarantees tamper-evident handoffs and realistic SLA planning windows.",
+      "Building the full O(|A| × |B|) DP matrix uses more memory on very long documents, but enables exact matrix visualization, deterministic backtracking, and auditable forensic diffs.",
     outcome:
-      "Production-hardened multi-portal logistics platform (ADMIN, OPERATOR, CUSTOMER, PUBLIC_RECEIVER) with CI pipelines, TLS Docker Compose deployment, and full Prometheus/Grafana/Loki/Tempo observability.",
+      "Standalone desktop JAR (target/plagiarism-checker-1.0-SNAPSHOT.jar) supporting .txt, .pdf, and .docx uploads, interactive DP matrix inspection, matched sentence extraction, JUnit 5 tests, and downloadable PDF reports.",
     diagrams: [
       {
-        id: "vl2-high",
-        title: "High-Level Multi-Portal Architecture",
-        caption: "Four-portal architecture with hardened JWT/MFA boundary, Resilience4j routing, immutable HMAC audits, and full observability.",
-        kind: "flowchart",
-        code: `flowchart TB
-    subgraph CLIENT["Presentation layer — Multi-Portal"]
-      ADM["ADMIN Portal: Provisioning · Master Data · Audits"]
-      OPR["OPERATOR Portal: Inventory · Dispatch · POD · RTO"]
-      CUS["CUSTOMER Portal: Catalog · Orders · Receipt Confirm"]
-      PUB["PUBLIC_RECEIVER: /track/:trackingToken zero-PII"]
-    end
-    subgraph SEC["Security & Auth Boundary"]
-      JWT["15-min HS256 JWT + kid + jti + tokenVersion"]
-      REF["SHA-256 HttpOnly SameSite=Strict Refresh Rotation"]
-      OAUTH["Google OAuth2: CUSTOMER only · email_verified"]
-      MFA["TOTP MFA + Recovery Codes · RBAC / BOLA / CSRF"]
-    end
-    subgraph APP["Spring Boot 3.2.5 Application"]
-      GW["REST API + STOMP over SockJS"]
-      DOM["Orders · Shipments · Inventory · @Version Lock"]
-      RTE["OSRM Routing + Resilience4j Circuit Breaker"]
-      ETA["Seeded Monte Carlo ETA: p50 / p85 / p95"]
-      TEL["Telemetry Ingestion & Fan-out"]
-      AUD["Immutable OperationalAuditHistory HMAC/SHA-256"]
-    end
-    subgraph DATA["Data & Infrastructure"]
-      DB[("MySQL 8 prod / H2 dev · Flyway")]
-      RED[("Redis 7 Streams / Pub-Sub / OAuth2 JSON")]
-    end
-    OSRM["External OSRM Provider"]
-    OBS["Prometheus · Grafana · Loki · Tempo"]
-    ADM & OPR & CUS --> SEC --> GW
-    PUB --> GW
-    GW --> DOM & RTE & TEL & AUD
-    RTE --> OSRM
-    RTE --> ETA --> DOM
-    TEL --> RED --> GW
-    DOM & AUD --> DB
-    GW --> OBS
-
-    classDef client fill:#2563EB20,stroke:#2563EB,stroke-width:1.5px;
-    classDef sec fill:#DC262620,stroke:#DC2626,stroke-width:1.5px;
-    classDef app fill:#7C3AED20,stroke:#7C3AED,stroke-width:1.5px;
-    classDef ai fill:#0D948820,stroke:#0D9488,stroke-width:1.5px;
-    classDef data fill:#D9770620,stroke:#D97706,stroke-width:1.5px;
-    classDef ext fill:#52525B20,stroke:#52525B,stroke-width:1.5px;
-
-    class ADM,OPR,CUS,PUB client;
-    class JWT,REF,OAUTH,MFA sec;
-    class GW,DOM,RTE,TEL,AUD app;
-    class ETA ai;
-    class DB,RED data;
-    class OSRM,OBS ext;`,
-      },
-      {
-        id: "vl2-fsm",
-        title: "Verified Dispatch & RTO State Machine",
-        caption: "Optimistically locked fulfillment states from stock reservation through POD delivery or post-dispatch RTO reconciliation.",
+        id: "lcs-sys",
+        title: "System Architecture",
+        caption: "Local-first multi-format ingestion, tokenization, LCS DP matrix engine, visualization, and OpenPDF export.",
         kind: "flowchart",
         code: `flowchart LR
-    P["PENDING"] -->|"Reserve Stock @Version"| IT["IN_TRANSIT"]
-    IT -->|"Hub Handoff"| OFD["OUT_FOR_DELIVERY"]
-    OFD -->|"Customer Confirm / Operator POD"| DEL["DELIVERED"]
-    P -->|"Pre-dispatch Cancel"| CAN["CANCELLED"]
-    IT & OFD -->|"Post-dispatch Request"| RTOR["RTO_REQUESTED"]
-    RTOR -->|"Warehouse Stock Reconciliation"| RTOC["RTO_COMPLETED"]
+    FILES[".txt / .pdf / .docx Uploads"] --> EXTRACT["Document Extractor (PDFBox 3.0.1 / POI 5.2.5)"]
+    EXTRACT --> TOK["Tokenizer & Stopword / Punctuation Filter"]
+    TOK --> DP["LCS Dynamic Programming Matrix Engine"]
+    DP --> BACK["Backtrack Longest Ordered Subsequence"]
+    BACK --> SCORE["Sørensen–Dice Similarity: 2×LCS / (|A|+|B|) × 100"]
+    DP --> MATUI["JavaFX DP Matrix Visualization"]
+    BACK --> HILITE["Matched Sentence Highlighting"]
+    SCORE & HILITE --> PDF["PDF Report Exporter (OpenPDF 1.3.30)"]
 
     classDef client fill:#2563EB20,stroke:#2563EB,stroke-width:1.5px;
     classDef app fill:#7C3AED20,stroke:#7C3AED,stroke-width:1.5px;
     classDef ai fill:#0D948820,stroke:#0D9488,stroke-width:1.5px;
-    classDef sec fill:#DC262620,stroke:#DC2626,stroke-width:1.5px;
     classDef data fill:#D9770620,stroke:#D97706,stroke-width:1.5px;
 
-    class P client;
-    class IT,OFD app;
-    class DEL ai;
-    class CAN,RTOR sec;
-    class RTOC data;`,
+    class FILES,MATUI,HILITE client;
+    class EXTRACT,TOK,PDF app;
+    class DP,BACK,SCORE ai;`,
       },
       {
-        id: "vl2-auth",
-        title: "Auth, Token Rotation & Customer OAuth2 Flow",
-        caption: "Blocks Google OAuth2 auto-linking for privileged roles, enforces TOTP MFA for ADMIN/OPERATOR, and rotates refresh families.",
+        id: "lcs-seq",
+        title: "LCS Forensic Comparison Flow",
+        caption: "Deterministic sequence from dual document upload through DP matrix fill, backtracking, and PDF export.",
         kind: "sequenceDiagram",
         code: `sequenceDiagram
-    participant U as User (Admin/Operator/Customer)
-    participant B as React Portal
-    participant A as Spring Security / Auth
-    participant R as Redis (OAuth2 JSON / Rate Limit)
-    participant D as MySQL
-    U->>B: Login / Google OAuth2
-    B->>A: Credentials or OAuth2 callback
-    A->>R: Check rate limit & OAuth2 state
-    alt ADMIN or OPERATOR
-        A->>A: Block Google auto-link · Require TOTP MFA
-        A-->>B: MFA challenge (mustChangePassword if new)
-        B->>A: Verify TOTP code
-    else CUSTOMER (OAuth2)
-        A->>A: Require email_verified == true
-    end
-    A->>D: Store SHA-256 refresh token family
-    A-->>B: 15m in-memory HS256 JWT + HttpOnly SameSite=Strict cookie`,
-      },
-      {
-        id: "vl2-tel",
-        title: "Telemetry Event Path (Redis Streams → STOMP)",
-        caption: "End-to-end correlated telemetry pipeline persisted with HMAC audit trails and pushed to tenant-scoped dashboards.",
-        kind: "sequenceDiagram",
-        code: `sequenceDiagram
-    participant V as Vehicle / Telemetry Producer
-    participant API as Spring Boot API
-    participant RS as Redis 7 Streams
-    participant S as Consumer Service
-    participant DB as MySQL 8
-    participant WS as STOMP /topic/telemetry
-    participant UI as Role-Scoped Dashboard
-    V->>API: Telemetry event (X-Correlation-ID)
-    API->>RS: Append typed event
-    RS-->>S: Deliver stream event
-    S->>DB: Persist event + HMAC audit trail
-    S->>WS: Publish tenant-scoped update
-    WS-->>UI: Live map, KPIs & shipment status`,
-      },
-      {
-        id: "vl2-er",
-        title: "Domain ER Model",
-        caption: "Relational schema linking tenant-scoped orders, versioned shipments, warehouses, telemetry events, and immutable HMAC audits.",
-        kind: "erDiagram",
-        code: `erDiagram
-    USER ||--o{ OPERATIONAL_AUDIT_HISTORY : creates
-    CUSTOMER ||--o{ ORDER : places
-    ORDER ||--o| SHIPMENT : fulfills
-    WAREHOUSE ||--o{ INVENTORY_ITEM : stores
-    VEHICLE ||--o{ SHIPMENT : assigned_to
-    LOCATION ||--o{ SHIPMENT : origin_or_destination
-    SHIPMENT ||--o{ TELEMETRY_EVENT : receives
-
-    USER {
-        long id PK
-        string role
-        string email
-        boolean mfaEnabled
-        boolean mustChangePassword
-    }
-    ORDER {
-        long id PK
-        string orderRef
-        string status
-        long organizationId
-    }
-    SHIPMENT {
-        long id PK
-        string status
-        float progress
-        string trackingToken
-        int version
-    }
-    INVENTORY_ITEM {
-        long id PK
-        string sku
-        int stockLevel
-        string zone
-    }
-    VEHICLE {
-        long id PK
-        string status
-        string driver
-    }
-    LOCATION {
-        long id PK
-        string city
-        float latitude
-        float longitude
-    }
-    TELEMETRY_EVENT {
-        long id PK
-        string eventType
-        datetime occurredAt
-    }
-    OPERATIONAL_AUDIT_HISTORY {
-        long id PK
-        string action
-        string actorEmail
-        string hmacSignature
-        datetime createdAt
-    }`,
+    participant U as User (JavaFX GUI)
+    participant E as Extractor (PDFBox / POI)
+    participant T as Tokenizer
+    participant L as LCS DP Engine
+    participant R as OpenPDF Exporter
+    U->>E: Upload Document A & Document B
+    E-->>T: Raw extracted text
+    T->>T: Normalize, tokenize & remove stopwords
+    T->>L: Token arrays A, B
+    L->>L: Fill DP matrix & backtrack LCS
+    L-->>U: Highlighted sentences + DP matrix + % score
+    U->>R: Export Forensic Report
+    R-->>U: Generated PDF report`,
       },
     ],
-    commandDomains: [
-      {
-        domain: "Auth & Sessions",
-        endpoints: "/api/auth/*",
-        notes: "15m HS256 JWT (kid, jti, tokenVersion), TOTP MFA challenge, rotating SHA-256 refresh cookies, Customer-only OAuth2.",
-      },
-      {
-        domain: "Orders & Inventory",
-        endpoints: "/api/orders · /api/inventory",
-        notes: "Tenant-scoped (organizationId + ownerUserId) reservations protected by JPA @Version optimistic locking.",
-      },
-      {
-        domain: "Shipments & Tracking",
-        endpoints: "/api/shipments · /track/:trackingToken",
-        notes: "POD & RTO transitions plus 128-bit UUID zero-PII public receiver tracking route.",
-      },
-      {
-        domain: "Routing & ETA",
-        endpoints: "/api/locations · /api/routes · /api/eta/simulate",
-        notes: "OSRM road routing wrapped in Resilience4j circuit breaker + deterministic seeded Monte Carlo p50/p85/p95.",
-      },
-      {
-        domain: "Telemetry & Admin",
-        endpoints: "/api/telemetry · /api/dashboard/* · /api/admin/*",
-        notes: "Redis 7 Streams ingestion, STOMP /topic/telemetry fan-out, provisioning, master data, and immutable HMAC audit reads.",
-      },
-    ],
-    keyDetails: {
-      title: "Security & Multi-Portal Engineering Controls",
-      items: [
-        {
-          heading: "Stateless JWT + Refresh Family Rotation",
-          detail: "15-min in-memory HS256 JWT carries kid, jti, and tokenVersion. Refresh cookies are SHA-256 hashed HttpOnly SameSite=Strict; reuse revokes the entire token family.",
-          layer: "security",
-        },
-        {
-          heading: "Privileged TOTP MFA & OAuth2 Split",
-          detail: "ADMIN and OPERATOR require TOTP MFA + recovery codes and block Google OAuth2 auto-linking. CUSTOMER OAuth2 strictly verifies email_verified == true.",
-          layer: "security",
-        },
-        {
-          heading: "Tenant Isolation (RBAC / BOLA)",
-          detail: "Every query enforces organizationId + ownerUserId scoping alongside CSRF protection, preventing cross-tenant BOLA/IDOR access.",
-          layer: "application",
-        },
-        {
-          heading: "Immutable HMAC Audit Ledger",
-          detail: "OperationalAuditHistory records actor, action, timestamp, and HMAC/SHA-256 signatures for tamper-evident dispatch, stock, and RTO handoffs.",
-          layer: "data",
-        },
-        {
-          heading: "Resilience4j + Seeded Monte Carlo ETA",
-          detail: "OSRM calls degrade cleanly to straight-line fallback when the breaker opens. Seeded RNG ensures reproducible p50/p85/p95 SLA windows.",
-          layer: "ai",
-        },
-        {
-          heading: "Zero-PII Public Tracking",
-          detail: "/track/:trackingToken uses a 128-bit UUID token exposing status, route progress, and ETA band with zero customer names, addresses, or contact PII.",
-          layer: "client",
-        },
+    comparisonTable: {
+      title: "Maven Dependencies",
+      headers: ["Component / Plugin", "Artifact", "Version"],
+      rows: [
+        ["Runtime", "Java", "21"],
+        ["Desktop UI", "JavaFX", "21"],
+        ["Build Compiler", "Maven Compiler Plugin", "3.13.0"],
+        ["FX Runner", "JavaFX Maven Plugin", "0.0.8"],
+        ["PDF Ingestion", "Apache PDFBox", "3.0.1"],
+        ["DOCX Ingestion", "Apache POI", "5.2.5"],
+        ["PDF Export", "OpenPDF", "1.3.30"],
+        ["Unit Testing", "JUnit", "5.10.2"],
       ],
     },
     secondaryDetails: {
-      title: "Frontend Routes & Runtime Profiles",
+      title: "Build & Run Commands",
+      items: [
+        { heading: "Run GUI", detail: "mvn clean javafx:run", layer: "client" },
+        { heading: "Compile", detail: "mvn clean compile", layer: "application" },
+        { heading: "Unit Tests", detail: "mvn test", layer: "security" },
+        { heading: "Package JAR", detail: "mvn clean package -> target/plagiarism-checker-1.0-SNAPSHOT.jar", layer: "data" },
+      ],
+    },
+    keyDetails: {
+      title: "Core Engineering Details",
       items: [
         {
-          heading: "Multi-Portal Routes",
-          detail: "ADMIN (provisioning, master data, audits) · OPERATOR (inventory, dispatch, POD, RTO) · CUSTOMER (catalog, orders, receipt confirm) · PUBLIC_RECEIVER (/track/:trackingToken).",
-          layer: "client",
+          heading: "Multi-Format Ingestion",
+          detail: "Extracts clean plain text from .txt, .pdf (Apache PDFBox 3.0.1), and .docx (Apache POI 5.2.5) locally with zero network calls.",
+          layer: "application",
         },
         {
-          heading: "Profiles: dev / test / prod",
-          detail: "dev uses H2 + local defaults for rapid iteration; test runs isolated CI suites with Flyway migrations; prod enforces MySQL 8, Redis 7, TLS Docker Compose, and Prometheus/Grafana/Loki/Tempo.",
-          layer: "external",
+          heading: "Stopword-Aware Tokenization",
+          detail: "Normalizes casing, strips punctuation, and optionally filters common stopwords before constructing token arrays A and B.",
+          layer: "application",
+        },
+        {
+          heading: "Exact DP Matrix & Backtracking",
+          detail: "Builds the full O(|A| × |B|) table so users can inspect cell transitions, trace the longest ordered subsequence, and audit matched sentences.",
+          layer: "ai",
+        },
+        {
+          heading: "Sørensen–Dice Scoring",
+          detail: "Computes interpretable word-order overlap via 2 × LCS / (|A| + |B|) × 100 and exports formatted forensic reports via OpenPDF 1.3.30.",
+          layer: "data",
         },
       ],
     },
-    callouts: [
-      {
-        tone: "info",
-        title: "Observability & Correlation",
-        body: "Every REST request, Redis Streams event, and audit row propagates X-Correlation-ID across Prometheus metrics, Grafana dashboards, Loki logs, and Tempo distributed traces.",
-      },
-    ],
   },
 ];
 
@@ -1641,10 +1540,6 @@ export const ADDITIONAL_NOTEBOOK_PROJECTS = [
   {
     title: "JavaFX Setup Guide",
     detail: "Reproducible toolchain notes for JDK 24 and OpenJFX desktop development.",
-  },
-  {
-    title: "Plagiarism Checker",
-    detail: "Text similarity analyzer powered by Longest Common Subsequence (LCS) dynamic programming.",
   },
 ];
 

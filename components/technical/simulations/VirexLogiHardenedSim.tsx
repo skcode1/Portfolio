@@ -196,7 +196,7 @@ export function VirexLogiHardenedSim() {
 
   return (
     <IsometricStage
-      title="08 · VIREX LOGI (Hardened) — 4-Portal Deck & HMAC Audit Chain"
+      title="03 · VIREX LOGI — 4-Portal Deck & HMAC Audit Chain"
       subtitle="Multi-portal isometric deck over red Auth/RBAC/BOLA plane, @Version ledger, and chained HMAC blocks."
       logTitle={`Live Execution Log · ${correlationId}`}
       controls={
