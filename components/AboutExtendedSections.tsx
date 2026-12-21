@@ -218,7 +218,7 @@ export function AboutExtendedSections() {
       {/* 5. Footer CTA */}
       <section
         aria-label="Collaboration call to action"
-        className="rounded-[22px] border border-[#5A3A22]/20 bg-gradient-to-br from-[#DFD7CE]/80 via-[#EAE3D9]/75 to-[#D5C9B9]/65 p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_12px_30px_rgba(0,0,0,0.06)] dark:border-white/15 dark:from-[#1B1917] dark:via-[#151412] dark:to-[#11100F] sm:p-10"
+        className="relative rounded-[22px] border border-[#5A3A22]/20 bg-gradient-to-br from-[#DFD7CE]/80 via-[#EAE3D9]/75 to-[#D5C9B9]/65 p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_12px_30px_rgba(0,0,0,0.06)] dark:border-white/15 dark:from-[#1B1917] dark:via-[#151412] dark:to-[#11100F] sm:p-10"
       >
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[54ch]">
@@ -231,9 +231,11 @@ export function AboutExtendedSections() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              href="/contact"
+          <div className="flex shrink-0 items-center md:self-center">
+            <a
+              href={PROFILE.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
               className="sculpted-cta-pill group font-sans text-[14.5px] font-light tracking-[0.01em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
             >
               <span>Get in Touch</span>
@@ -243,18 +245,19 @@ export function AboutExtendedSections() {
               >
                 →
               </span>
-            </Link>
-            <a
-              href={PROFILE.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border-b border-[#5A3A22]/50 pb-0.5 font-mono text-xs uppercase tracking-[0.06em] text-[#5A3A22] transition-colors hover:border-[#1A1918] hover:text-[#1A1918] dark:border-[#C08B63]/60 dark:text-[#C08B63] dark:hover:border-[#F6F6F4] dark:hover:text-[#F6F6F4]"
-            >
-              <span>Resume PDF</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
+
+        <a
+          href={PROFILE.resumePath}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex w-fit items-center gap-1.5 border-b border-[#5A3A22]/50 pb-0.5 font-mono text-xs uppercase tracking-[0.06em] text-[#5A3A22] transition-colors hover:border-[#1A1918] hover:text-[#1A1918] dark:border-[#C08B63]/60 dark:text-[#C08B63] dark:hover:border-[#F6F6F4] dark:hover:text-[#F6F6F4] md:absolute md:bottom-5 md:right-8 md:mt-0"
+        >
+          <span>Resume PDF</span>
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </section>
     </div>
   );
