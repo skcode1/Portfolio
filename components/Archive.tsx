@@ -28,7 +28,7 @@ export function Archive() {
         className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
       >
         <div className="mb-8">
-          <h2 id="archive-heading" className="type-h2 text-[var(--fg)]">
+          <h2 id="archive-heading" className="section-heading text-[var(--fg)]">
             Archive &amp;{" "}
             <span className="text-[#5A3A22] dark:text-[#C89B74]">
               Utilities

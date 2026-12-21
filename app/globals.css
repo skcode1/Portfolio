@@ -181,6 +181,16 @@
   }
 }
 
+@layer components {
+  .section-heading {
+    font-family: var(--font-sans), "Inter", sans-serif;
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+}
+
 .type-display {
   font-size: clamp(3.5rem, 7.5vw, 6.25rem);
   font-weight: 800;

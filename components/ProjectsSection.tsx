@@ -45,7 +45,7 @@ export function ProjectsSection() {
           <div>
             <h2
               id="folder-index-heading"
-              className="type-h2 text-[var(--fg)]"
+              className="section-heading text-[var(--fg)]"
             >
               All{" "}
               <span className="text-[#5A3A22] dark:text-[#C89B74]">

@@ -26,7 +26,7 @@ export function About() {
             <p className="type-mono-label text-[var(--muted)]">
               Background &amp; Credentials
             </p>
-            <h2 id="about-heading" className="type-h2 mt-2 text-[var(--fg)]">
+            <h2 id="about-heading" className="section-heading mt-2 text-[var(--fg)]">
               About
             </h2>
           </div>

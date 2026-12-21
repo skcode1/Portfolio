@@ -97,7 +97,7 @@ export function ProjectsEditorialBand() {
         <motion.div {...motionProps(0)}>
           <h1
             id="projects-editorial-heading"
-            className="font-sans text-[clamp(2.25rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fg)]"
+            className="section-heading text-[var(--fg)]"
           >
             Clean architecture.{" "}
             <span className="text-[var(--accent)]">Real systems.</span>

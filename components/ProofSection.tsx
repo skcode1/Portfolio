@@ -76,7 +76,7 @@ export function ProofSection() {
       <div className="mb-8">
         <h2
           id="work-heading"
-          className="font-sans text-[clamp(2rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]"
+          className="section-heading"
         >
           <span className="text-[var(--fg)]">Clean architecture.</span>{" "}
           <span className="text-[var(--accent)]">Real systems.</span>

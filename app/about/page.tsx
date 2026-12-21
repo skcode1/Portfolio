@@ -14,7 +14,7 @@ export default function AboutPage() {
   return (
     <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <header className="mx-auto max-w-[1440px] px-[5%] pb-10 pt-10 sm:px-10 sm:pt-14 lg:px-[72px] xl:px-[96px]">
-        <h1 className="font-sans text-[clamp(2.25rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fg)]">
+        <h1 className="section-heading text-[var(--fg)]">
           About <span className="text-[var(--accent)]">Soumik Kar.</span>
         </h1>
         <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">

@@ -246,7 +246,7 @@ export function GitHubLiveActivity() {
       <div>
         <h2
           id="oss-heading"
-          className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[var(--fg)]"
+          className="section-heading text-[var(--fg)]"
         >
           GitHub &amp;{" "}
           <span className="text-[#5A3A22] dark:text-[#C89B74]">

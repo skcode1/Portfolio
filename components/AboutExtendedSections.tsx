@@ -34,7 +34,7 @@ export function AboutExtendedSections() {
         <div className="mb-8">
           <h2
             id="about-timeline-heading"
-            className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#1A1918] dark:text-[#F6F6F4]"
+            className="section-heading text-[#1A1918] dark:text-[#F6F6F4]"
           >
             Experience &amp;{" "}
             <span className="text-[#5A3A22] dark:text-[#C08B63]">
@@ -143,7 +143,7 @@ export function AboutExtendedSections() {
         <div className="mb-8">
           <h2
             id="notes-heading"
-            className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[#1A1918] dark:text-[#F6F6F4]"
+            className="section-heading text-[#1A1918] dark:text-[#F6F6F4]"
           >
             Quick{" "}
             <span className="font-amatic text-[1.22em] font-bold tracking-[0.04em] text-[#5A3A22] dark:text-[#C08B63]">

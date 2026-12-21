@@ -48,7 +48,7 @@ export function Principles() {
         <div className="mb-8">
           <h2
             id="principles-heading"
-            className="type-h2 text-[var(--fg)]"
+            className="section-heading text-[var(--fg)]"
           >
             Operating{" "}
             <span className="text-[#5A3A22] dark:text-[#C89B74]">

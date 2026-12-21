@@ -27,7 +27,7 @@ export function Experience({
           <div className="mb-10">
             <h2
               id="experience-heading"
-              className="type-h2 text-[var(--fg)]"
+              className="section-heading text-[var(--fg)]"
             >
               Exper
               <span className="text-[#5A3A22] dark:text-[#C89B74]">

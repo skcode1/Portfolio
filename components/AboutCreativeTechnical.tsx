@@ -122,7 +122,7 @@ export function AboutCreativeTechnical() {
       >
         <h2
           id="technical-heading"
-          className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
+          className="section-heading text-[var(--fg)]"
         >
           Tech<span className="text-[var(--accent)]">nical.</span>
         </h2>
@@ -136,7 +136,7 @@ export function AboutCreativeTechnical() {
       >
         <h2
           id="creative-heading"
-          className="font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-[var(--fg)]"
+          className="section-heading text-[var(--fg)]"
         >
           Crea<span className="text-[var(--accent)]">tive.</span>
         </h2>
