@@ -398,44 +398,13 @@ export function AboutMediaWidget({
                 })}
               </div>
 
-              {/* Hanging Sticker Wall Clock */}
+              {/* Borderless Amatic SC Live Time + Location */}
               <div
                 aria-label="Current time in Chennai, India (IST)"
-                className="group relative flex flex-col items-center pt-3.5"
+                className="flex items-baseline justify-center gap-2 font-amatic text-[22px] font-bold leading-none tracking-[0.06em] text-[#1A1918] tabular-nums dark:text-[#F6F6F4]"
               >
-                {/* Brass wall pin / nail */}
-                <div className="absolute top-0 z-20 h-2.5 w-2.5 rounded-full border border-[#5A3A22]/50 bg-[#C89B74] shadow-sm dark:border-black/40" />
-
-                {/* Subtle hanging string */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 120 20"
-                  className="pointer-events-none absolute top-1 z-10 h-5 w-24 text-[#5A3A22]/60 dark:text-[#C89B74]/70"
-                >
-                  <line x1="60" y1="0" x2="18" y2="20" stroke="currentColor" strokeWidth="1.25" />
-                  <line x1="60" y1="0" x2="102" y2="20" stroke="currentColor" strokeWidth="1.25" />
-                </svg>
-
-                {/* Sticker Plaque */}
-                <div className="relative w-full origin-top overflow-hidden rounded-[8px] border-[3px] border-[#F6F5F1] shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out group-hover:rotate-[1.2deg] dark:border-[#E4E4E7]">
-                  <Image
-                    alt="Wall clock plaque"
-                    className="object-cover"
-                    fill
-                    src="/images/Group 3016528.png"
-                    unoptimized
-                  />
-
-                  {/* Subtle scrim for crisp time legibility */}
-                  <div className="relative z-10 flex items-center justify-center bg-black/25 px-3 py-2 backdrop-blur-[0.5px]">
-                    <span
-                      suppressHydrationWarning
-                      className="font-mono text-[13px] font-medium tracking-[0.12em] text-[#F6F5F1] tabular-nums drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"
-                    >
-                      {chennaiTime} CHENNAI
-                    </span>
-                  </div>
-                </div>
+                <span suppressHydrationWarning>{chennaiTime}</span>
+                <span>CHENNAI</span>
               </div>
             </div>
           </div>
