@@ -16,7 +16,6 @@ interface AboutFolderItem {
   id: string;
   title: string;
   coverImage: string;
-  backColor: string;
   papers: NotebookPaper[];
 }
 
@@ -25,7 +24,6 @@ const ABOUT_FOLDERS: AboutFolderItem[] = [
     id: "soumik",
     title: "SOUMIK KAR",
     coverImage: "/images/Group 3016526.png",
-    backColor: "#C29258",
     papers: [
       {
         src: "/images/Soumik Kar Student Profile Notebook Page.png",
@@ -39,7 +37,6 @@ const ABOUT_FOLDERS: AboutFolderItem[] = [
     id: "team-projects",
     title: "TEAM PROJECTS",
     coverImage: "/images/Group 3016525.png",
-    backColor: "#B34B24",
     papers: [
       {
         src: "/images/Handwritten Notebook Project Portfolio.png",
@@ -53,7 +50,6 @@ const ABOUT_FOLDERS: AboutFolderItem[] = [
     id: "ongoing",
     title: "PACKAGES AND ONGOING",
     coverImage: "/images/Group 3016524.png",
-    backColor: "#260B05",
     papers: [
       {
         src: "/images/Ongoing AI Projects Notebook Page.png",

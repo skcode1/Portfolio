@@ -76,10 +76,6 @@ export function Stack({ hideHeading = false }: { hideHeading?: boolean }) {
               <span className="text-[var(--fg)]">Technical stack.</span>{" "}
               <span className="text-[var(--accent)]">Interactive folders.</span>
             </h2>
-
-            {/*  <p className="font-mono text-[12px] text-[var(--muted)]">
-              Click any folder to inspect skills
-            </p> */}
           </div>
         )}
 

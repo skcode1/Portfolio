@@ -4,73 +4,32 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-
-const TECHNICAL_SHEETS = [
-  {
-    id: "gig-worker-insurance",
-    index: "01",
-    title: "Weekly Income Insurance — Gig Worker Pricing Model",
-    src: "/images/Notebook Blueprints for Gig Worker Insurance.png",
-  },
-  {
-    id: "voxpay",
-    index: "02",
-    title: "VoxPay — Voice-Powered Payments Assistant",
-    src: "/images/VoxPay Voice-Powered Finance Blueprint.png",
-  },
-  {
-    id: "clarify-ai-mcp",
-    index: "03",
-    title: "Clarify-AI-MCP — Zero-Config Image Upscaler & MCP",
-    src: "/images/Clarify-AI-MCP Notebook Cheat Sheet.png",
-  },
-  {
-    id: "clarify-ai",
-    index: "04",
-    title: "Clarify-AI — Image Enhancement & Super Resolution",
-    src: "/images/Clarify-AI Notebook Product Brief.png",
-  },
-  {
-    id: "virex-logi",
-    index: "05",
-    title: "Virex Logi — Logistics Management System",
-    src: "/images/Virex Logi Technical Notebook Overview.png",
-  },
-  {
-    id: "maritime-oil-spill",
-    index: "06",
-    title: "Maritime Oil Spill Detection & AIS Attribution Pipeline",
-    src: "/images/Maritime Oil Spill Detection Blueprint.png",
-  },
-] as const;
+import { TECHNICAL_PAGES, type TechnicalPage } from "@/data/about-media";
 
 export function TechnicalFlipbook() {
   const shouldReduceMotion = useReducedMotion();
-  const [sheetIndex, setSheetIndex] = useState(0);
+  const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [zoomLevel, setZoomLevel] = useState<1 | 1.5 | 2>(1);
-  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(
-    null
-  );
+  const [lightbox, setLightbox] = useState<TechnicalPage | null>(null);
 
-  const openLightbox = (src: string, title: string) => {
+  const openLightbox = (page: TechnicalPage) => {
     setZoomLevel(1);
-    setLightbox({ src, title });
+    setLightbox(page);
   };
 
-  const prevSheet = () => {
+  const prevPage = () => {
     setDirection(-1);
-    setSheetIndex(
-      (i) => (i - 1 + TECHNICAL_SHEETS.length) % TECHNICAL_SHEETS.length
+    setPageIndex(
+      (i) => (i - 1 + TECHNICAL_PAGES.length) % TECHNICAL_PAGES.length
     );
   };
 
-  const nextSheet = () => {
+  const nextPage = () => {
     setDirection(1);
-    setSheetIndex((i) => (i + 1) % TECHNICAL_SHEETS.length);
+    setPageIndex((i) => (i + 1) % TECHNICAL_PAGES.length);
   };
 
-  // Keyboard navigation
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (lightbox) {
@@ -79,11 +38,11 @@ export function TechnicalFlipbook() {
       }
       if (e.key === "ArrowRight") {
         setDirection(1);
-        setSheetIndex((i) => (i + 1) % TECHNICAL_SHEETS.length);
+        setPageIndex((i) => (i + 1) % TECHNICAL_PAGES.length);
       } else if (e.key === "ArrowLeft") {
         setDirection(-1);
-        setSheetIndex(
-          (i) => (i - 1 + TECHNICAL_SHEETS.length) % TECHNICAL_SHEETS.length
+        setPageIndex(
+          (i) => (i - 1 + TECHNICAL_PAGES.length) % TECHNICAL_PAGES.length
         );
       }
     };
@@ -91,7 +50,6 @@ export function TechnicalFlipbook() {
     return () => window.removeEventListener("keydown", onKey);
   }, [lightbox]);
 
-  // Body scroll lock while zoom lightbox is open
   useEffect(() => {
     if (!lightbox) return;
     const prevOverflow = document.body.style.overflow;
@@ -101,40 +59,38 @@ export function TechnicalFlipbook() {
     };
   }, [lightbox]);
 
-  const activeSheet = TECHNICAL_SHEETS[sheetIndex];
+  const activePage = TECHNICAL_PAGES[pageIndex];
+  const totalLabel = String(TECHNICAL_PAGES.length).padStart(2, "0");
 
   return (
     <div className="flex flex-col gap-5 bg-transparent">
-      {/* Clean Minimal Header Row directly on background */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#5A3A22] dark:text-[#C89B74]">
-          {activeSheet.index} /{" "}
-          {String(TECHNICAL_SHEETS.length).padStart(2, "0")} ·{" "}
-          {activeSheet.title}
+          {activePage.index} / {totalLabel} · {activePage.title} —{" "}
+          {activePage.pageLabel}
         </p>
 
-        {/* Minimal < / > + Zoom controls directly on background */}
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => openLightbox(activeSheet.src, activeSheet.title)}
-            aria-label="Zoom technical sheet"
+            onClick={() => openLightbox(activePage)}
+            aria-label="Zoom technical page"
             className="p-1 text-[var(--fg)]/70 transition-colors hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <Maximize2 className="h-4 w-4" strokeWidth={1.75} />
           </button>
           <button
             type="button"
-            onClick={prevSheet}
-            aria-label="Previous technical sheet"
+            onClick={prevPage}
+            aria-label="Previous technical page"
             className="p-1 text-[var(--fg)]/70 transition-colors hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
           </button>
           <button
             type="button"
-            onClick={nextSheet}
-            aria-label="Next technical sheet"
+            onClick={nextPage}
+            aria-label="Next technical page"
             className="p-1 text-[var(--fg)]/70 transition-colors hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
@@ -142,57 +98,64 @@ export function TechnicalFlipbook() {
         </div>
       </div>
 
-      {/* Direct-on-background asset display (no extra card, no spiral spine, no border/shadow) */}
-      <div className="relative w-full overflow-hidden border-0 bg-transparent p-0 shadow-none">
+      {/* Single-page crop: each 1536×1024 source holds two exact 768×1024 (3:4) pages */}
+      <div className="relative mx-auto w-full max-w-[780px] overflow-hidden border-0 bg-transparent p-0 shadow-none">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
-            key={activeSheet.id}
+            key={activePage.id}
             custom={direction}
             initial={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * 18 }
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: direction * 14 }
             }
             animate={{ opacity: 1, x: 0 }}
             exit={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * -18 }
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: direction * -14 }
             }
             transition={{
-              duration: shouldReduceMotion ? 0.15 : 0.3,
+              duration: shouldReduceMotion ? 0.15 : 0.25,
               ease: [0.22, 1, 0.36, 1],
             }}
-            onClick={() => openLightbox(activeSheet.src, activeSheet.title)}
+            onClick={() => openLightbox(activePage)}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                openLightbox(activeSheet.src, activeSheet.title);
+                openLightbox(activePage);
               }
             }}
-            aria-label={`Expand ${activeSheet.title}`}
-            className="relative aspect-[3/2] w-full cursor-zoom-in bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            aria-label={`Expand ${activePage.title} — ${activePage.pageLabel}`}
+            className="relative aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <Image
-              src={activeSheet.src}
-              alt={activeSheet.title}
+              src={activePage.src}
+              alt={`${activePage.title} — ${activePage.pageLabel}`}
               fill
               priority
               quality={100}
               unoptimized
-              sizes="(max-width: 1440px) 92vw, 1248px"
-              className="object-contain"
+              sizes="(max-width: 780px) 92vw, 780px"
+              className={
+                activePage.side === "left"
+                  ? "object-cover object-left"
+                  : "object-cover object-right"
+              }
             />
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* Full-Screen Zoom Lightbox with 1x / 1.5x / 2x Controls */}
       <AnimatePresence>
         {lightbox && (
           <motion.div
-            key="technical-sheet-lightbox"
+            key="technical-page-lightbox"
             role="dialog"
             aria-modal="true"
-            aria-label={lightbox.title}
+            aria-label={`${lightbox.title} — ${lightbox.pageLabel}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -214,7 +177,7 @@ export function TechnicalFlipbook() {
               }
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[92dvh] w-full max-w-[1320px] overflow-auto rounded-[16px] bg-white p-2 shadow-2xl"
+              className="relative max-h-[92dvh] w-full max-w-[920px] overflow-auto rounded-[16px] bg-white p-2 shadow-2xl"
             >
               <div className="sticky inset-x-0 top-0 z-10 flex items-center justify-between gap-2 pb-1">
                 <div
@@ -250,17 +213,21 @@ export function TechnicalFlipbook() {
               </div>
 
               <div
-                className="mt-1 origin-top-left transition-[width] duration-200"
+                className="relative mt-1 aspect-[3/4] origin-top-left overflow-hidden rounded-[10px] transition-[width] duration-200"
                 style={{ width: `${zoomLevel * 100}%` }}
               >
                 <Image
                   src={lightbox.src}
-                  alt={lightbox.title}
-                  width={2400}
-                  height={1600}
+                  alt={`${lightbox.title} — ${lightbox.pageLabel}`}
+                  fill
                   quality={100}
                   unoptimized
-                  className="h-auto w-full rounded-[10px]"
+                  sizes="100vw"
+                  className={
+                    lightbox.side === "left"
+                      ? "object-cover object-left"
+                      : "object-cover object-right"
+                  }
                 />
               </div>
             </motion.div>

@@ -5,85 +5,13 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { TechnicalFlipbook } from "@/components/TechnicalFlipbook";
-
-export const CREATIVE_POSTERS = [
-  {
-    src: "/images/Instagram story - 26.png",
-    title: "Eid Al-Fitr",
-  },
-  {
-    src: "/images/Instagram post - 95.png",
-    title: "World Humanitarian Day",
-  },
-  {
-    src: "/images/Group 3016373.png",
-    title: "World Music Day",
-  },
-  {
-    src: "/images/Instagram post - 98.png",
-    title: "World Humanitarian Day — Heroes",
-  },
-  {
-    src: "/images/Instagram story - 40.png",
-    title: "World Intellectual Property Day",
-  },
-  {
-    src: "/images/Group 3016499.png",
-    title: "World No Tobacco Day",
-  },
-  {
-    src: "/images/Instagram story - 34.png",
-    title: "Instagram Story Poster 34",
-  },
-  {
-    src: "/images/Instagram story - 35.png",
-    title: "Happy Vishu 2026",
-  },
-  {
-    src: "/images/Instagram story - 27(1).png",
-    title: "Eid Mubarak",
-  },
-  {
-    src: "/images/Instagram story - 47.png",
-    title: "International Chess Day",
-  },
-] as const;
-
-const INFILTRIX_GRID_SRC = "/images/Group 3016501.png";
-const VASTOS_BOARD_SRC = "/images/Group 3016500.png";
-
-const INFILTRIX_SLIDES = [
-  {
-    src: "/images/Instagram post - 164.jpg",
-    title: "Your Security Should Remember",
-  },
-  {
-    src: "/images/Instagram post - 165.png",
-    title: "Threats Don't Stop",
-  },
-  {
-    src: "/images/Instagram post - 166.png",
-    title: "Detection Isn't Enough",
-  },
-  {
-    src: "/images/Instagram post - 167.png",
-    title: "Meet Infiltrix",
-  },
-  {
-    src: "/images/Instagram post - 168.png",
-    title: "Detect. Understand. Respond. Remember.",
-  },
-  {
-    src: "/images/Instagram post - 169.png",
-    title: "The Security That Detects & Explains",
-  },
-] as const;
-
-const INFILTRIX_SLOT2_SLIDES = [
-  "/images/Instagram post - 171.png",
-  "/images/Instagram post - 173.png",
-  "/images/Instagram post - 174.png",
-] as const;
+import {
+  CREATIVE_POSTERS,
+  INFILTRIX_GRID_SRC,
+  INFILTRIX_SLIDES,
+  INFILTRIX_SLOT2_SLIDES,
+  VASTOS_BOARD_SRC,
+} from "@/data/about-media";
 
 export function AboutCreativeTechnical() {
   const shouldReduceMotion = useReducedMotion();

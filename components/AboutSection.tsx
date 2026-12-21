@@ -6,45 +6,15 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AboutMediaWidget } from "@/components/AboutMediaWidget";
 import { AboutFolders } from "@/components/AboutFolders";
-import { CREATIVE_POSTERS } from "@/components/AboutCreativeTechnical";
+import {
+  CREATIVE_POSTERS,
+  INFILTRIX_GRID_SRC,
+  INFILTRIX_SLIDES,
+  INFILTRIX_SLOT2_SLIDES,
+  VASTOS_BOARD_SRC,
+} from "@/data/about-media";
 
 export type ShowcaseId = "vastos" | "infiltrix" | "figma" | null;
-
-const INFILTRIX_SLIDES = [
-  {
-    src: "/images/Instagram post - 164.jpg",
-    title: "Your Security Should Remember",
-  },
-  {
-    src: "/images/Instagram post - 165.png",
-    title: "Threats Don't Stop",
-  },
-  {
-    src: "/images/Instagram post - 166.png",
-    title: "Detection Isn't Enough",
-  },
-  {
-    src: "/images/Instagram post - 167.png",
-    title: "Meet Infiltrix",
-  },
-  {
-    src: "/images/Instagram post - 168.png",
-    title: "Detect. Understand. Respond. Remember.",
-  },
-  {
-    src: "/images/Instagram post - 169.png",
-    title: "The Security That Detects & Explains",
-  },
-] as const;
-
-const INFILTRIX_SLOT2_SLIDES = [
-  "/images/Instagram post - 171.png",
-  "/images/Instagram post - 173.png",
-  "/images/Instagram post - 174.png",
-] as const;
-
-const VASTOS_SHOWCASE_SRC = "/images/Group 3016500.png";
-const INFILTRIX_OVERVIEW_SRC = "/images/Group 3016501.png";
 
 export function AboutSection({
   showHeading = true,
@@ -207,7 +177,7 @@ export function AboutSection({
                 {activeShowcase === "vastos" && (
                   <div className="relative h-full w-full overflow-hidden rounded-[12px] bg-white">
                     <Image
-                      src={VASTOS_SHOWCASE_SRC}
+                      src={VASTOS_BOARD_SRC}
                       alt="Vastos Brand Board and Instagram Carousels"
                       fill
                       priority
@@ -223,7 +193,7 @@ export function AboutSection({
                     {/* Locked to Group 3016501.png native aspect (3802×3495) so Slot 1 stays pixel-aligned at every viewport */}
                     <div className="relative aspect-[3802/3495] h-full max-w-full">
                       <Image
-                        src={INFILTRIX_OVERVIEW_SRC}
+                        src={INFILTRIX_GRID_SRC}
                         alt="Infiltrix Overview Grid"
                         fill
                         priority
