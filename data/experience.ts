@@ -63,7 +63,7 @@ export const EXPERIENCE: ExperienceRole[] = [
     role: "Member, Research and Development Team",
     organization: "Sketch Club",
     description:
-      "Researched and built early-stage prototypes to turn concepts into validated products.",
+      "Researched and built 2 early-stage prototypes to turn concepts into validated products.",
     source: "Verified experience record — Sketch Club",
   },
   {

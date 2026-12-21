@@ -56,7 +56,7 @@ export const PROFILE = {
   aboutNarrative:
     "I am a Computer Science undergraduate at SRMIST Ramapuram with a 9.94 CGPA. I like problems where a heavy idea has to fit in a small, dependable package: an inference library under 50 MB, an insurance model priced from a Markov chain, a database interface that refuses unsafe queries. Outside the code I mentor open-source contributors, co-run the design side of a GeeksforGeeks chapter, and teach peers Figma and Canva.",
   email: "ksoumik029@gmail.com",
-  resumePath: "/Soumik_Kar_Resume.pdf",
+  resumePath: "/1_pager(without%20summary).pdf",
   installCommand: "pip install clarify-ai",
   mcpInstallCommand: "pip install clarify-ai-mcp",
   links: {

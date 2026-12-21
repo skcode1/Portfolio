@@ -97,6 +97,30 @@ const SOCIALS = [
 
 const TRACKS: TrackItem[] = [
   {
+    id: "infiltrix",
+    title: "Infiltrix",
+    subtitle: "DESIGN BASE",
+    type: "link",
+    durationSec: 165,
+    disc: "/images/Infiltrix Cybersecurity Disc 1.png",
+  },
+  {
+    id: "figma",
+    title: "Figma",
+    subtitle: "SOUMIK",
+    type: "link",
+    durationSec: 210,
+    disc: "/images/Iridescent Figma-Inspired Design CD 1.png",
+  },
+  {
+    id: "vastos",
+    title: "Vastos",
+    subtitle: "INSTAGRAM CAROUSEL",
+    type: "link",
+    durationSec: 150,
+    disc: "/images/VASTOS Technology Disc Design 1.png",
+  },
+  {
     id: "dastan",
     title: "Dastan",
     subtitle: "SOUMIK",
@@ -113,30 +137,6 @@ const TRACKS: TrackItem[] = [
     durationSec: 195,
     disc: "/images/Nautical Journey CD Artwork 1.png",
     url: "https://youtu.be/wifuE4pd2-Q?si=1imolf37vKX6O7-f",
-  },
-  {
-    id: "vastos",
-    title: "Vastos",
-    subtitle: "INSTAGRAM CAROUSEL",
-    type: "link",
-    durationSec: 150,
-    disc: "/images/VASTOS Technology Disc Design 1.png",
-  },
-  {
-    id: "infiltrix",
-    title: "Infiltrix",
-    subtitle: "DESIGN BASE",
-    type: "link",
-    durationSec: 165,
-    disc: "/images/Infiltrix Cybersecurity Disc 1.png",
-  },
-  {
-    id: "figma",
-    title: "Figma",
-    subtitle: "SOUMIK",
-    type: "link",
-    durationSec: 210,
-    disc: "/images/Iridescent Figma-Inspired Design CD 1.png",
   },
 ];
 

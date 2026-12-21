@@ -223,7 +223,7 @@ export function CommandPalette() {
         id: "open-resume",
         group: "Open",
         label: "Resume (PDF)",
-        hint: "Soumik_Kar_Resume.pdf",
+        hint: "1_pager(without summary).pdf",
         shortcut: "O R",
         keywords: "open resume pdf cv download",
         action: () => openExternal(PROFILE.resumePath),
