@@ -83,7 +83,7 @@ export function AboutSection({
     const timer = setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % INFILTRIX_SLIDES.length);
       setInfiltrixSlot2Slide(
-        (prev) => (prev + 1) % INFILTRIX_SLOT2_SLIDES.length
+        (prev) => (prev + 1) % INFILTRIX_SLOT2_SLIDES.length,
       );
     }, 1800);
     return () => clearInterval(timer);
@@ -141,6 +141,7 @@ export function AboutSection({
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
         {/* Left Column: Bio Asset directly on background (no extra outer box/frame) */}
         <div className="relative lg:col-span-8">
+          {/* Light Mode — keep existing Group 20.png unchanged */}
           <Image
             src="/images/Group 20.png"
             alt="Soumik Kar sketch portrait and bio — Chennai, Tamil Nadu, India"
@@ -149,7 +150,19 @@ export function AboutSection({
             priority
             unoptimized
             sizes="(max-width: 1024px) 100vw, 66vw"
-            className="block h-auto w-full rounded-[14px] object-contain"
+            className="block h-auto w-full rounded-[14px] object-contain dark:hidden"
+          />
+
+          {/* Dark Mode — Group 3016527.png with crisp white CHENNAI, TAMILNADU, INDIA */}
+          <Image
+            src="/images/Group 3016527.png"
+            alt="Soumik Kar sketch portrait and bio — Chennai, Tamil Nadu, India"
+            width={850}
+            height={512}
+            priority
+            unoptimized
+            sizes="(max-width: 1024px) 100vw, 66vw"
+            className="hidden h-auto w-full rounded-[14px] object-contain dark:block"
           />
 
           {/* Clean Large Left-Side Pop-Out Over Bio Card (Right Music Player Stays 100% Untouched) */}
