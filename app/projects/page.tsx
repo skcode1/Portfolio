@@ -7,7 +7,7 @@ import { Archive } from "@/components/Archive";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected work and systems built by Soumik Kar: Clarify-AI, Maritime Oil Spill Detection, EquiScale, NLDB Engine, Enterprise Logistics Platform, and NXTGEN'26.",
+    "Selected work and systems built by Soumik Kar: Clarify-AI, Clarify-AI MCP, VIREX LOGI, VoxPay, EquiScale, NLDB Engine, Maritime Oil Spill Detection, and VIREX LOGI Hardened Multi-Portal.",
 };
 
 export default function ProjectsPage() {

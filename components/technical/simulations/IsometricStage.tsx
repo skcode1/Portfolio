@@ -1,23 +1,8 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  Layers,
-  Pause,
-  Play,
-  RotateCcw,
-  StepForward,
-  ZoomIn,
-  ZoomOut,
-  Compass,
-} from "lucide-react";
+import { type ReactNode } from "react";
+import { motion } from "framer-motion";
+import { Pause, Play, RotateCcw, StepForward } from "lucide-react";
 import {
   LAYER_MAP,
   type ArchitectureLayerId,
@@ -52,18 +37,6 @@ export interface IsoLogEntry {
   status: "ok" | "warn" | "error" | "info";
   detail: string;
   timestamp?: string;
-}
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  return isMobile;
 }
 
 interface IsometricStageProps {
@@ -111,48 +84,12 @@ export function IsometricStage({
   inspectedItem,
   logs,
   logTitle = "Live Execution Log",
-  stageHeightClass = "min-h-[340px] sm:min-h-[380px]",
   children,
 }: IsometricStageProps) {
-  const prefersReduced = useReducedMotion() ?? false;
-  const isMobile = useIsMobile();
-  const [exploded, setExploded] = useState(false);
-  const [zoom, setZoom] = useState(1);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const flat = isMobile || prefersReduced;
-
-  const handleMouseMove = useCallback(
-    (e: MouseEvent<HTMLDivElement>) => {
-      if (flat) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      setTilt({ rx: -ny * 7, ry: nx * 9 });
-    },
-    [flat]
-  );
-
-  const resetCamera = useCallback(() => {
-    setZoom(1);
-    setTilt({ rx: 0, ry: 0 });
-  }, []);
-
-  const zOffset = useCallback(
-    (base: number) => {
-      if (flat) return 0;
-      return exploded ? base * 1.95 : base;
-    },
-    [exploded, flat]
-  );
-
-  const baseRotateX = flat ? 0 : 48 + tilt.rx;
-  const baseRotateZ = flat ? 0 : -16 + tilt.ry;
-
   return (
-    <div className="flex flex-col gap-4 rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
+    <div className="flex flex-col gap-4 rounded-[14px] border border-[#5A3A22]/15 bg-[#F6F5F1] p-4 dark:border-white/10 dark:bg-[#121215] sm:p-5">
       {/* Header & Transport Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#5A3A22]/15 pb-3 dark:border-white/10">
         <div>
           <h4 className="font-sans text-sm font-semibold text-[var(--fg)]">
             {title}
@@ -218,7 +155,7 @@ export function IsometricStage({
 
       {/* Domain Controls */}
       {controls && (
-        <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[#5A3A22]/15 bg-[#ECEBE6] px-3.5 py-2.5 dark:border-white/10 dark:bg-[#09090B]">
           {controls}
         </div>
       )}
@@ -232,84 +169,19 @@ export function IsometricStage({
         </div>
       )}
 
-      {/* Isometric 3D Stage + Camera Bar */}
-      <div className="relative overflow-hidden rounded-[12px] border border-[var(--line)] bg-[#ECEBE6] dark:bg-[#09090B]">
-        {/* Top-Right Camera Toolbar */}
-        <div className="absolute right-2.5 top-2.5 z-20 flex items-center gap-1 rounded-[8px] border border-[var(--line-strong)] bg-[var(--surface)]/90 p-1 backdrop-blur-sm">
-          <button
-            type="button"
-            onClick={() => setExploded((v) => !v)}
-            aria-pressed={exploded}
-            title="Explode architectural layers"
-            className={`inline-flex items-center gap-1 rounded-[5px] px-2 py-1 font-mono text-[10px] transition-colors ${
-              exploded
-                ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                : "text-[var(--fg)] hover:bg-[var(--surface-hover)]"
-            }`}
-          >
-            <Layers className="h-3 w-3" />
-            <span className="hidden sm:inline">{exploded ? "Collapse" : "Explode"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.1).toFixed(2))))}
-            aria-label="Zoom out"
-            className="rounded-[5px] p-1 text-[var(--fg)] hover:bg-[var(--surface-hover)]"
-          >
-            <ZoomOut className="h-3 w-3" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.min(1.2, Number((z + 0.1).toFixed(2))))}
-            aria-label="Zoom in"
-            className="rounded-[5px] p-1 text-[var(--fg)] hover:bg-[var(--surface-hover)]"
-          >
-            <ZoomIn className="h-3 w-3" />
-          </button>
-          <button
-            type="button"
-            onClick={resetCamera}
-            aria-label="Reset camera angle"
-            title="Reset angle"
-            className="rounded-[5px] p-1 text-[var(--fg)] hover:bg-[var(--surface-hover)]"
-          >
-            <Compass className="h-3 w-3" />
-          </button>
+      {/* Clean Flat 2D Interactive Canvas */}
+      <div className="overflow-hidden rounded-[12px] border border-[#5A3A22]/15 bg-[#ECEBE6] dark:border-white/10 dark:bg-[#09090B]">
+        <div className="grid gap-4 p-5 sm:p-6">
+          {children({
+            exploded: false,
+            reducedMotion: false,
+            isMobile: false,
+            zOffset: () => 0,
+          })}
         </div>
 
-        {/* Subtle Isometric Grid Backdrop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.22]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(90,58,34,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(90,58,34,0.14) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-          }}
-        />
-
-        {/* Perspective Wrapper */}
-        <div
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-          className={`relative flex w-full items-center justify-center overflow-hidden p-4 pt-12 sm:p-6 ${stageHeightClass}`}
-          style={{ perspective: flat ? "none" : "1150px" }}
-        >
-          <div
-            className="relative w-full max-w-[660px] transition-transform duration-200 ease-out"
-            style={{
-              transformStyle: flat ? "flat" : "preserve-3d",
-              transform: flat
-                ? `scale(${Math.min(zoom, 1)})`
-                : `scale(${zoom}) rotateX(${baseRotateX}deg) rotateZ(${baseRotateZ}deg)`,
-            }}
-          >
-            {children({ exploded, reducedMotion: prefersReduced, isMobile, zOffset })}
-          </div>
-        </div>
-
-        {/* Floating Inspector Dock */}
-        <div className="relative z-20 border-t border-[var(--line)] bg-[#F6F5F1]/95 px-3.5 py-2.5 backdrop-blur-sm dark:bg-[#121215]/95">
+        {/* Clean Inspector Dock */}
+        <div className="border-t border-[#5A3A22]/15 bg-[#F6F5F1] px-4 py-3 dark:border-white/10 dark:bg-[#121215]">
           {inspectedItem ? (
             <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <div className="min-w-0 flex-1">
@@ -334,7 +206,7 @@ export function IsometricStage({
                   {inspectedItem.payload}
                 </p>
               </div>
-              <div className="shrink-0 text-left sm:max-w-[260px] sm:text-right">
+              <div className="shrink-0 text-left sm:max-w-[280px] sm:text-right">
                 <div className="font-mono text-[10px] text-[#0D9488] dark:text-[#2DD4BF]">
                   {inspectedItem.stateChange}
                 </div>
@@ -345,15 +217,15 @@ export function IsometricStage({
             </div>
           ) : (
             <p className="font-mono text-[10.5px] text-[var(--muted)]">
-              Hover or click any 3D layer node to inspect its live payload, latency, state transition, and engineering invariant.
+              Hover or click any layer node to inspect its live payload, latency, state transition, and engineering invariant.
             </p>
           )}
         </div>
       </div>
 
       {/* Live Execution Log */}
-      <div className="overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--bg)]">
-        <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-1.5">
+      <div className="overflow-hidden rounded-[10px] border border-[#5A3A22]/15 bg-[#ECEBE6] dark:border-white/10 dark:bg-[#09090B]">
+        <div className="flex items-center justify-between border-b border-[#5A3A22]/15 px-3 py-1.5 dark:border-white/10">
           <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
             {logTitle}
           </span>
@@ -364,7 +236,7 @@ export function IsometricStage({
         <div className="max-h-[150px] overflow-y-auto px-3 py-2 font-mono text-[11px] leading-relaxed">
           {logs.length === 0 ? (
             <p className="text-[var(--muted)]">
-              Press Play or Step to animate packets across the 3D stage.
+              Press Play or Step to run this pipeline simulation.
             </p>
           ) : (
             <ul className="flex flex-col gap-1">
@@ -412,12 +284,11 @@ export function IsometricStage({
   );
 }
 
-/** Reusable 3D Architectural Slab */
+/** Clean Flat 2D Architecture Node Slab */
 export function IsoSlab({
   label,
   sublabel,
   layer,
-  z = 0,
   active = false,
   tone,
   onInspect,
@@ -435,14 +306,8 @@ export function IsoSlab({
   children?: ReactNode;
 }) {
   const token = LAYER_MAP[layer];
-  const borderColor =
-    tone === "error"
-      ? "#DC2626"
-      : tone === "warn"
-        ? "#D97706"
-        : active
-          ? token.light
-          : "var(--line-strong)";
+  const barColor =
+    tone === "error" ? "#DC2626" : tone === "warn" ? "#D97706" : token.light;
 
   return (
     <div
@@ -460,34 +325,42 @@ export function IsoSlab({
             }
           : undefined
       }
-      className={`rounded-[10px] border bg-[#F6F5F1]/95 px-3 py-2.5 transition-all duration-300 dark:bg-[#121215]/95 ${
-        onInspect ? "cursor-pointer" : ""
-      } ${className}`}
+      className={`rounded-[10px] border border-[#5A3A22]/15 border-l-[3px] bg-[#F6F5F1] px-3.5 py-3 transition-all duration-200 dark:border-white/10 dark:bg-[#121215] ${
+        active
+          ? "ring-1 ring-[#5A3A22] dark:ring-[#C89B74]"
+          : "hover:border-[#5A3A22]/35 dark:hover:border-white/25"
+      } ${onInspect ? "cursor-pointer" : ""} ${className}`}
       style={{
-        transform: `translateZ(${z}px)`,
-        borderColor,
-        boxShadow: active
-          ? `0 0 0 1px ${borderColor}, 0 12px 26px rgba(0,0,0,0.18)`
-          : "0 6px 14px rgba(0,0,0,0.12)",
+        borderLeftColor: barColor,
       }}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <span
             className="h-2 w-2 shrink-0 rounded-full"
-            style={{ backgroundColor: tone === "error" ? "#DC2626" : tone === "warn" ? "#D97706" : token.light }}
+            style={{ backgroundColor: barColor }}
           />
           <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[var(--muted)]">
             {token.shortLabel}
           </span>
         </div>
         {sublabel && (
-          <span className="font-mono text-[9.5px] text-[#5A3A22] dark:text-[#C89B74]">
+          <span
+            className={`rounded-[4px] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] ${
+              tone === "error"
+                ? "bg-[#DC2626]/12 text-[#DC2626] dark:text-[#F87171]"
+                : tone === "warn"
+                  ? "bg-[#D97706]/12 text-[#D97706] dark:text-[#FBBF24]"
+                  : active
+                    ? "bg-[#5A3A22]/12 text-[#5A3A22] dark:bg-[#C89B74]/18 dark:text-[#C89B74]"
+                    : "bg-[var(--surface-2)] text-[var(--muted)]"
+            }`}
+          >
             {sublabel}
           </span>
         )}
       </div>
-      <div className="mt-0.5 font-sans text-xs font-semibold text-[var(--fg)]">
+      <div className="mt-1 font-sans text-[13px] font-semibold leading-snug text-[var(--fg)]">
         {label}
       </div>
       {children}

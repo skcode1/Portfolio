@@ -355,8 +355,8 @@
 }
 
 /* =========================================================
-   LIGHT MODE — Warm Ember Spectrum (Lightest 01 → Darkest 06)
-   Palette: #FFF1DC, #FFC27A, #F78B3D, #E2541F, #9A2E10, #3D1308
+   LIGHT MODE — Warm Ember Spectrum (Lightest 01 → Darkest 08)
+   01–03 untouched; 04–08 distinct orange → brown ramp
    ========================================================= */
 :root [data-folder="01"],
 [data-theme="light"] [data-folder="01"] {
@@ -381,23 +381,37 @@
 
 :root [data-folder="04"],
 [data-theme="light"] [data-folder="04"] {
-  --folder-from: #F06D3A;
-  --folder-mid: #E2541F;
-  --folder-to: #BD3E11;
+  --folder-from: #E8743B;
+  --folder-mid: #D95F26;
+  --folder-to: #B84A1A;
 }
 
 :root [data-folder="05"],
 [data-theme="light"] [data-folder="05"] {
-  --folder-from: #BA3E1A;
-  --folder-mid: #9A2E10;
-  --folder-to: #731F08;
+  --folder-from: #CF5C34;
+  --folder-mid: #B84A24;
+  --folder-to: #933616;
 }
 
 :root [data-folder="06"],
 [data-theme="light"] [data-folder="06"] {
-  --folder-from: #5E2110;
-  --folder-mid: #3D1308;
-  --folder-to: #240903;
+  --folder-from: #A64A2B;
+  --folder-mid: #8F3A1E;
+  --folder-to: #6F2A14;
+}
+
+:root [data-folder="07"],
+[data-theme="light"] [data-folder="07"] {
+  --folder-from: #7F381E;
+  --folder-mid: #692B16;
+  --folder-to: #4D1E0E;
+}
+
+:root [data-folder="08"],
+[data-theme="light"] [data-folder="08"] {
+  --folder-from: #592919;
+  --folder-mid: #431E12;
+  --folder-to: #2B1209;
 }
 
 .folder-gradient-cover {

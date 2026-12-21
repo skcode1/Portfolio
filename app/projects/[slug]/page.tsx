@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FLAGSHIP_PROJECTS } from "@/data/projects";
+import { ARCHITECTURE_PROJECTS } from "@/data/architecturePortfolio";
 import { PROFILE } from "@/data/profile";
-import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { CopyButton } from "@/components/CopyButton";
+import { ProjectDetailTabs } from "@/components/ProjectDetailTabs";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -19,7 +20,6 @@ const PROJECT_BANNER_CONTRAST: Record<
     subtitle: string;
     eyebrow: string;
     dot: string;
-    accentColor: string;
     badge: string;
     button: string;
     emblem: string;
@@ -35,7 +35,6 @@ const PROJECT_BANNER_CONTRAST: Record<
     subtitle: "text-[#3D3126]",
     eyebrow: "text-[#5C4633]",
     dot: "bg-[#B45309]",
-    accentColor: "#D97706",
     badge: "border-[#14110F]/15 bg-[#14110F]/[0.06] text-[#2D221A]",
     button:
       "border-[#14110F]/20 bg-white/80 text-[#14110F] hover:bg-white hover:border-[#14110F]/40",
@@ -44,14 +43,13 @@ const PROJECT_BANNER_CONTRAST: Record<
     commandBox: "border-[#14110F]/15 bg-[#14110F] text-[#FBF5EC]",
     divider: "border-[#14110F]/12",
   },
-  // 02 Maritime Oil Spill Detection (Warm amber → crisp dark ink)
-  "maritime-oil-spill": {
+  // 02 Clarify-AI MCP (Warm amber → crisp dark ink)
+  "clarify-ai-mcp": {
     isLight: true,
     title: "text-[#14110F]",
     subtitle: "text-[#382714]",
     eyebrow: "text-[#4D3418]",
     dot: "bg-[#7C2D12]",
-    accentColor: "#C26D1F",
     badge: "border-[#14110F]/15 bg-[#14110F]/[0.07] text-[#2A1B0E]",
     button:
       "border-[#14110F]/25 bg-white/80 text-[#14110F] hover:bg-white hover:border-[#14110F]/45",
@@ -60,14 +58,13 @@ const PROJECT_BANNER_CONTRAST: Record<
     commandBox: "border-[#14110F]/15 bg-[#14110F] text-[#FFF4E5]",
     divider: "border-[#14110F]/15",
   },
-  // 03 EquiScale (Vibrant orange → crisp deep espresso dark ink)
-  equiscale: {
+  // 03 VIREX LOGI (Vibrant orange → crisp deep espresso dark ink)
+  "virex-logi": {
     isLight: true,
     title: "text-[#140E09]",
     subtitle: "text-[#2E1E10]",
     eyebrow: "text-[#3D2512]",
     dot: "bg-[#140E09]",
-    accentColor: "#D96617",
     badge: "border-[#140E09]/20 bg-[#140E09]/[0.08] text-[#1F150C]",
     button:
       "border-[#140E09]/25 bg-white/85 text-[#140E09] hover:bg-white hover:border-[#140E09]/45",
@@ -76,14 +73,13 @@ const PROJECT_BANNER_CONTRAST: Record<
     commandBox: "border-[#140E09]/20 bg-[#140E09] text-[#FFF2E6]",
     divider: "border-[#140E09]/15",
   },
-  // 04 NLDB Engine (Burnt orange → crisp pure white)
-  "nldb-engine": {
+  // 04 VoxPay — Terracotta Orange #D95F26 → crisp white ink
+  voxpay: {
     isLight: false,
     title: "text-[#FFFFFF]",
     subtitle: "text-[#FFF3EB]",
     eyebrow: "text-[#FFE4D1]",
     dot: "bg-[#FFFFFF]",
-    accentColor: "#E2541F",
     badge: "border-white/25 bg-black/25 text-white",
     button:
       "border-white/30 bg-black/25 text-white hover:bg-black/40 hover:border-white/50",
@@ -92,14 +88,28 @@ const PROJECT_BANNER_CONTRAST: Record<
     commandBox: "border-white/25 bg-black/40 text-white",
     divider: "border-white/20",
   },
-  // 05 Enterprise Logistics Platform (Deep rust → crisp pure white)
-  "enterprise-logistics": {
+  // 05 EquiScale — Burnt Sienna #B84A24 → crisp white ink
+  equiscale: {
+    isLight: false,
+    title: "text-[#FFFFFF]",
+    subtitle: "text-[#FFF0E6]",
+    eyebrow: "text-[#FFDCC7]",
+    dot: "bg-[#FDBA74]",
+    badge: "border-white/25 bg-black/25 text-white",
+    button:
+      "border-white/30 bg-black/25 text-white hover:bg-black/40 hover:border-white/50",
+    emblem: "border-white/30 bg-black/30 text-white",
+    emblemSub: "text-[#FFDCC7]",
+    commandBox: "border-white/25 bg-black/40 text-white",
+    divider: "border-white/20",
+  },
+  // 06 NLDB Engine — Roasted Copper #8F3A1E → crisp white ink
+  "nldb-engine": {
     isLight: false,
     title: "text-[#FFFFFF]",
     subtitle: "text-[#FBECE6]",
     eyebrow: "text-[#F7D7C8]",
     dot: "bg-[#FDBA74]",
-    accentColor: "#9A2E10",
     badge: "border-white/20 bg-black/25 text-white",
     button:
       "border-white/25 bg-black/25 text-white hover:bg-black/40 hover:border-white/45",
@@ -108,14 +118,28 @@ const PROJECT_BANNER_CONTRAST: Record<
     commandBox: "border-white/20 bg-black/40 text-white",
     divider: "border-white/15",
   },
-  // 06 NXTGEN'26 / Archive Lab (Dark espresso → crisp pure white)
-  "nxtgen-26": {
+  // 07 Maritime Oil Spill — Warm Chestnut #692B16 → crisp white ink
+  "maritime-oil-spill": {
+    isLight: false,
+    title: "text-[#FFFFFF]",
+    subtitle: "text-[#F5E6DF]",
+    eyebrow: "text-[#EBD1C4]",
+    dot: "bg-[#FDBA74]",
+    badge: "border-white/20 bg-white/[0.10] text-white",
+    button:
+      "border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/45",
+    emblem: "border-white/25 bg-white/10 text-white",
+    emblemSub: "text-[#EBD1C4]",
+    commandBox: "border-white/20 bg-black/40 text-white",
+    divider: "border-white/15",
+  },
+  // 08 VIREX LOGI Hardened — Deep Espresso Umber #431E12 → crisp white ink
+  "virex-logi-v2": {
     isLight: false,
     title: "text-[#FFFFFF]",
     subtitle: "text-[#F0E3DC]",
     eyebrow: "text-[#E5CFC3]",
     dot: "bg-[#FDBA74]",
-    accentColor: "#5E2110",
     badge: "border-white/20 bg-white/[0.08] text-[#F5ECE7]",
     button:
       "border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/45",
@@ -156,6 +180,10 @@ export default async function ProjectDetailPage({
   }
 
   const project = FLAGSHIP_PROJECTS[index];
+  const archProject =
+    ARCHITECTURE_PROJECTS.find((p) => p.id === project.slug) ??
+    ARCHITECTURE_PROJECTS[0];
+
   const prevProject = index > 0 ? FLAGSHIP_PROJECTS[index - 1] : undefined;
   const nextProject =
     index < FLAGSHIP_PROJECTS.length - 1
@@ -183,7 +211,7 @@ export default async function ProjectDetailPage({
           </span>
         </div>
 
-        {/* Full-Width Dynamic Folder Gradient Banner with Explicit WCAG Contrast */}
+        {/* Full-Width Dynamic Folder Gradient Banner (kept intact with crisp contrast) */}
         <section
           data-folder={project.number}
           aria-labelledby="project-title"
@@ -191,7 +219,6 @@ export default async function ProjectDetailPage({
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex items-start gap-4 sm:gap-5">
-              {/* Squircle Emblem */}
               <div
                 className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-[14px] border backdrop-blur-sm sm:h-16 sm:w-16 ${tone.emblem}`}
               >
@@ -231,7 +258,6 @@ export default async function ProjectDetailPage({
               </div>
             </div>
 
-            {/* Links & Optional Install Command */}
             <div className="flex flex-col items-start gap-3 lg:items-end">
               <div className="flex flex-wrap items-center gap-2.5">
                 {project.links.map((link) => (
@@ -281,66 +307,13 @@ export default async function ProjectDetailPage({
           </ul>
         </section>
 
-        {/* Enterprise Architectural Spec Grid: Problem / Decision / Trade-off / Outcome */}
-        <section
-          aria-label="Case study analysis"
-          className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2"
-        >
-          {[
-            { label: "Problem", body: project.problem },
-            { label: "Decision", body: project.decision },
-            { label: "Trade-off", body: project.tradeoff },
-            { label: "Outcome", body: project.outcome },
-          ].map((item) => (
-            <div
-              key={item.label}
-              style={{ borderTopColor: tone.accentColor }}
-              className="rounded-[12px] border border-black/10 border-t-[3px] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121215]"
-            >
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6560] dark:text-[#A1A1AA]">
-                {item.label}
-              </div>
-              <p className="mt-2.5 font-sans text-[14.5px] font-normal leading-[1.65] text-[#1A1918] dark:text-[#E4E4E7]">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </section>
-
-        {/* Interactive System Architecture Pipeline */}
-        <section
-          id="architecture"
-          aria-labelledby="architecture-heading"
-          className="mt-8 rounded-[12px] border border-black/10 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-[#121215] sm:p-8"
-        >
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6560] dark:text-[#A1A1AA]">
-                System Pipeline
-              </p>
-              <h2
-                id="architecture-heading"
-                className="mt-1 font-sans text-lg font-semibold tracking-[-0.015em] text-[#1A1918] dark:text-[#F4F4F5]"
-              >
-                Interactive Architecture
-              </h2>
-            </div>
-            <span className="font-mono text-xs text-[#6B6560] dark:text-[#A1A1AA]">
-              {project.category} · {project.year}
-            </span>
-          </div>
-
-          <ArchitectureDiagram
-            projectTitle={project.title}
-            nodes={project.architecture.nodes}
-            edges={project.architecture.edges}
-          />
-        </section>
+        {/* Shared Overview & Architecture Tabs ONLY (no Simulation) */}
+        <ProjectDetailTabs project={archProject} />
 
         {/* Previous / Next Case Study Pagination */}
         <nav
           aria-label="Project pagination"
-          className="mt-8 grid gap-3 sm:grid-cols-2"
+          className="mt-10 grid gap-3 sm:grid-cols-2"
         >
           <div>
             {prevProject && (
