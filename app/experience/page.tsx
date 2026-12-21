@@ -31,8 +31,8 @@ export default function ExperiencePage() {
           </a>
         </div>
         <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">
-          Seven chronological roles spanning IEEE Systems, Microsoft Learn
-          workshops, open-source winter mentorship, and campus technical leads.
+          Applied ML engineering, campus leadership, open-source contributions,
+          and community workshops.
         </p>
       </header>
 
