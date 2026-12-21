@@ -243,55 +243,16 @@ export function GitHubLiveActivity() {
       className="flex flex-col gap-6 border-t border-[var(--line)] pt-16"
     >
       {/* Header matching site-wide split-brown style */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#5A3A22] dark:text-[#C89B74]">
-            Live public profile · @skcode1
-          </p>
-          <h2
-            id="oss-heading"
-            className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[var(--fg)]"
-          >
-            GitHub &amp;{" "}
-            <span className="text-[#5A3A22] dark:text-[#C89B74]">
-              open source.
-            </span>
-          </h2>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => void loadTelemetry(selectedYear)}
-            className="inline-flex items-center gap-2 rounded-full border border-[#5A3A22]/20 bg-white/75 px-3 py-1.5 font-mono text-[10.5px] font-medium text-[#5A3A22] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/5 dark:text-[#DFD7CE]"
-          >
-            <span
-              aria-hidden="true"
-              className={`h-2 w-2 rounded-full ${
-                isRefreshing ? "animate-ping bg-amber-500" : "bg-emerald-500"
-              }`}
-            />
-            {isRefreshing
-              ? "Syncing…"
-              : syncedAt
-                ? `Live · ${new Date(syncedAt).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}`
-                : "Live Telemetry"}
-          </button>
-
-          <a
-            href="https://github.com/skcode1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[#5A3A22]/25 bg-white/80 px-4 py-1.5 font-mono text-[11px] font-semibold text-[#5A3A22] shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] dark:border-white/15 dark:bg-white/10 dark:text-[#F2E0C7]"
-          >
-            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-            View GitHub
-            <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
-          </a>
-        </div>
+      <div>
+        <h2
+          id="oss-heading"
+          className="font-sans text-[clamp(1.75rem,3vw,2.35rem)] font-medium tracking-[-0.03em] text-[var(--fg)]"
+        >
+          GitHub &amp;{" "}
+          <span className="text-[#5A3A22] dark:text-[#C89B74]">
+            open source.
+          </span>
+        </h2>
       </div>
 
       {/* Main Grid: Calendar + Activity Overview (Left) | Year Switcher (Right) */}
