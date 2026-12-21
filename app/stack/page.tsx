@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PROFILE } from "@/data/profile";
 import { Stack } from "@/components/Stack";
 import { Principles } from "@/components/Principles";
 
@@ -27,13 +26,6 @@ export default function StackPage() {
       <div className="mt-4 w-full">
         <Principles />
       </div>
-
-      <footer className="py-8">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
-          <span className="font-mono">{PROFILE.footer}</span>
-          <span className="font-mono">Press ⌘K or / to navigate</span>
-        </div>
-      </footer>
     </div>
   );
 }

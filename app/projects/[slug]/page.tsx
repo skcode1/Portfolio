@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FLAGSHIP_PROJECTS } from "@/data/projects";
 import { ARCHITECTURE_PROJECTS } from "@/data/architecturePortfolio";
-import { PROFILE } from "@/data/profile";
 import { CopyButton } from "@/components/CopyButton";
 import { ProjectDetailTabs } from "@/components/ProjectDetailTabs";
 
@@ -360,12 +359,6 @@ export default async function ProjectDetailPage({
           </div>
         </nav>
       </div>
-
-      <footer className="py-8">
-        <div className="mx-auto max-w-[1440px] px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
-          <span className="font-mono">{PROFILE.footer}</span>
-        </div>
-      </footer>
     </div>
   );
 }

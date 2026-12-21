@@ -34,13 +34,6 @@ export default function ExperiencePage() {
       </header>
 
       <Experience hideHeading />
-
-      <footer className="py-8">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
-          <span className="font-mono">{PROFILE.footer}</span>
-          <span className="font-mono">Press ⌘K or / to navigate</span>
-        </div>
-      </footer>
     </div>
   );
 }

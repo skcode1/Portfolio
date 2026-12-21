@@ -7,6 +7,7 @@ import {
   Oswald,
 } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import "./globals.css";
 
@@ -121,6 +122,7 @@ export default function RootLayout({
         </a>
         <Navbar />
         <main id="main-content">{children}</main>
+        <Footer />
         <CommandPalette />
       </body>
     </html>
