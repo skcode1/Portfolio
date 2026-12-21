@@ -39,7 +39,7 @@ export function ProjectsSection() {
       <section
         id="folder-index"
         aria-labelledby="folder-index-heading"
-        className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
+        className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] py-16 sm:px-10 sm:py-20 lg:px-[72px] xl:px-[96px]"
       >
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>

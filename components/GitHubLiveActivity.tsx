@@ -240,7 +240,7 @@ export function GitHubLiveActivity() {
   return (
     <section
       aria-labelledby="oss-heading"
-      className="flex flex-col gap-6 border-t border-[var(--line)] pt-16"
+      className="flex flex-col gap-6 pt-16"
     >
       {/* Header matching site-wide split-brown style */}
       <div>

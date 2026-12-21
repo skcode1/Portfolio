@@ -70,7 +70,7 @@ export function ProofSection() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="mx-auto max-w-[1440px] scroll-mt-24 border-t border-[var(--line)] px-[5%] py-20 sm:px-10 lg:px-[72px] xl:px-[96px]"
+      className="mx-auto max-w-[1440px] scroll-mt-24 px-[5%] py-20 sm:px-10 lg:px-[72px] xl:px-[96px]"
     >
       {/* 1. Two-Tone Header Row */}
       <div className="mb-8">

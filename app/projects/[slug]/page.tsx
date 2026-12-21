@@ -361,7 +361,7 @@ export default async function ProjectDetailPage({
         </nav>
       </div>
 
-      <footer className="border-t border-[var(--line)] py-8">
+      <footer className="py-8">
         <div className="mx-auto max-w-[1440px] px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
           <span className="font-mono">{PROFILE.footer}</span>
         </div>

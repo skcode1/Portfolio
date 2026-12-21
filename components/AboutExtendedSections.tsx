@@ -29,7 +29,7 @@ export function AboutExtendedSections() {
       {/* Experience & Education Timeline */}
       <section
         aria-labelledby="about-timeline-heading"
-        className="border-t border-[var(--line)] pt-16"
+        className="pt-16"
       >
         <div className="mb-8">
           <h2
@@ -138,7 +138,7 @@ export function AboutExtendedSections() {
       {/* 4. Personal Notes / Bento Strip */}
       <section
         aria-labelledby="notes-heading"
-        className="border-t border-[var(--line)] pt-16"
+        className="pt-16"
       >
         <div className="mb-8">
           <h2

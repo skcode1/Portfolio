@@ -109,7 +109,7 @@ export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
         className={`mx-auto max-w-[1440px] scroll-mt-24 px-[5%] sm:px-10 lg:px-[72px] xl:px-[96px] ${
           hideHeading
             ? "pb-16 pt-4 sm:pb-20"
-            : "border-t border-[var(--line)] py-16 sm:py-20"
+            : "py-16 sm:py-20"
         }`}
       >
         {!hideHeading && (
@@ -326,7 +326,7 @@ export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
         </div>
       </section>
 
-      <footer className="border-t border-[var(--line)] py-8">
+      <footer className="py-8">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-[5%] text-xs text-[var(--muted)] sm:px-10 lg:px-[72px] xl:px-[96px]">
           <span className="font-mono">{PROFILE.footer}</span>
           <span className="font-mono">Press ⌘K or / to navigate</span>

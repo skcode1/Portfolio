@@ -63,7 +63,7 @@ export function Stack({ hideHeading = false }: { hideHeading?: boolean }) {
         className={`mx-auto max-w-[1440px] scroll-mt-24 px-[5%] sm:px-10 lg:px-[72px] xl:px-[96px] ${
           hideHeading
             ? "pb-16 pt-2"
-            : "border-t border-[var(--line)] py-16"
+            : "py-16"
         }`}
       >
         {/* Section Header */}
