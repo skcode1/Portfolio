@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
 import type { GuestbookNote } from "@/app/api/guestbook/route";
 
 const STORAGE_KEY = "portfolio_guestbook_notes";
@@ -103,94 +104,134 @@ export function GuestbookBoard() {
           <span className="text-[#5A3A22] dark:text-[#C89B74]">Board.</span>
         </h2>
         <p className="mt-1.5 text-[14.5px] text-[#5C5650] dark:text-[#A1A1AA]">
-          Leave a quick note, thought, or hello — it gets pinned straight to the
-          board.
+          Leave a quick note, thought, or hello.
         </p>
       </div>
 
-      {/* Composer */}
-      <form
-        onSubmit={handleSubmit}
-        className="mb-8 rounded-2xl border border-[#5A3A22]/15 bg-[#F6F5F1] p-5 dark:border-white/10 dark:bg-[#121215]"
-      >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            maxLength={48}
-            placeholder="Your name"
-            className="rounded-lg border border-[#5A3A22]/20 bg-white px-3.5 py-2.5 text-[14px] text-[#1A1918] placeholder:text-[#6B6560] focus:border-[#5A3A22] focus:outline-none dark:border-white/15 dark:bg-[#09090B] dark:text-[#F4F4F5] dark:placeholder:text-[#71717A] dark:focus:border-[#C89B74] sm:col-span-3"
+      {/* Unified Notice Board Frame */}
+      <div className="relative overflow-hidden rounded-2xl border-[6px] border-[#5A3A22] shadow-[0_16px_38px_rgba(0,0,0,0.28)] dark:border-[#3E2716]">
+        {/* Corner brass mounting studs */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-2.5 top-2.5 z-30 h-2.5 w-2.5 rounded-full border border-black/30 bg-[#C89B74] shadow-sm"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2.5 top-2.5 z-30 h-2.5 w-2.5 rounded-full border border-black/30 bg-[#C89B74] shadow-sm"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2.5 left-2.5 z-30 h-2.5 w-2.5 rounded-full border border-black/30 bg-[#C89B74] shadow-sm"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2.5 right-2.5 z-30 h-2.5 w-2.5 rounded-full border border-black/30 bg-[#C89B74] shadow-sm"
+        />
+
+        {/* Top Composer Rail — /images/Group 3016529(1).png */}
+        <div className="relative overflow-hidden border-b-[4px] border-[#5A3A22] dark:border-[#3E2716]">
+          <Image
+            src="/images/Group 3016529(1).png"
+            alt="Notice board header rail"
+            fill
+            unoptimized
+            className="pointer-events-none scale-[1.03] object-cover object-center"
           />
-          <input
-            type="text"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            maxLength={240}
-            placeholder="Write a note to pin on the board..."
-            className="rounded-lg border border-[#5A3A22]/20 bg-white px-3.5 py-2.5 text-[14px] text-[#1A1918] placeholder:text-[#6B6560] focus:border-[#5A3A22] focus:outline-none dark:border-white/15 dark:bg-[#09090B] dark:text-[#F4F4F5] dark:placeholder:text-[#71717A] dark:focus:border-[#C89B74] sm:col-span-7"
-          />
-          <button
-            type="submit"
-            disabled={submitting}
-            className="inline-flex items-center justify-center rounded-lg bg-[#1A1918] px-4 py-2.5 text-[13.5px] font-medium text-[#ECEBE6] transition-opacity hover:opacity-85 disabled:opacity-50 dark:bg-[#C89B74] dark:text-[#09090B] sm:col-span-2"
+          <div className="pointer-events-none absolute inset-0 bg-black/25" />
+
+          <form
+            onSubmit={handleSubmit}
+            className="relative z-10 p-5 sm:px-7 sm:py-5"
           >
-            {submitting ? "Pinning..." : "Pin Note →"}
-          </button>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={48}
+                placeholder="Your name"
+                className="rounded-lg border border-[#5A3A22]/35 bg-[#F6F5F1]/90 px-3.5 py-2.5 font-amatic text-[22px] font-bold tracking-[0.04em] text-[#1A1918] placeholder:text-[#5C5650] focus:border-[#C89B74] focus:outline-none focus:ring-2 focus:ring-[#C89B74]/40 dark:bg-[#121215]/90 dark:text-[#F4F4F5] dark:placeholder:text-[#A1A1AA] sm:col-span-3"
+              />
+              <input
+                type="text"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                maxLength={240}
+                placeholder="Write a note to pin on the board..."
+                className="rounded-lg border border-[#5A3A22]/35 bg-[#F6F5F1]/90 px-3.5 py-2.5 font-amatic text-[22px] font-bold tracking-[0.04em] text-[#1A1918] placeholder:text-[#5C5650] focus:border-[#C89B74] focus:outline-none focus:ring-2 focus:ring-[#C89B74]/40 dark:bg-[#121215]/90 dark:text-[#F4F4F5] dark:placeholder:text-[#A1A1AA] sm:col-span-7"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center justify-center rounded-lg bg-[#1A1918] px-4 py-2.5 font-amatic text-[22px] font-bold tracking-[0.06em] text-[#F6F5F1] shadow-md transition-opacity hover:opacity-90 disabled:opacity-50 dark:bg-[#C89B74] dark:text-[#09090B] sm:col-span-2"
+              >
+                {submitting ? "Pinning..." : "Pin Note →"}
+              </button>
+            </div>
+
+            {error && (
+              <p className="mt-2.5 text-[13px] font-medium text-[#FEE2E2] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                {error}
+              </p>
+            )}
+          </form>
         </div>
 
-        {error && (
-          <p className="mt-2.5 text-[12.5px] text-red-600 dark:text-red-400">
-            {error}
-          </p>
-        )}
-      </form>
+        {/* Bottom Pinned Notes Surface — /images/Group 3016529.png (full-bleed, no right gap) */}
+        <div className="relative min-h-[260px] overflow-hidden">
+          <Image
+            src="/images/Group 3016529.png"
+            alt="Wooden notice board"
+            fill
+            unoptimized
+            className="pointer-events-none scale-[1.06] object-cover object-left"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-black/20" />
 
-      {/* Sticky Board */}
-      <div className="min-h-[220px] rounded-2xl border border-dashed border-[#5A3A22]/25 bg-[#E7E2D8]/50 p-6 dark:border-white/15 dark:bg-[#121215]/60">
-        {!loaded ? (
-          <p className="py-12 text-center font-mono text-[12px] text-[#6B6560] dark:text-[#71717A]">
-            Loading board...
-          </p>
-        ) : notes.length === 0 ? (
-          <div className="flex min-h-[160px] flex-col items-center justify-center text-center">
-            <p className="font-amatic text-[32px] font-bold tracking-[0.06em] text-[#5A3A22] dark:text-[#C89B74]">
-              No notes pinned yet.
-            </p>
-            <p className="mt-1 text-[13.5px] text-[#5C5650] dark:text-[#A1A1AA]">
-              Be the first to leave a sticky note on the board above.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {notes.map((note) => (
-              <article
-                key={note.id}
-                style={{ transform: `rotate(${note.rotate}deg)` }}
-                className={`relative rounded-xl border border-[#5A3A22]/20 p-5 pt-7 shadow-[0_8px_20px_rgba(0,0,0,0.14)] transition-transform duration-200 hover:z-10 hover:rotate-0 hover:scale-[1.02] ${note.color}`}
-              >
-                {/* Brass thumbtack pin */}
-                <span
-                  aria-hidden="true"
-                  className="absolute left-1/2 top-2.5 h-3 w-3 -translate-x-1/2 rounded-full border border-[#5A3A22]/50 bg-[#C89B74] shadow-sm"
-                />
-
-                <p className="break-words font-amatic text-[26px] font-bold leading-[1.2] tracking-[0.03em]">
-                  “{note.message}”
+          <div className="relative z-10 p-6 sm:p-8">
+            {!loaded ? (
+              <p className="py-12 text-center font-mono text-[12px] text-[#F6F5F1]">
+                Loading board...
+              </p>
+            ) : notes.length === 0 ? (
+              <div className="flex min-h-[190px] flex-col items-center justify-center text-center">
+                <p className="font-amatic text-[38px] font-bold tracking-[0.06em] text-[#F6F5F1] drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]">
+                  No notes pinned yet.
                 </p>
-
-                <div className="mt-4 flex items-baseline justify-between gap-2 border-t border-[#5A3A22]/15 pt-2.5">
-                  <span className="font-amatic text-[20px] font-bold tracking-[0.06em] text-[#5A3A22]">
-                    — {note.name}
-                  </span>
-                  <span className="font-mono text-[10px] text-[#5C5650]">
-                    {new Date(note.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
-              </article>
-            ))}
+                <p className="mt-1 text-[14px] text-[#F6F5F1]/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  Be the first to leave a sticky note on the notice board above.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {notes.map((note) => (
+                  <article
+                    key={note.id}
+                    style={{ transform: `rotate(${note.rotate}deg)` }}
+                    className={`relative rounded-xl border border-[#5A3A22]/25 p-5 pt-7 shadow-[0_10px_24px_rgba(0,0,0,0.3)] transition-transform duration-200 hover:z-10 hover:rotate-0 hover:scale-[1.02] ${note.color}`}
+                  >
+                    {/* Brass thumbtack pin */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1/2 top-2.5 h-3 w-3 -translate-x-1/2 rounded-full border border-[#5A3A22]/50 bg-[#C89B74] shadow-sm"
+                    />
+                    <p className="break-words font-amatic text-[26px] font-bold leading-[1.2] tracking-[0.03em]">
+                      “{note.message}”
+                    </p>
+                    <div className="mt-4 flex items-baseline justify-between gap-2 border-t border-[#5A3A22]/15 pt-2.5">
+                      <span className="font-amatic text-[20px] font-bold tracking-[0.06em] text-[#5A3A22]">
+                        — {note.name}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#5C5650]">
+                        {new Date(note.createdAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
