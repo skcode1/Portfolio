@@ -513,6 +513,33 @@ dialog.cmd-dialog::backdrop {
   }
 }
 
+@keyframes board-pendulum {
+  0%,
+  100% {
+    transform: rotate(-0.7deg);
+  }
+  50% {
+    transform: rotate(0.7deg);
+  }
+}
+
+.animate-board-pendulum {
+  transform-origin: top center;
+  animation: board-pendulum 6.5s ease-in-out infinite;
+}
+
+/* Pause smoothly while hovering or typing a note so inputs stay steady */
+.animate-board-pendulum:hover,
+.animate-board-pendulum:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-board-pendulum {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

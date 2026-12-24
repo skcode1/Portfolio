@@ -99,17 +99,37 @@ export function GuestbookBoard() {
   return (
     <div className="mt-16">
       <div className="mb-6">
-        <h2 className="sub-heading text-[#1A1918] dark:text-[#F4F4F5]">
+        <h1 className="section-heading text-[#1A1918] dark:text-[#F4F4F5]">
           Guestbook{" "}
           <span className="text-[#5A3A22] dark:text-[#C89B74]">Board.</span>
-        </h2>
-        <p className="mt-1.5 text-[14.5px] text-[#5C5650] dark:text-[#A1A1AA]">
+        </h1>
+        <p className="section-lead mt-2 text-[#5C5650] dark:text-[#A1A1AA]">
           Leave a quick note, thought, or hello.
         </p>
       </div>
 
-      {/* Unified Notice Board Frame */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#5A3A22]/20 shadow-[0_16px_38px_rgba(0,0,0,0.28)] dark:border-white/10">
+      {/* Hanging Notice Board with Pendulum Sway */}
+      <div className="relative flex w-full flex-col items-center pt-8">
+        {/* Fixed Brass wall pin / nail */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 z-30 h-3.5 w-3.5 rounded-full border border-[#5A3A22]/60 bg-[#C89B74] shadow-sm dark:border-black/40"
+        />
+
+        {/* Swinging cords + Notice Board */}
+        <div className="animate-board-pendulum flex w-full flex-col items-center">
+          {/* Hanging cords */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 600 36"
+            className="pointer-events-none z-10 -mt-6 h-9 w-[min(92%,620px)] text-[#5A3A22]/70 dark:text-[#C89B74]/75"
+          >
+            <line x1="300" y1="0" x2="60" y2="36" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="300" y1="0" x2="540" y2="36" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+
+          {/* Unified Notice Board Frame */}
+          <div className="relative w-full overflow-hidden rounded-2xl border border-[#5A3A22]/20 shadow-[0_18px_40px_rgba(0,0,0,0.28)] dark:border-white/10">
         {/* Corner brass mounting studs */}
         <span
           aria-hidden="true"
@@ -231,6 +251,8 @@ export function GuestbookBoard() {
               </div>
             )}
           </div>
+        </div>
+      </div>
         </div>
       </div>
     </div>
