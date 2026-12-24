@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CopyButton } from "@/components/CopyButton";
+import { GuestbookBoard } from "@/components/GuestbookBoard";
 
 interface FormErrors {
   name?: string;
@@ -343,6 +344,8 @@ export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
             </div>
           </div>
         </div>
+
+        <GuestbookBoard />
       </section>
     </>
   );
