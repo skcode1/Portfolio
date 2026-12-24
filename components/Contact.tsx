@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CopyButton } from "@/components/CopyButton";
@@ -186,142 +187,160 @@ export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
             </div>
           </div>
 
-          {/* Validated Form */}
-          <div className="rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:p-8 lg:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              {/* Honeypot field hidden from human users */}
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor="company_website">Company website</label>
-                <input
-                  id="company_website"
-                  name="company_website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                />
-              </div>
+          {/* Right Card: Wooden Texture Contact Form */}
+          <div className="relative overflow-hidden rounded-2xl border border-[#5A3A22]/30 shadow-[0_12px_32px_rgba(0,0,0,0.2)] dark:border-[#C89B74]/25 lg:col-span-7">
+            {/* Wooden texture background */}
+            <Image
+              alt="Wooden contact form surface"
+              className="object-cover"
+              fill
+              src="/images/Group 3016528(1).png"
+              unoptimized
+            />
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="type-mono-label block text-[var(--muted)]"
-                  >
-                    Name
-                  </label>
+            {/* Subtle scrim for text contrast */}
+            <div className="relative z-10 bg-black/25 p-6 backdrop-blur-[0.5px] sm:p-8">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-5 font-amatic"
+              >
+                {/* Honeypot field hidden from human users */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="company_website">Company website</label>
                   <input
-                    id="contact-name"
-                    name="name"
+                    id="company_website"
+                    name="company_website"
                     type="text"
-                    required
-                    minLength={2}
-                    maxLength={80}
-                    autoComplete="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    aria-invalid={Boolean(errors.name)}
-                    className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
                   />
-                  {errors.name && (
-                    <p className="mt-1 font-mono text-xs text-danger">
-                      {errors.name}
-                    </p>
-                  )}
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="mb-1.5 block text-[22px] font-bold uppercase tracking-[0.08em] text-[#F6F5F1] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      minLength={2}
+                      maxLength={80}
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      aria-invalid={Boolean(errors.name)}
+                      className="w-full rounded-lg border border-[#5A3A22]/30 bg-[#F6F5F1]/90 px-3.5 py-2.5 text-[22px] font-bold tracking-[0.04em] text-[#1A1918] placeholder:text-[#5C5650]/80 focus:border-[#C89B74] focus:outline-none focus:ring-2 focus:ring-[#C89B74]/40 dark:bg-[#121215]/85 dark:text-[#F4F4F5] dark:placeholder:text-[#A1A1AA]"
+                    />
+                    {errors.name && (
+                      <p className="mt-1 font-mono text-xs text-[#FCA5A5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-1.5 block text-[22px] font-bold uppercase tracking-[0.08em] text-[#F6F5F1] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      maxLength={120}
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      aria-invalid={Boolean(errors.email)}
+                      className="w-full rounded-lg border border-[#5A3A22]/30 bg-[#F6F5F1]/90 px-3.5 py-2.5 text-[22px] font-bold tracking-[0.04em] text-[#1A1918] placeholder:text-[#5C5650]/80 focus:border-[#C89B74] focus:outline-none focus:ring-2 focus:ring-[#C89B74]/40 dark:bg-[#121215]/85 dark:text-[#F4F4F5] dark:placeholder:text-[#A1A1AA]"
+                    />
+                    {errors.email && (
+                      <p className="mt-1 font-mono text-xs text-[#FCA5A5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="type-mono-label block text-[var(--muted)]"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
+                  <div className="mb-1.5 flex items-baseline justify-between">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-[22px] font-bold uppercase tracking-[0.08em] text-[#F6F5F1] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"
+                    >
+                      Message
+                    </label>
+                    <span className="text-[18px] font-bold tracking-[0.06em] text-[#F6F5F1]/90 tabular-nums drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                      {message.length}/2000
+                    </span>
+                  </div>
+                  <textarea
+                    id="contact-message"
+                    name="message"
                     required
-                    maxLength={120}
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    aria-invalid={Boolean(errors.email)}
-                    className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                    rows={4}
+                    minLength={10}
+                    maxLength={2000}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share role details, project scope, or timeline."
+                    aria-invalid={Boolean(errors.message)}
+                    className="w-full resize-y rounded-lg border border-[#5A3A22]/30 bg-[#F6F5F1]/90 px-3.5 py-2.5 text-[22px] font-bold leading-snug tracking-[0.04em] text-[#1A1918] placeholder:text-[#5C5650]/80 focus:border-[#C89B74] focus:outline-none focus:ring-2 focus:ring-[#C89B74]/40 dark:bg-[#121215]/85 dark:text-[#F4F4F5] dark:placeholder:text-[#A1A1AA]"
                   />
-                  {errors.email && (
-                    <p className="mt-1 font-mono text-xs text-danger">
-                      {errors.email}
+                  {errors.message && (
+                    <p className="mt-1 font-mono text-xs text-[#FCA5A5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                      {errors.message}
                     </p>
                   )}
                 </div>
-              </div>
 
-              <div>
-                <div className="flex items-center justify-between">
-                  <label
-                    htmlFor="contact-message"
-                    className="type-mono-label block text-[var(--muted)]"
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#1A1918] px-6 py-2.5 text-[22px] font-bold tracking-[0.06em] text-[#ECEBE6] shadow-md transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#F4F4F5] dark:text-[#09090B]"
                   >
-                    Message
-                  </label>
-                  <span className="font-mono text-[11px] text-[var(--muted)]">
-                    {message.length}/2000
-                  </span>
-                </div>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  rows={4}
-                  minLength={10}
-                  maxLength={2000}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share role details, project scope, or timeline."
-                  aria-invalid={Boolean(errors.message)}
-                  className="mt-1.5 w-full resize-y rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
-                />
-                {errors.message && (
-                  <p className="mt-1 font-mono text-xs text-danger">
-                    {errors.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="sculpted-cta-pill group font-sans text-[14px] font-light tracking-[0.01em] disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <span>
-                    {status === "submitting" ? "Sending..." : "Send Message"}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </button>
-
-                <div aria-live="polite" className="text-xs">
-                  {status === "success" && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[var(--accent)]">
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      <span>Message received. Thank you.</span>
+                    <span>
+                      {status === "submitting" ? "Sending..." : "Send Message"}
                     </span>
-                  )}
-                  {status === "error" && serverError && (
-                    <span className="font-mono text-danger">{serverError}</span>
-                  )}
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </button>
+
+                  <div aria-live="polite" className="text-xs">
+                    {status === "success" && (
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[#F6F5F1] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                        <CheckCircle2 className="h-4 w-4 text-[#2DD4BF]" aria-hidden="true" />
+                        <span>Message received. Thank you.</span>
+                      </span>
+                    )}
+                    {status === "error" && serverError && (
+                      <span className="font-mono text-[#FCA5A5] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                        {serverError}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </section>
