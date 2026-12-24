@@ -4,7 +4,7 @@ import { Contact } from "@/components/Contact";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Soumik Kar for software engineering internships, AI systems work, or open-source collaboration.",
+    "Get in touch with Soumik Kar for SDE roles, AI systems work, or open-source collaboration.",
 };
 
 export default function ContactPage() {

@@ -5,7 +5,7 @@ import { PROFILE } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="mt-20 w-full bg-[#ECEBE6] text-[#1A1918] dark:bg-[#09090B] dark:text-[#F4F4F5]">
+    <footer className="mt-20 w-full bg-[var(--grid-surface)] text-[#1A1918] dark:text-[#F4F4F5]">
       <div className="mx-auto max-w-[1440px] px-[5%] pb-14 pt-16 sm:px-10 lg:px-[72px] xl:px-[96px]">
         {/* Band 1: Editorial CTA */}
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:items-center">

@@ -14,14 +14,6 @@ export function ProjectFolderCard({ project }: { project: FlagshipProject }) {
       }}
       className="group relative block h-[340px] w-full overflow-hidden rounded-[20px] border border-[#1A1918]/10 transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1918]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      {/* Layer 2: Hover-Reveal App Squircle Badge (Top Pocket) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[13%] z-10 flex h-14 w-14 -translate-x-1/2 translate-y-3 items-center justify-center rounded-[16px] border border-white/25 bg-black/45 font-mono text-lg font-bold text-white opacity-0 shadow-[0_12px_28px_rgba(0,0,0,0.32)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-      >
-        {project.number}
-      </div>
-
       {/* Layer 3: Animated Upper Folder Flap & Notched Edge (Index + Arrow Only) */}
       <div className="pointer-events-none absolute inset-x-0 top-[28%] z-20 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[38px] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         <svg
