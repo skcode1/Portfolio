@@ -145,7 +145,7 @@ export function AboutSection({
                     ? "Vastos Brand Board and Instagram Carousels"
                     : activeShowcase === "infiltrix"
                       ? "Infiltrix Overview Grid with interactive first-poster carousel"
-                      : "Figma creative posters — interactive 9-poster carousel"
+                      : `Figma creative posters — interactive ${CREATIVE_POSTERS.length}-poster carousel`
                 }
                 initial={
                   shouldReduceMotion
@@ -285,7 +285,7 @@ export function AboutSection({
                   </div>
                 )}
 
-                {/* FIGMA: Large Left-Side Pop-Out 9-Poster Interactive Carousel */}
+                {/* FIGMA: Large Left-Side Pop-Out Interactive Carousel */}
                 {activeShowcase === "figma" && (
                   <div className="relative h-full w-full overflow-hidden rounded-[12px] bg-[#18181C]">
                     <AnimatePresence mode="wait" custom={figmaDir}>

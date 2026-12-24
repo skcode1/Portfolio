@@ -47,6 +47,14 @@ export const CREATIVE_POSTERS: readonly SlideAsset[] = [
     src: "/images/Instagram story - 47.png",
     title: "International Chess Day",
   },
+  {
+    src: "/images/Instagram post - 184(1).png",
+    title: "Instagram Post 184",
+  },
+  {
+    src: "/images/Instagram post - 185.png",
+    title: "Instagram Post 185",
+  },
 ];
 
 export const INFILTRIX_SLIDES: readonly SlideAsset[] = [
