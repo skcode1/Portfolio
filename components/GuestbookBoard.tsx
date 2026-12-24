@@ -109,7 +109,7 @@ export function GuestbookBoard() {
       </div>
 
       {/* Unified Notice Board Frame */}
-      <div className="relative overflow-hidden rounded-2xl border-[6px] border-[#5A3A22] shadow-[0_16px_38px_rgba(0,0,0,0.28)] dark:border-[#3E2716]">
+      <div className="relative overflow-hidden rounded-2xl border border-[#5A3A22]/20 shadow-[0_16px_38px_rgba(0,0,0,0.28)] dark:border-white/10">
         {/* Corner brass mounting studs */}
         <span
           aria-hidden="true"
@@ -129,13 +129,13 @@ export function GuestbookBoard() {
         />
 
         {/* Top Composer Rail — /images/Group 3016529(1).png */}
-        <div className="relative overflow-hidden border-b-[4px] border-[#5A3A22] dark:border-[#3E2716]">
+        <div className="relative overflow-hidden border-b border-[#5A3A22]/20 dark:border-white/10">
           <Image
             src="/images/Group 3016529(1).png"
             alt="Notice board header rail"
             fill
             unoptimized
-            className="pointer-events-none scale-[1.03] object-cover object-center"
+            className="pointer-events-none origin-left scale-x-[1.16] scale-y-[1.06] object-cover object-left"
           />
           <div className="pointer-events-none absolute inset-0 bg-black/25" />
 
