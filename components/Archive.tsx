@@ -54,7 +54,7 @@ export function Archive() {
                   className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-[var(--surface-hover)]"
                 >
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-                    <span className="text-[15px] font-semibold text-[var(--fg)]">
+                    <span className="text-[17.5px] font-semibold text-[var(--fg)]">
                       {item.title}
                     </span>
                     <span className="font-mono text-xs text-[var(--muted)]">

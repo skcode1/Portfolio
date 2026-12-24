@@ -100,7 +100,7 @@ export function ProjectDetailTabs({ project }: { project: ArchitectureProject })
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[#0D9488] dark:text-[#2DD4BF]" />
-                    <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0D9488] dark:text-[#2DD4BF]">
+                    <h3 className="sub-heading text-[#0D9488] dark:text-[#2DD4BF]">
                       Implemented / Built in GitHub
                     </h3>
                   </div>
@@ -190,7 +190,7 @@ export function ProjectDetailTabs({ project }: { project: ArchitectureProject })
               {/* Equations */}
               {project.equations && project.equations.length > 0 && (
                 <div className="flex flex-col gap-2.5">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
+                  <h3 className="sub-heading text-[#5A3A22] dark:text-[#C89B74]">
                     Core Equations
                   </h3>
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -250,7 +250,7 @@ export function ProjectDetailTabs({ project }: { project: ArchitectureProject })
               {/* Comparison Table */}
               {project.comparisonTable && (
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
+                  <h3 className="sub-heading text-[#5A3A22] dark:text-[#C89B74]">
                     {project.comparisonTable.title}
                   </h3>
                   <div className="overflow-x-auto rounded-[10px] border border-[var(--line)] bg-[var(--surface)]">
@@ -290,7 +290,7 @@ export function ProjectDetailTabs({ project }: { project: ArchitectureProject })
               {/* Key Engineering Details */}
               {project.keyDetails && (
                 <div className="flex flex-col gap-2.5">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
+                  <h3 className="sub-heading text-[#5A3A22] dark:text-[#C89B74]">
                     {project.keyDetails.title}
                   </h3>
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -328,7 +328,7 @@ export function ProjectDetailTabs({ project }: { project: ArchitectureProject })
               <div className="rounded-[12px] border border-dashed border-[#D97706]/45 bg-[#D97706]/[0.04] p-5 dark:border-[#FBBF24]/35 dark:bg-[#FBBF24]/[0.03]">
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-[#D97706] dark:text-[#FBBF24]" />
-                  <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D97706] dark:text-[#FBBF24]">
+                  <h3 className="sub-heading text-[#D97706] dark:text-[#FBBF24]">
                     Future Scope / Planned (Not Yet Implemented)
                   </h3>
                 </div>

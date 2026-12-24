@@ -104,7 +104,7 @@ export function TechnicalSection() {
         >
           {/* Minimal Clean Header: Title Left + GitHub ↗ Right */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
-            <h3 className="text-[clamp(1.65rem,3vw,2.25rem)] font-semibold tracking-tight text-[#1A1918] dark:text-[#F4F4F5]">
+            <h3 className="text-[clamp(2rem,3.6vw,2.75rem)] font-semibold leading-[1.08] tracking-tight text-[#1A1918] dark:text-[#F4F4F5]">
               {project.title}
             </h3>
 
@@ -173,7 +173,7 @@ export function TechnicalSection() {
                 <div className="flex flex-col gap-6">
                   {/* Stack & Skills with Official Logos */}
                   <div>
-                    <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
+                    <h4 className="font-mono text-[14px] font-semibold uppercase tracking-[0.1em] text-[#5A3A22] dark:text-[#C89B74]">
                       Stack &amp; Skills
                     </h4>
                     <div className="mt-3 flex flex-wrap gap-2.5">
@@ -185,7 +185,7 @@ export function TechnicalSection() {
 
                   {/* My Work & Contributions */}
                   <div className="rounded-[12px] border border-[var(--line)] bg-[var(--bg)] p-5">
-                    <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A3A22] dark:text-[#C89B74]">
+                    <h4 className="font-mono text-[14px] font-semibold uppercase tracking-[0.1em] text-[#5A3A22] dark:text-[#C89B74]">
                       My Work &amp; Contributions
                     </h4>
                     <ul className="mt-3 flex flex-col gap-2.5">

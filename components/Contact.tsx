@@ -125,7 +125,7 @@ export function Contact({ hideHeading = false }: { hideHeading?: boolean }) {
           {/* Direct Channels */}
           <div className="flex flex-col justify-between rounded-[14px] border border-[var(--line)] bg-[var(--surface)] p-6 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:p-8 lg:col-span-5">
             <div>
-              <h3 className="type-h3 text-[var(--fg)]">Direct channels</h3>
+              <h3 className="font-sans text-[22px] font-semibold tracking-[-0.015em] text-[var(--fg)]">Direct channels</h3>
               <p className="mt-2 text-sm text-[var(--muted)]">
                 {PROFILE.status}. Fastest response via email or LinkedIn.
               </p>

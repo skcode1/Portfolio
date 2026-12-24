@@ -150,7 +150,7 @@ export function MermaidDiagram({ title, caption, kind, code }: MermaidDiagramPro
             <span className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]">
               {kind}
             </span>
-            <h4 className="truncate font-sans text-sm font-semibold text-[var(--fg)]">
+            <h4 className="truncate font-sans text-[16px] font-semibold text-[var(--fg)]">
               {title}
             </h4>
           </div>

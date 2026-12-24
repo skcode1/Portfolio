@@ -79,7 +79,7 @@ export function ProjectFolderCard({ project }: { project: FlagshipProject }) {
           <span className="shrink-0 tabular-nums">{project.year}</span>
         </div>
 
-        <h3 className="mt-1.5 font-sans text-[19px] font-semibold leading-snug text-[#1A1918]">
+        <h3 className="mt-1.5 font-sans text-[21px] font-semibold leading-snug text-[#1A1918]">
           {project.title}
         </h3>
 

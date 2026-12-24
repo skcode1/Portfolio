@@ -61,7 +61,7 @@ export function AboutExtendedSections() {
                       {educationPrimary.grade}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-sans text-[16.5px] font-semibold text-[#1A1918] dark:text-[#F6F6F4]">
+                  <h3 className="mt-2 font-sans text-[19px] font-semibold leading-snug text-[#1A1918] dark:text-[#F6F6F4]">
                     {educationPrimary.degree} · {educationPrimary.institution}
                   </h3>
                   <p className="mt-1 text-[13px] text-[var(--muted)]">
@@ -102,7 +102,7 @@ export function AboutExtendedSections() {
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-1.5 font-sans text-[15.5px] font-semibold text-[#1A1918] dark:text-[#F6F6F4]">
+                      <h3 className="mt-1.5 font-sans text-[19px] font-semibold leading-snug text-[#1A1918] dark:text-[#F6F6F4]">
                         {item.role}
                       </h3>
                       <p className="text-[12.5px] font-medium text-[#5A3A22] dark:text-[#C08B63]">

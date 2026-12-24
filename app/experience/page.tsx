@@ -27,7 +27,7 @@ export default function ExperiencePage() {
             <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">
+        <p className="section-lead mt-4 max-w-[60ch] text-[var(--muted)]">
           Applied ML engineering, campus leadership, open-source contributions,
           and community workshops.
         </p>

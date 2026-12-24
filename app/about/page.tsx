@@ -17,7 +17,7 @@ export default function AboutPage() {
         <h1 className="section-heading text-[var(--fg)]">
           About <span className="text-[var(--accent)]">Soumik Kar.</span>
         </h1>
-        <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">
+        <p className="section-lead mt-4 max-w-[60ch] text-[var(--muted)]">
           {PROFILE.heroSubheadline}
         </p>
       </header>

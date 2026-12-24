@@ -261,7 +261,7 @@ export function GitHubLiveActivity() {
           {/* Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] px-5 py-4 dark:border-white/10">
             <div className="flex flex-wrap items-baseline gap-3">
-              <h3 className="font-sans text-[15px] font-semibold text-[#1A1918] tabular-nums dark:text-[#F4F4F5]">
+              <h3 className="font-sans text-[19px] font-semibold text-[#1A1918] tabular-nums dark:text-[#F4F4F5]">
                 {totalCount.toLocaleString()} contributions in {selectedYear}
               </h3>
               {profileStats && (

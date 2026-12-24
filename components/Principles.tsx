@@ -115,7 +115,7 @@ export function Principles() {
                       </span>
 
                       <h3
-                        className={`font-sans text-[17px] font-semibold leading-snug tracking-[-0.01em] ${
+                        className={`font-sans text-[19px] font-semibold leading-snug tracking-[-0.015em] ${
                           surface.isLightBg ? "text-[#14110F]" : "text-white"
                         }`}
                       >

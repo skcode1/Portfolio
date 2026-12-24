@@ -73,7 +73,7 @@ export function Experience({
                   </div>
 
                   <div className="md:col-span-8">
-                    <h3 className="type-h3 text-[var(--fg)]">{item.role}</h3>
+                    <h3 className="font-sans text-[20px] font-semibold leading-snug tracking-[-0.015em] text-[var(--fg)]">{item.role}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-[0.9375rem]">
                       {item.description}
                     </p>

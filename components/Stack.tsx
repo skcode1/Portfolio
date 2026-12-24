@@ -135,7 +135,7 @@ export function Stack({ hideHeading = false }: { hideHeading?: boolean }) {
                         className="h-2.5 w-2.5 rounded-full"
                         style={{ backgroundColor: activeFolder.primaryColor }}
                       />
-                      <h3 className="font-sans text-[17px] font-semibold text-[var(--fg)]">
+                      <h3 className="font-sans text-[21px] font-semibold text-[var(--fg)]">
                         {activeFolder.index} · {activeFolder.title}
                       </h3>
                       <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)] tabular-nums">

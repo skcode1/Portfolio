@@ -244,7 +244,7 @@ export default async function ProjectDetailPage({
 
                 <h1
                   id="project-title"
-                  className={`mt-2 font-sans text-2xl font-semibold tracking-[-0.025em] sm:text-4xl ${tone.title}`}
+                  className={`mt-2 font-sans text-3xl font-semibold tracking-[-0.025em] sm:text-[2.75rem] ${tone.title}`}
                 >
                   {project.title}
                 </h1>

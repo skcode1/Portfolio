@@ -16,7 +16,7 @@ export default function StackPage() {
           Technical stack.{" "}
           <span className="text-[var(--accent)]">Built to ship.</span>
         </h1>
-        <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">
+        <p className="section-lead mt-4 max-w-[60ch] text-[var(--muted)]">
           Production runtimes, guarded inference orchestration, relational and
           in-memory stores, and frontend primitives used across shipped systems.
         </p>

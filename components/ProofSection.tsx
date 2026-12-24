@@ -91,7 +91,7 @@ export function ProofSection() {
             className="group flex min-h-[250px] flex-col justify-between rounded-[4px] bg-[var(--grid-surface)] p-8 transition-colors duration-200 hover:bg-[var(--grid-surface-hover)] sm:p-9"
           >
             <div>
-              <h3 className="text-[18px] font-medium text-[var(--fg)]">
+              <h3 className="text-[21px] font-medium leading-snug tracking-[-0.015em] text-[var(--fg)]">
                 {item.title}
               </h3>
 
@@ -137,7 +137,7 @@ export function ProofSection() {
               row.tinted ? "bg-[var(--grid-surface)]" : "bg-transparent"
             }`}
           >
-            <span className="text-[15.5px] font-medium text-[var(--fg)]">
+            <span className="text-[19px] font-medium tracking-[-0.01em] text-[var(--fg)]">
               {row.title}
             </span>
             <span className="font-sans text-[20px] font-normal tracking-[-0.02em] text-[var(--fg)] tabular-nums">

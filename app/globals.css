@@ -182,12 +182,28 @@
 }
 
 @layer components {
+  /* Primary section & page headings (<h1>) */
   .section-heading {
     font-family: var(--font-sans), "Inter", sans-serif;
-    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-size: clamp(2.5rem, 4.6vw, 3.6rem);
     font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+  }
+
+  /* Secondary sub-headings (<h2> / <h3> section subtitles & card headers) */
+  .sub-heading {
+    font-family: var(--font-sans), "Inter", sans-serif;
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+
+  /* Lead / intro copy directly under a main heading */
+  .section-lead {
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.55;
   }
 }
 

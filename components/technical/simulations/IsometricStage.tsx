@@ -91,7 +91,7 @@ export function IsometricStage({
       {/* Header & Transport Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#5A3A22]/15 pb-3 dark:border-white/10">
         <div>
-          <h4 className="font-sans text-sm font-semibold text-[var(--fg)]">
+          <h4 className="font-sans text-[16px] font-semibold text-[var(--fg)]">
             {title}
           </h4>
           <p className="text-xs text-[var(--muted)]">{subtitle}</p>

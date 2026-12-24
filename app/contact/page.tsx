@@ -15,7 +15,7 @@ export default function ContactPage() {
           Let&apos;s build{" "}
           <span className="text-[var(--accent)]">something dependable.</span>
         </h1>
-        <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">
+        <p className="section-lead mt-4 max-w-[60ch] text-[var(--muted)]">
           Reach out directly via email or send project scope, role details, or
           collaboration notes through the validated message form below.
         </p>
