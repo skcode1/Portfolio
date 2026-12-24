@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { LocationClockPills } from "@/components/LocationClockPills";
 
 const HEADLINE_WORDS = ["Builder.", "Thinker.", "Tinkerer."] as const;
 
@@ -73,11 +72,7 @@ export function Hero() {
               backend infrastructure that keeps them resilient.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="mt-6">
-              <LocationClockPills />
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="mt-5">
+            <motion.div variants={itemVariants} className="mt-7">
               <Link
                 href="/contact"
                 className="sculpted-cta-pill group font-sans text-[15px] font-light tracking-[0.01em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
